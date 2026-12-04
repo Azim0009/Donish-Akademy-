@@ -6,14 +6,14 @@ import { ENDPOINTS } from '@/core/api/endpoints';
 import type { Group, GroupFormat, Lesson, UserListItem } from '@/core/types/models';
 import { MAIN_TRACK } from '@/core/config/course';
 import { db, getLesson, saveLessonEdit, stats } from '../db';
-import { acceptedAccountantReport, isoDay, salaryTotal } from '../accounting';
+import { acceptedAccountantReport, isoDay, journalFor, salaryTotal } from '../accounting';
 import { deletePerson, makeContract, updatePerson } from '../db';
 import { ok, fail, url, query, matches } from './utils';
 import { pct, revenue, rangeRevenue } from '../finance';
 import { formatPeriod } from '@/core/utils/format';
 import { allLeads } from '../leads';
 import { setPassword } from '../passwords';
-import { branchMetrics, defaultExpenses } from '../reports';
+import { branchMetrics } from '../reports';
 import type { BranchReport } from '@/core/types/models';
 
 // Демо-директор — директор филиала Душанбе
@@ -123,12 +123,11 @@ export const directorHandlers = [
     const month = dateTo.slice(0, 7);
     // ограничений по количеству нет: директор отправляет отчёт, когда нужно
     const branch = db.branches.find((b) => b.id === BRANCH)!;
-    const prev = db.reports
-      .filter((r) => r.branchId === BRANCH)
-      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
     const now = new Date().toISOString();
-    // принятый отчёт бухгалтера за тот же период — деньги берём из него
+    // принятый отчёт бухгалтера за тот же период — деньги берём из него,
+    // иначе расходы — из журнала бухгалтера за эти же даты (не за весь месяц)
     const acc = acceptedAccountantReport(dateFrom, dateTo);
+    const money = acc ?? journalFor(dateFrom, dateTo);
     const rep: BranchReport = {
       id: `rep_${BRANCH}_${dateFrom}_${Date.now()}`,
       branchId: BRANCH,
@@ -140,24 +139,20 @@ export const directorHandlers = [
       status: 'draft',
       metrics: liveMetrics(),
       income: acc ? acc.income : rangeRevenue(BRANCH, dateFrom, dateTo),
-      expenses: acc
-        ? [
-            // зарплаты бухгалтера — одной строкой, остальные расходы как есть
-            ...(acc.salaries.length
-              ? [
-                  {
-                    id: `exp_${Date.now()}_sal`,
-                    category: 'salary' as const,
-                    amount: salaryTotal(acc),
-                    note: `Зарплаты (${acc.salaries.length} сотр.)`,
-                  },
-                ]
-              : []),
-            ...acc.expenses.map((e, i) => ({ ...e, id: `exp_${Date.now()}_${i}` })),
-          ]
-        : prev
-          ? prev.expenses.map((e, i) => ({ ...e, id: `exp_${Date.now()}_${i}` }))
-          : defaultExpenses(branch),
+      expenses: [
+        // зарплаты — одной строкой, остальные расходы по категориям
+        ...(money.salaries.length
+          ? [
+              {
+                id: `exp_${Date.now()}_sal`,
+                category: 'salary' as const,
+                amount: salaryTotal(money),
+                note: `Зарплаты (${money.salaries.length} сотр.)`,
+              },
+            ]
+          : []),
+        ...money.expenses.map((e, i) => ({ ...e, id: `exp_${Date.now()}_${i}` })),
+      ],
       achievements: '',
       problems: '',
       plans: '',
