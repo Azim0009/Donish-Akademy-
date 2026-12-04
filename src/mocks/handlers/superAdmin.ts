@@ -1,6 +1,7 @@
 import { isStrongPassword, LOGIN_RE, staffEmail } from '@/shared/lib/credentials';
 import type { Role } from '@/core/auth/roles';
 import { http } from 'msw';
+import { formatPeriod } from '@/core/utils/format';
 import { ENDPOINTS } from '@/core/api/endpoints';
 import type { Branch, BranchStatus, CrossRequestStatus, UserListItem } from '@/core/types/models';
 import { branchFinance, networkDaily, pct } from '../finance';
@@ -158,7 +159,7 @@ export const superAdminHandlers = [
       title: decision === 'accepted' ? 'Отчёт принят' : 'Отчёт вернули на доработку',
       body:
         decision === 'accepted'
-          ? `SuperAdmin принял отчёт за ${r.month}.`
+          ? `SuperAdmin принял отчёт за ${formatPeriod(r.dateFrom, r.dateTo)}.`
           : `Комментарий: ${comment}`,
       kind: decision === 'accepted' ? 'success' : 'warning',
       isRead: false,
@@ -172,7 +173,7 @@ export const superAdminHandlers = [
       branchName: r.branchName,
       action: 'Update',
       entityType: 'Report',
-      description: `${decision === 'accepted' ? 'Принят' : 'Возвращён'} отчёт за ${r.month}`,
+      description: `${decision === 'accepted' ? 'Принят' : 'Возвращён'} отчёт за ${formatPeriod(r.dateFrom, r.dateTo)}`,
       ipAddress: '10.0.0.1',
       createdAt: now,
     });

@@ -32,7 +32,9 @@ export const useMyReports = () =>
 export const useMyReport = (id: string) =>
   useQuery({ queryKey: [...KEY, 'director', id], queryFn: () => get<BranchReport>(D.report(id)) });
 export const useCreateReport = () =>
-  useReportMutation((month: string) => unwrap(api.post(D.reports, { month })));
+  useReportMutation((period: { dateFrom: string; dateTo: string }) =>
+    unwrap(api.post(D.reports, period)),
+  );
 export const useSaveReport = (id: string) =>
   useReportMutation((b: Pick<BranchReport, 'expenses' | 'achievements' | 'problems' | 'plans'>) =>
     unwrap(api.put(D.report(id), b)),

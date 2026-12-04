@@ -12,6 +12,12 @@ export const formatDate = (
   opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' },
 ) => new Intl.DateTimeFormat(locale(), opts).format(new Date(iso));
 
+/** Период по датам: «1 нояб. – 26 нояб. 2026 г.» (даты вида «2026-11-01») */
+export const formatPeriod = (from: string, to: string) => {
+  const d = (s: string) => new Date(`${s}T00:00:00`).toISOString();
+  return `${formatDate(d(from), { day: 'numeric', month: 'short' })} – ${formatDate(d(to))}`;
+};
+
 export const formatDateTime = (iso: string) =>
   new Intl.DateTimeFormat(locale(), {
     day: 'numeric',

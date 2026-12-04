@@ -1016,7 +1016,7 @@
     "directorDesc": "Send SuperAdmin a report whenever you need — even several times a month: branch numbers, income and expenses, results. Numbers fill in automatically.",
     "superDesc": "Branch directors’ reports: income, expenses, profit and the month’s results. Accept them or send back for changes.",
     "new": "New report",
-    "newHint": "Students, groups and income fill in automatically. Expenses are copied from the last report — adjust them.",
+    "newHint": "Students, groups and income for the period fill in automatically. If you accepted the accountant’s report for the same period, the money comes from it; otherwise expenses are copied from the last report.",
     "create": "Create report",
     "month": "Month",
     "bannerMissing": "The report for {{month}} has not been sent to SuperAdmin yet.",

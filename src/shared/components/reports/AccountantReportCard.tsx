@@ -1,14 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import type { AccountantReport } from '@/core/types/models';
-import { formatDate, formatDateTime, formatMoney } from '@/core/utils/format';
+import { formatDateTime, formatMoney, formatPeriod } from '@/core/utils/format';
 import { reportStatusTone } from '@/shared/lib/reports';
 import { Badge } from '@/shared/ui';
-
-/** «1 нояб. – 26 нояб. 2026 г.» */
-const formatPeriod = (from: string, to: string) => {
-  const d = (s: string) => new Date(`${s}T00:00:00`).toISOString();
-  return `${formatDate(d(from), { day: 'numeric', month: 'short' })} – ${formatDate(d(to))}`;
-};
 
 const sum = (xs: { amount: number }[]) => xs.reduce((s, x) => s + (Number(x.amount) || 0), 0);
 

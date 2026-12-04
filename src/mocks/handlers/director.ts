@@ -6,13 +6,14 @@ import { ENDPOINTS } from '@/core/api/endpoints';
 import type { Group, GroupFormat, Lesson, UserListItem } from '@/core/types/models';
 import { MAIN_TRACK } from '@/core/config/course';
 import { db, getLesson, saveLessonEdit, stats } from '../db';
-import { acceptedAccountantReport, salaryTotal } from '../accounting';
+import { acceptedAccountantReport, isoDay, salaryTotal } from '../accounting';
 import { deletePerson, makeContract, updatePerson } from '../db';
 import { ok, fail, url, query, matches } from './utils';
-import { pct, revenue, monthRevenue } from '../finance';
+import { pct, revenue, rangeRevenue } from '../finance';
+import { formatPeriod } from '@/core/utils/format';
 import { allLeads } from '../leads';
 import { setPassword } from '../passwords';
-import { branchMetrics, defaultExpenses, monthKey } from '../reports';
+import { branchMetrics, defaultExpenses } from '../reports';
 import type { BranchReport } from '@/core/types/models';
 
 // Демо-директор — директор филиала Душанбе
@@ -107,31 +108,38 @@ export const directorHandlers = [
     ok(
       db.reports
         .filter((r) => r.branchId === BRANCH)
-        .sort((a, b) => b.month.localeCompare(a.month) || b.createdAt.localeCompare(a.createdAt)),
+        .sort((a, b) => b.dateTo.localeCompare(a.dateTo) || b.createdAt.localeCompare(a.createdAt)),
     ),
   ),
   // новый отчёт: показатели и доход подтягиваются сами, расходы — по шаблону прошлого месяца
   http.post(url(ENDPOINTS.director.reports), async ({ request }) => {
-    const { month } = (await request.json()) as { month: string };
-    if (!/^\d{4}-\d{2}$/.test(month) || month > monthKey(0))
-      return fail(422, 'VALIDATION_ERROR', 'Неверный месяц');
+    const { dateFrom, dateTo } = (await request.json()) as { dateFrom: string; dateTo: string };
+    const re = /^\d{4}-\d{2}-\d{2}$/;
+    if (!re.test(dateFrom ?? '') || !re.test(dateTo ?? ''))
+      return fail(422, 'VALIDATION_ERROR', 'Выберите даты «с» и «по»');
+    if (dateFrom > dateTo) return fail(422, 'VALIDATION_ERROR', 'Дата «с» позже даты «по»');
+    if (dateTo > isoDay(new Date()))
+      return fail(422, 'VALIDATION_ERROR', 'Дата «по» не может быть в будущем');
+    const month = dateTo.slice(0, 7);
     // ограничений по количеству нет: директор отправляет отчёт, когда нужно
     const branch = db.branches.find((b) => b.id === BRANCH)!;
     const prev = db.reports
       .filter((r) => r.branchId === BRANCH)
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
     const now = new Date().toISOString();
-    // принятый отчёт бухгалтера за этот месяц — деньги берём из него
-    const acc = acceptedAccountantReport(month);
+    // принятый отчёт бухгалтера за тот же период — деньги берём из него
+    const acc = acceptedAccountantReport(dateFrom, dateTo);
     const rep: BranchReport = {
-      id: `rep_${BRANCH}_${month}_${Date.now()}`,
+      id: `rep_${BRANCH}_${dateFrom}_${Date.now()}`,
       branchId: BRANCH,
       branchName: branch.name,
       directorName: branch.directorName ?? 'Директор',
       month,
+      dateFrom,
+      dateTo,
       status: 'draft',
       metrics: liveMetrics(),
-      income: acc ? acc.income : monthRevenue(BRANCH, month),
+      income: acc ? acc.income : rangeRevenue(BRANCH, dateFrom, dateTo),
       expenses: acc
         ? [
             // зарплаты бухгалтера — одной строкой, остальные расходы как есть
@@ -186,7 +194,7 @@ export const directorHandlers = [
       return fail(409, 'CONFLICT', 'Отправленный отчёт нельзя менять');
     Object.assign(r, {
       metrics: liveMetrics(),
-      income: monthRevenue(BRANCH, r.month),
+      income: rangeRevenue(BRANCH, r.dateFrom, r.dateTo),
       updatedAt: new Date().toISOString(),
     });
     return ok(r);
@@ -203,7 +211,7 @@ export const directorHandlers = [
     db.notifications.super_admin.unshift({
       id: `n_${Date.now()}`,
       title: `Новый отчёт: ${r.branchName}`,
-      body: `${r.directorName} прислал отчёт за ${r.month}.`,
+      body: `${r.directorName} прислал отчёт за ${formatPeriod(r.dateFrom, r.dateTo)}.`,
       kind: 'info',
       isRead: false,
       link: `/super-admin/reports/${r.id}`,

@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiArrowLeft, FiCheck, FiCornerUpLeft, FiPrinter } from 'react-icons/fi';
 import { PATHS } from '@/core/config/paths';
-import { formatMonth } from '@/core/utils/format';
+import { formatPeriod } from '@/core/utils/format';
 import { getApiErrorMessage } from '@/core/api/axiosClient';
 import { useReportForReview, useReviewReport } from '@/shared/api/reportsApi';
 import { lastMonths, reportStatusTone } from '@/shared/lib/reports';
@@ -51,14 +51,16 @@ export default function ReportViewPage() {
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="h-display text-2xl">
-              {r.branchName} · {formatMonth(r.month)}
+              {r.branchName} · {formatPeriod(r.dateFrom, r.dateTo)}
             </h1>
             <Badge tone={reportStatusTone[r.status]}>{t(`reports.status.${r.status}`)}</Badge>
           </div>
           <p className="mt-1 text-sm text-muted">
             {r.directorName}
             {data.previous &&
-              ` · ${t('reports.comparedTo', { month: formatMonth(data.previous.month) })}`}
+              ` · ${t('reports.comparedTo', {
+                month: formatPeriod(data.previous.dateFrom, data.previous.dateTo),
+              })}`}
             {r.month === lastMonths(1)[0] && ` · ${t('reports.partialMonth')}`}
           </p>
         </div>

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { FiAlertTriangle, FiChevronRight, FiPlus, FiSend } from 'react-icons/fi';
 import clsx from 'clsx';
 import { PATHS } from '@/core/config/paths';
-import { formatDate, formatMonth, formatMoney } from '@/core/utils/format';
+import { formatDate, formatMonth, formatMoney, formatPeriod } from '@/core/utils/format';
 import { getApiErrorMessage } from '@/core/api/axiosClient';
 import { useCreateReport, useMyReports } from '@/shared/api/reportsApi';
 import { lastMonths, profit, reportStatusTone, totalExpenses } from '@/shared/lib/reports';
@@ -14,13 +14,17 @@ import {
   Card,
   EmptyState,
   ErrorState,
+  Input,
   Loader,
   Modal,
   PageHeader,
-  Select,
   toast,
 } from '@/shared/ui';
 import { AccountantReportsSection } from '../components/AccountantReportsSection';
+
+/** «2026-12-04» по местному времени */
+const isoDay = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 /** Отчёты директора: каждый месяц — цифры филиала, финансы и итоги. Отправляются SuperAdmin */
 export default function ReportsDirectorPage() {
@@ -33,7 +37,6 @@ export default function ReportsDirectorPage() {
   const current = lastMonths(1)[0];
   // последний отчёт за текущий месяц (их может быть несколько — директор отправляет, когда нужно)
   const cur = data.find((r) => r.month === current);
-  const months = lastMonths(3);
 
   return (
     <>
@@ -86,7 +89,7 @@ export default function ReportsDirectorPage() {
             <Link key={r.id} to={generatePath(PATHS.director.report, { reportId: r.id })}>
               <Card className="flex flex-wrap items-center gap-x-6 gap-y-2 p-4 transition-colors hover:border-brand/40 sm:p-5">
                 <div className="min-w-[160px] flex-1">
-                  <p className="font-semibold">{formatMonth(r.month)}</p>
+                  <p className="font-semibold">{formatPeriod(r.dateFrom, r.dateTo)}</p>
                   <p className="text-xs text-muted">
                     {t('reports.createdAt', { date: formatDate(r.createdAt) })} ·{' '}
                     {r.sentAt
@@ -105,7 +108,7 @@ export default function ReportsDirectorPage() {
         </div>
       )}
 
-      {open && <NewReportModal months={months} onClose={() => setOpen(false)} />}
+      {open && <NewReportModal onClose={() => setOpen(false)} />}
     </>
   );
 }
@@ -119,13 +122,23 @@ const Num = ({ label, value, strong }: { label: string; value: string; strong?: 
   </div>
 );
 
-function NewReportModal({ months, onClose }: { months: string[]; onClose: () => void }) {
+function NewReportModal({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [month, setMonth] = useState(months[0]);
+  const today = isoDay(new Date());
+  // по умолчанию — с 1-го числа текущего месяца по сегодня, как у бухгалтера
+  const [period, setPeriod] = useState({ dateFrom: today.slice(0, 8) + '01', dateTo: today });
+  const periodError =
+    !period.dateFrom || !period.dateTo
+      ? t('accReports.pickDates')
+      : period.dateFrom > period.dateTo
+        ? t('accReports.fromAfterTo')
+        : period.dateTo > today
+          ? t('accReports.toFuture')
+          : '';
   const create = useCreateReport();
   const submit = () =>
-    create.mutate(month, {
+    create.mutate(period, {
       onSuccess: (r) => navigate(generatePath(PATHS.director.report, { reportId: r.id })),
       onError: (e) => toast(getApiErrorMessage(e), 'error'),
     });
@@ -140,18 +153,29 @@ function NewReportModal({ months, onClose }: { months: string[]; onClose: () => 
           <Button variant="secondary" onClick={onClose}>
             {t('common.cancel')}
           </Button>
-          <Button onClick={submit} loading={create.isPending}>
+          <Button onClick={submit} loading={create.isPending} disabled={!!periodError}>
             {t('reports.create')}
           </Button>
         </>
       }
     >
-      <Select
-        label={t('reports.month')}
-        value={month}
-        onChange={(e) => setMonth(e.target.value)}
-        options={months.map((m) => ({ value: m, label: formatMonth(m) }))}
-      />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Input
+          label={t('accReports.dateFrom')}
+          type="date"
+          max={today}
+          value={period.dateFrom}
+          onChange={(e) => setPeriod((p) => ({ ...p, dateFrom: e.target.value }))}
+        />
+        <Input
+          label={t('accReports.dateTo')}
+          type="date"
+          max={today}
+          value={period.dateTo}
+          onChange={(e) => setPeriod((p) => ({ ...p, dateTo: e.target.value }))}
+          error={periodError || undefined}
+        />
+      </div>
     </Modal>
   );
 }

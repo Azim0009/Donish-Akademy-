@@ -418,11 +418,14 @@ export interface BranchReport {
   branchId: ID;
   branchName: string;
   directorName: string;
-  /** месяц отчёта: «2026-11» */
+  /** месяц даты «по»: «2026-11» — для группировки у SuperAdmin */
   month: string;
+  /** период отчёта: «2026-11-01» … «2026-11-30» */
+  dateFrom: string;
+  dateTo: string;
   status: ReportStatus;
   metrics: ReportMetrics;
-  /** доход за месяц — из оплат (TJS) */
+  /** доход за период — из оплат (TJS) */
   income: number;
   expenses: ReportExpense[];
   achievements: string;
@@ -739,7 +742,15 @@ export interface InventoryItem {
 }
 export type InventoryItemInput = Pick<
   InventoryItem,
-  'name' | 'category' | 'quantity' | 'unitPrice' | 'location' | 'responsible' | 'status' | 'purchasedAt' | 'note'
+  | 'name'
+  | 'category'
+  | 'quantity'
+  | 'unitPrice'
+  | 'location'
+  | 'responsible'
+  | 'status'
+  | 'purchasedAt'
+  | 'note'
 >;
 
 /** Проведённая инвентаризация (сверка) */

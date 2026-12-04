@@ -5,7 +5,7 @@ import { FiArrowLeft, FiPlus, FiRefreshCw, FiSave, FiSend, FiTrash2 } from 'reac
 import clsx from 'clsx';
 import type { BranchReport, ReportExpense } from '@/core/types/models';
 import { PATHS } from '@/core/config/paths';
-import { formatMonth, formatMoney } from '@/core/utils/format';
+import { formatMoney, formatPeriod } from '@/core/utils/format';
 import { getApiErrorMessage } from '@/core/api/axiosClient';
 import {
   useMyReport,
@@ -47,7 +47,7 @@ export default function ReportEditDirectorPage() {
       </Link>
       <div className="mb-5 flex flex-wrap items-center gap-3">
         <h1 className="h-display text-2xl">
-          {t('reports.titleFor', { month: formatMonth(data.month) })}
+          {t('reports.titleFor', { month: formatPeriod(data.dateFrom, data.dateTo) })}
         </h1>
         <Badge tone={reportStatusTone[data.status]}>{t(`reports.status.${data.status}`)}</Badge>
       </div>

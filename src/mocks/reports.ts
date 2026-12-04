@@ -70,12 +70,19 @@ export function makeReport(
   live?: Partial<ReportMetrics>,
 ): BranchReport {
   const at = new Date(Date.now() - ageDays * 86400000).toISOString();
+  const [y, m] = month.split('-').map(Number);
+  const last = Math.min(
+    new Date(y, m, 0).getDate(),
+    month === monthKey(0) ? new Date().getDate() : 31,
+  );
   return {
     id: `rep_${b.id}_${month}`,
     branchId: b.id,
     branchName: b.name,
     directorName: b.directorName ?? '—',
     month,
+    dateFrom: `${month}-01`,
+    dateTo: `${month}-${String(last).padStart(2, '0')}`,
     status,
     metrics: branchMetrics(b, live),
     income: monthRevenue(b.id, month),

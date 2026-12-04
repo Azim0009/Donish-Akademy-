@@ -229,8 +229,8 @@ export function newAccountantReport(
   accountantReports.push(r);
 })();
 
-/** Последний принятый директором отчёт бухгалтера, у которого дата «по» в этом месяце */
-export const acceptedAccountantReport = (month: string) =>
+/** Последний принятый директором отчёт бухгалтера за тот же период «с — по» */
+export const acceptedAccountantReport = (dateFrom: string, dateTo: string) =>
   accountantReports
-    .filter((r) => r.month === month && r.status === 'accepted')
+    .filter((r) => r.dateFrom === dateFrom && r.dateTo === dateTo && r.status === 'accepted')
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
