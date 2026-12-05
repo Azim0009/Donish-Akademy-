@@ -143,8 +143,6 @@ export default function BranchDetailPage() {
             </li>
           </ul>
           <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-4 text-sm">
-            <dt className="text-muted">{t('branch.code')}</dt>
-            <dd className="font-medium">{b.code}</dd>
             <dt className="text-muted">{t('branch.timeZone')}</dt>
             <dd className="font-medium">{b.timeZone}</dd>
             <dt className="text-muted">{t('branch.createdAt')}</dt>

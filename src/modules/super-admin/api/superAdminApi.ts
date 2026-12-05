@@ -73,7 +73,6 @@ export interface GlobalSettings {
 export type BranchInput = Pick<
   Branch,
   | 'name'
-  | 'code'
   | 'status'
   | 'address'
   | 'phone'

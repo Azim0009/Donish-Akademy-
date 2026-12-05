@@ -158,7 +158,6 @@
     "min2": "At least 2 characters",
     "passwordsMatch": "Passwords do not match",
     "noHtml": "Remove the < and > characters",
-    "branchCode": "Code is 2–5 capital Latin letters, e.g. DSH",
     "phone": "Enter a phone like +992 90 000 00 00"
   },
   "auth": {
@@ -489,7 +488,7 @@
     "completionRate": "Module completion",
     "recentAudit": "Recent actions",
     "branchesDescription": "Branch creation, status and directors",
-    "searchBranches": "Name, code or director",
+    "searchBranches": "Name or director",
     "noBranches": "No branches found",
     "createHint": "A new branch starts as a draft — users cannot log in until you activate it",
     "branchCreated": "Branch \"{{name}}\" created",
@@ -529,8 +528,6 @@
     "branch": "Branch",
     "main": "General",
     "name": "Name",
-    "code": "Code",
-    "codeHint": "Unique, 2–5 letters",
     "status": "Status",
     "timeZone": "Time zone",
     "description": "Description",

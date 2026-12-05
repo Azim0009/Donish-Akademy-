@@ -335,7 +335,6 @@ db.branches = branchSeed.map(([id, name, code, status, address], i) => {
   return {
     id,
     name,
-    code,
     status,
     address: `г. ${name}, ${address}`,
     phone: `+992 ${37 + i} ${int(200, 899)} ${int(10, 99)} ${int(10, 99)}`,

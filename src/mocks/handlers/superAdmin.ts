@@ -207,18 +207,15 @@ export const superAdminHandlers = [
       db.branches.filter(
         (b) =>
           (!status || status === 'all' || b.status === status) &&
-          matches(b.name + b.code + (b.directorName ?? ''), q.get('search')),
+          matches(b.name + (b.directorName ?? ''), q.get('search')),
       ),
     );
   }),
   http.post(url(ENDPOINTS.superAdmin.branches), async ({ request }) => {
     const body = (await request.json()) as Partial<Branch>;
-    if (db.branches.some((b) => b.code.toLowerCase() === body.code?.toLowerCase()))
-      return fail(409, 'BRANCH_CODE_ALREADY_EXISTS', 'Филиал с таким кодом уже есть');
     const b: Branch = {
       id: `branch_${Date.now()}`,
       name: '',
-      code: '',
       status: 'draft',
       address: '',
       phone: '',

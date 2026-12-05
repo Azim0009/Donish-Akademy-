@@ -63,7 +63,6 @@ export type BranchStatus = 'draft' | 'active' | 'suspended' | 'archived';
 export interface Branch {
   id: ID;
   name: string;
-  code: string;
   status: BranchStatus;
   address: string;
   phone: string;

@@ -40,7 +40,7 @@ export default function BranchesPage() {
             <img src={b.photoUrl} alt="" className="h-9 w-12 rounded-ctl object-cover" />
           ) : (
             <span className="flex h-9 w-12 items-center justify-center rounded-ctl bg-brand-soft text-xs font-bold text-brand-strong">
-              {b.code}
+              {b.name.slice(0, 2).toUpperCase()}
             </span>
           )}
           <div>

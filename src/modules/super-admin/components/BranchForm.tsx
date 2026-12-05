@@ -13,7 +13,6 @@ import { BranchFeaturesPicker } from './BranchFeaturesPicker';
 const noHtml = (s: string) => !/[<>]/.test(s);
 const schema = z.object({
   name: z.string().min(2, 'validation.min2').max(150).refine(noHtml, 'validation.noHtml'),
-  code: z.string().regex(/^[A-Z]{2,5}$/, 'validation.branchCode'),
   status: z.enum(['draft', 'active', 'suspended', 'archived']),
   address: z.string().min(3, 'validation.required').refine(noHtml, 'validation.noHtml'),
   phone: z.string().regex(/^\+?[\d\s()-]{9,20}$/, 'validation.phone'),
@@ -67,13 +66,6 @@ export function BranchForm({ defaultValues, onSubmit, loading, submitLabel, onCa
           placeholder="Душанбе"
           {...register('name')}
           error={err('name')}
-        />
-        <Input
-          label={t('branch.code')}
-          placeholder="DSH"
-          hint={t('branch.codeHint')}
-          {...register('code')}
-          error={err('code')}
         />
         <Select
           label={t('branch.status')}
