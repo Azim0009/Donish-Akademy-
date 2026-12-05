@@ -5,3 +5,4 @@ dist
 coverage
 _to_delete
 .env
+*.local
