@@ -631,7 +631,8 @@
     "delete": "Delete account",
     "deleteConfirm": "Delete account?",
     "deleteBody": "This action cannot be undone.",
-    "deleteRequested": "Deletion request sent"
+    "deleteRequested": "Deletion request sent",
+    "emailPasswordHint": "Your email is your login. Enter your current password to change it"
   },
   "notifications": {
     "unread_one": "{{count}} unread",
