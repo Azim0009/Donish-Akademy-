@@ -709,7 +709,13 @@ db.groups.slice(0, 2).forEach((g, gi) => {
 
 export const findLesson = (lessonId: string) => allLessons.find((l) => l.id === lessonId) ?? null;
 export const courseLessons = () =>
-  allLessons.map(({ id, title, number, moduleTitle }) => ({ id, title, number, moduleTitle }));
+  allLessons.map(({ id, title, number, moduleTitle }) => ({
+    id,
+    title,
+    number,
+    moduleTitle,
+    trackTitle: 'Fullstack + AI',
+  }));
 
 // ================= СДАЧИ (проверка ментором) =================
 const students = db.users.filter(

@@ -101,7 +101,8 @@
       "groups": "My groups",
       "reviewQueue": "Review queue",
       "studentProgress": "Student progress",
-      "live": "Live lessons"
+      "live": "Live lessons",
+      "course": "Course"
     },
     "director": {
       "dashboard": "Overview",
@@ -408,7 +409,9 @@
     "addQuestion": "Add question"
   },
   "groups": {
-    "description": "Groups of the Fullstack + AI course",
+    "description": "Branch groups: course, mentor, schedule",
+    "course": "Course",
+    "courseHint": "Only active courses. A new course is enabled by SuperAdmin first",
     "create": "Create group",
     "created": "Group {{name}} created",
     "name": "Name",
@@ -437,7 +440,18 @@
     "roomPlaceholder": "Room 3 · 45 Rudaki Ave",
     "roomRequired": "Enter the room or address",
     "changeFormat": "Change format",
-    "formatSaved": "Group format saved"
+    "formatSaved": "Group format saved",
+    "edit": "Edit",
+    "saved": "Group saved",
+    "courseLocked": "The course “{{course}}” can’t be changed.",
+    "delete": "Delete",
+    "deleteTitle": "Delete group",
+    "deleteHint": "SuperAdmin deletes the group after approving the request. Only a group without students can be deleted.",
+    "deleteReason": "Reason (visible to SuperAdmin)",
+    "deleteSend": "Send request",
+    "deleteSent": "Delete request sent to SuperAdmin",
+    "deleteRequested": "Pending deletion",
+    "editRules": "You can change only the group name, mentor and format. The course can’t be changed: students’ progress, quizzes and Doll are tied to the course lessons and would be lost. Need another course — create a new group. A group can be deleted only without students and with SuperAdmin approval."
   },
   "users": {
     "addMentor": "Add mentor",
@@ -923,7 +937,7 @@
     "newCount_other": "{{count}} new"
   },
   "requests": {
-    "description": "Branch directors ask to transfer a student, open a course or move a mentor. SuperAdmin decides.",
+    "description": "Branch directors ask to transfer a student, open a course, move a mentor or delete a group. SuperAdmin decides.",
     "search": "Student, branch, director",
     "empty": "No requests",
     "approve": "Approve",
@@ -942,7 +956,8 @@
       "transfer": "Student transfer request",
       "courseAccess": "Course access request",
       "mentorMove": "Mentor transfer",
-      "newBranch": "Branch launch"
+      "newBranch": "Branch launch",
+      "groupDelete": "Group deletion"
     }
   },
   "finance": {
@@ -1714,5 +1729,9 @@
     "kpiOther": "Rent & other",
     "search": "Search by employee or description",
     "empty": "No expenses for these dates"
+  },
+  "mentorCourse": {
+    "description": "The course of your groups. Open a lesson to add materials, video, an exercise and a quiz.",
+    "empty": "You have no groups with a course yet"
   }
 }

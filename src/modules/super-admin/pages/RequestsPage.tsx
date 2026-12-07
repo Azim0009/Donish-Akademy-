@@ -7,6 +7,7 @@ import {
   FiMapPin,
   FiRepeat,
   FiSearch,
+  FiTrash2,
   FiUserCheck,
   FiX,
 } from 'react-icons/fi';
@@ -33,6 +34,7 @@ const TYPE_ICON: Record<CrossRequestType, IconType> = {
   courseAccess: FiBookOpen,
   mentorMove: FiUserCheck,
   newBranch: FiMapPin,
+  groupDelete: FiTrash2,
 };
 
 /** Межфилиальные запросы: директора просят перевести ученика, открыть курс, перевести ментора */

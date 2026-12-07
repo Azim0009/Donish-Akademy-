@@ -7,6 +7,7 @@ import type {
   GroupMember,
   GroupAiInfo,
   GroupScores,
+  Lesson,
   LiveSession,
   LiveSessionInput,
   Submission,
@@ -80,6 +81,7 @@ export interface CourseLesson {
   title: string;
   number: number;
   moduleTitle: string;
+  trackTitle: string;
 }
 
 export const useMentorLiveSessions = () =>
@@ -94,6 +96,22 @@ export const useCourseLessons = () =>
     queryFn: () => get<CourseLesson[]>(E.courseLessons),
     staleTime: Infinity,
   });
+
+/** Урок курса своей группы — ментор наполняет материалы */
+export const useMentorLesson = (id: string) =>
+  useQuery({ queryKey: ['mentor', 'lesson', id], queryFn: () => get<Lesson>(E.lesson(id)) });
+
+export const useSaveMentorLesson = (id: string) => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (b: Lesson) => api.put<ApiResponse<Lesson>>(E.lesson(id), b).then((r) => r.data.data),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['mentor', 'lesson', id] });
+      // название урока могло поменяться
+      qc.invalidateQueries({ queryKey: ['mentor', 'course-lessons'] });
+    },
+  });
+};
 
 export const useSaveLiveSession = () => {
   const qc = useQueryClient();

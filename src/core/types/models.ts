@@ -86,7 +86,7 @@ export interface Branch {
 }
 
 // ---------- Межфилиальные запросы ----------
-export type CrossRequestType = 'transfer' | 'courseAccess' | 'mentorMove' | 'newBranch';
+export type CrossRequestType = 'transfer' | 'courseAccess' | 'mentorMove' | 'newBranch' | 'groupDelete';
 export type CrossRequestStatus = 'new' | 'approved' | 'rejected';
 export interface CrossRequest {
   id: ID;
@@ -349,6 +349,8 @@ export interface Group {
   avgProgress: number;
   pendingReviews: number;
   startDate: string;
+  /** Директор попросил удалить группу — ждёт решения SuperAdmin */
+  deleteRequested?: boolean;
 }
 
 export interface GroupMember {

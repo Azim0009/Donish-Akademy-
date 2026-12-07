@@ -152,6 +152,7 @@ export const useCreateGroup = () =>
   useDirectorMutation(
     (b: {
       name: string;
+      trackId: string;
       mentorId: string;
       schedule: string;
       capacity: number;
@@ -163,6 +164,16 @@ export const useCreateGroup = () =>
 export const useUpdateGroupFormat = (id: string) =>
   useDirectorMutation((b: { format: GroupFormat; room: string | null }) =>
     api.patch<ApiResponse<Group>>(E.group(id), b).then((r) => r.data.data),
+  );
+/** Название и ментор группы. Курс не меняется */
+export const useUpdateGroup = (id: string) =>
+  useDirectorMutation((b: { name: string; mentorId: string }) =>
+    api.patch<ApiResponse<Group>>(E.group(id), b).then((r) => r.data.data),
+  );
+/** Запрос SuperAdmin на удаление группы (только пустой) */
+export const useRequestGroupDelete = (id: string) =>
+  useDirectorMutation((b: { comment: string }) =>
+    api.post<ApiResponse<Group>>(E.groupDeleteRequest(id), b).then((r) => r.data.data),
   );
 export const useCreateUser = () =>
   useDirectorMutation(

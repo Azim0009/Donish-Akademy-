@@ -2,14 +2,15 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useTranslation } from 'react-i18next';
-import { MAIN_TRACK } from '@/core/config/course';
+import { getApiErrorMessage } from '@/core/api/axiosClient';
 import { Button, Input, Modal, Select, toast } from '@/shared/ui';
 import { GroupFormatPicker } from '@/shared/components/groups/GroupFormatPicker';
-import { useDirectorUsers, useCreateGroup } from '../api/directorApi';
+import { useDirectorTracks, useDirectorUsers, useCreateGroup } from '../api/directorApi';
 
 const schema = z
   .object({
     name: z.string().min(2, 'validation.min2'),
+    trackId: z.string().min(1, 'validation.required'),
     mentorId: z.string().min(1, 'validation.required'),
     schedule: z.string().min(3, 'validation.required'),
     capacity: z.coerce.number().min(4).max(40),
@@ -25,6 +26,8 @@ type Form = z.infer<typeof schema>;
 export function CreateGroupModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useTranslation();
   const mentors = useDirectorUsers({ role: 'mentor' });
+  // группу можно открыть только по включённому курсу
+  const tracks = (useDirectorTracks().data ?? []).filter((tr) => tr.isActive);
   const create = useCreateGroup();
   const {
     register,
@@ -44,6 +47,7 @@ export function CreateGroupModal({ open, onClose }: { open: boolean; onClose: ()
         reset();
         onClose();
       },
+      onError: (e) => toast(getApiErrorMessage(e), 'error'),
     }),
   );
 
@@ -52,7 +56,6 @@ export function CreateGroupModal({ open, onClose }: { open: boolean; onClose: ()
       open={open}
       onClose={onClose}
       title={t('groups.create')}
-      description={MAIN_TRACK.title}
       footer={
         <>
           <Button variant="secondary" onClick={onClose}>
@@ -76,6 +79,15 @@ export function CreateGroupModal({ open, onClose }: { open: boolean; onClose: ()
           type="number"
           {...register('capacity')}
           error={err('capacity')}
+        />
+        <Select
+          label={t('groups.course')}
+          placeholder={t('common.choose')}
+          hint={t('groups.courseHint')}
+          className="sm:col-span-2"
+          {...register('trackId')}
+          error={err('trackId')}
+          options={tracks.map((tr) => ({ value: tr.id, label: tr.title }))}
         />
         <Select
           label={t('groups.mentor')}

@@ -253,6 +253,12 @@ export const MENUS: Record<Role, MenuItem[]> = {
     },
     { to: PATHS.mentor.live, labelKey: 'pages.mentor.live', icon: FiVideo, section: 'mentor.live' },
     {
+      to: PATHS.mentor.course,
+      labelKey: 'pages.mentor.course',
+      icon: FiBookOpen,
+      section: 'mentor.course',
+    },
+    {
       to: PATHS.mentor.groups,
       labelKey: 'pages.mentor.groups',
       icon: FiGrid,
