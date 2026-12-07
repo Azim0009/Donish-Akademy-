@@ -94,7 +94,11 @@ function LessonView({ lessonId }: { lessonId: string }) {
         {step === 'recording' && <RecordingStep url={lesson.recordingUrl} title={lesson.title} />}
         {step === 'practice' && <PracticeStep lesson={lesson} />}
         {step === 'quiz' && (
-          <QuizStep questions={lesson.quiz} onPassed={() => setQuizPassed(true)} />
+          <QuizStep
+            lessonId={lesson.id}
+            questions={lesson.quiz}
+            onPassed={() => setQuizPassed(true)}
+          />
         )}
       </Card>
 

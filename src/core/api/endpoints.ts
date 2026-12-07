@@ -18,7 +18,11 @@ export const ENDPOINTS = {
     one: (id: string) => `/tracks/${id}`,
     modules: (id: string) => `/tracks/${id}/modules`,
   },
-  lessons: { one: (id: string) => `/lessons/${id}` },
+  lessons: {
+    one: (id: string) => `/lessons/${id}`,
+    /** проверка теста на сервере */
+    quiz: (id: string) => `/lessons/${id}/quiz`,
+  },
   exercises: { submit: (id: string) => `/exercises/${id}/submit` },
   liveSessions: { my: '/live-sessions/me' },
   progress: {

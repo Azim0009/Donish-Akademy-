@@ -9,6 +9,7 @@ import type {
   LiveSession,
   MyScores,
   Progress,
+  QuizResult,
   Submission,
   Track,
   TrackModule,
@@ -26,6 +27,10 @@ export const learningApi = {
   getMyGroup: () => get<MyGroup>(ENDPOINTS.progress.group),
   askAi: (question: string, lessonId: string | null) =>
     api.post<ApiResponse<AiAnswer>>(ENDPOINTS.ai.ask, { question, lessonId }).then((r) => r.data.data),
+  checkQuiz: (lessonId: string, answers: Record<string, number>) =>
+    api
+      .post<ApiResponse<QuizResult>>(ENDPOINTS.lessons.quiz(lessonId), { answers })
+      .then((r) => r.data.data),
   getMyLiveSessions: () => get<LiveSession[]>(ENDPOINTS.liveSessions.my),
   completeLesson: (id: string) =>
     api

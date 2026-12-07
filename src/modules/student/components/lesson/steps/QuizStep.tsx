@@ -1,20 +1,41 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useMutation } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { FiCheck, FiX } from 'react-icons/fi';
-import type { QuizQuestion } from '@/core/types/models';
-import { Button } from '@/shared/ui';
+import { getApiErrorMessage } from '@/core/api/axiosClient';
+import type { QuizQuestion, QuizResult } from '@/core/types/models';
+import { Button, toast } from '@/shared/ui';
+import { learningApi } from '../../../api/learningApi';
 
-/** Мини-тест 3–5 вопросов. Сейчас одиночный выбор. TODO: множественный выбор и короткий ответ. */
-export function QuizStep({ questions, onPassed }: { questions: QuizQuestion[]; onPassed: (score: number) => void }) {
+/**
+ * Мини-тест урока (выбор одного ответа).
+ * Ответы проверяет сервер: правильные варианты приходят только после проверки,
+ * поэтому их нельзя подсмотреть заранее в DevTools.
+ */
+export function QuizStep({
+  lessonId,
+  questions,
+  onPassed,
+}: {
+  lessonId: string;
+  questions: QuizQuestion[];
+  onPassed: (score: number) => void;
+}) {
   const { t } = useTranslation();
   const [answers, setAnswers] = useState<Record<string, number>>({});
-  const [checked, setChecked] = useState(false);
+  const [result, setResult] = useState<QuizResult | null>(null);
 
-  // В моках проверяем на фронте; в реальности ответы отправляются на backend
-  const score = questions.filter((q) => answers[q.id] === q.correctAnswerIndex).length;
+  const check = useMutation({
+    mutationFn: () => learningApi.checkQuiz(lessonId, answers),
+    onSuccess: (r) => {
+      setResult(r);
+      if (r.passed) onPassed(r.score);
+    },
+    onError: (e) => toast(getApiErrorMessage(e), 'error'),
+  });
+
   const allAnswered = questions.every((q) => answers[q.id] !== undefined);
-  const passed = score / questions.length >= 0.6;
 
   return (
     <div className="flex max-w-2xl flex-col gap-6">
@@ -27,21 +48,21 @@ export function QuizStep({ questions, onPassed }: { questions: QuizQuestion[]; o
           <div className="grid gap-2 sm:grid-cols-2">
             {q.options.map((opt, i) => {
               const selected = answers[q.id] === i;
-              const correct = checked && i === q.correctAnswerIndex;
-              const wrong = checked && selected && i !== q.correctAnswerIndex;
+              const correct = result !== null && i === result.correct[q.id];
+              const wrong = result !== null && selected && i !== result.correct[q.id];
               return (
                 <label
                   key={opt}
                   className={clsx(
                     'flex cursor-pointer items-center gap-3 rounded-ctl border px-4 py-3 text-sm transition-colors',
                     correct ? 'border-brand bg-brand-soft' : wrong ? 'border-danger bg-danger-soft' : selected ? 'border-brand' : 'border-line hover:bg-sunken',
-                    checked && 'cursor-default',
+                    result && 'cursor-default',
                   )}
                 >
                   <input
                     type="radio"
                     name={q.id}
-                    disabled={checked}
+                    disabled={result !== null}
                     checked={selected}
                     onChange={() => setAnswers((a) => ({ ...a, [q.id]: i }))}
                     className="h-4 w-4 accent-[rgb(var(--c-brand))]"
@@ -56,16 +77,21 @@ export function QuizStep({ questions, onPassed }: { questions: QuizQuestion[]; o
         </fieldset>
       ))}
 
-      {!checked ? (
-        <Button className="self-start" disabled={!allAnswered} onClick={() => { setChecked(true); if (score / questions.length >= 0.6) onPassed(score); }}>
+      {result === null ? (
+        <Button
+          className="self-start"
+          disabled={!allAnswered}
+          loading={check.isPending}
+          onClick={() => check.mutate()}
+        >
           {t('lesson.checkQuiz')}
         </Button>
       ) : (
-        <div className={clsx('flex flex-wrap items-center gap-4 rounded-card p-4', passed ? 'bg-brand-soft' : 'bg-amber-soft')}>
-          <p className="h-display text-lg">{t('lesson.quizResult', { score, total: questions.length })}</p>
-          <p className="text-sm">{passed ? t('lesson.quizPassed') : t('lesson.quizFailed')}</p>
-          {!passed && (
-            <Button variant="secondary" size="sm" onClick={() => { setChecked(false); setAnswers({}); }}>
+        <div className={clsx('flex flex-wrap items-center gap-4 rounded-card p-4', result.passed ? 'bg-brand-soft' : 'bg-amber-soft')}>
+          <p className="h-display text-lg">{t('lesson.quizResult', { score: result.score, total: result.total })}</p>
+          <p className="text-sm">{result.passed ? t('lesson.quizPassed') : t('lesson.quizFailed')}</p>
+          {!result.passed && (
+            <Button variant="secondary" size="sm" onClick={() => { setResult(null); setAnswers({}); }}>
               {t('lesson.tryAgain')}
             </Button>
           )}

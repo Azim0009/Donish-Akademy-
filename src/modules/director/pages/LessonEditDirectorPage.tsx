@@ -1,5 +1,6 @@
 import { generatePath, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { getApiErrorMessage } from '@/core/api/axiosClient';
 import { PATHS } from '@/core/config/paths';
 import { LessonEditor } from '@/shared/components/lesson-editor/LessonEditor';
 import { ErrorState, Loader, toast } from '@/shared/ui';
@@ -23,7 +24,13 @@ export default function LessonEditDirectorPage() {
         label: data.moduleTitle,
       }}
       saving={save.isPending}
-      onSave={(l) => save.mutate(l, { onSuccess: () => toast(t('lessonsDirector.saved')) })}
+      onSave={(l) =>
+        save.mutate(l, {
+          onSuccess: () => toast(t('lessonsDirector.saved')),
+          // например «Вопрос 2: отметьте правильный ответ»
+          onError: (e) => toast(getApiErrorMessage(e), 'error'),
+        })
+      }
     />
   );
 }

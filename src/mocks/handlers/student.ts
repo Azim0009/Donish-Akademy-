@@ -18,6 +18,16 @@ export const studentHandlers = [
     const lesson = getLesson(params.id as string);
     return lesson ? ok(lesson) : fail(404, 'ENTITY_NOT_FOUND', 'Урок не найден');
   }),
+  // Проверка теста — как на backend: правильные ответы только после проверки
+  http.post(url('/lessons/:id/quiz'), async ({ params, request }) => {
+    const lesson = getLesson(params.id as string);
+    if (!lesson) return fail(404, 'ENTITY_NOT_FOUND', 'Урок не найден');
+    const { answers } = (await request.json()) as { answers: Record<string, number> };
+    const correct = Object.fromEntries(lesson.quiz.map((q) => [q.id, q.correctAnswerIndex ?? 0]));
+    const score = lesson.quiz.filter((q) => answers[q.id] === correct[q.id]).length;
+    const total = lesson.quiz.length;
+    return ok({ score, total, passed: total > 0 && score / total >= 0.6, correct });
+  }),
   http.post(url('/exercises/:id/submit'), () =>
     ok({
       id: `submission_${Date.now()}`,

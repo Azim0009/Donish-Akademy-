@@ -197,7 +197,16 @@ export interface QuizQuestion {
   type: QuizQuestionType;
   question: string;
   options: string[];
-  correctAnswerIndex?: number;
+  /** у ученика не приходит: ответы проверяет сервер */
+  correctAnswerIndex?: number | null;
+}
+
+/** Результат проверки теста: правильные ответы приходят только после проверки */
+export interface QuizResult {
+  score: number;
+  total: number;
+  passed: boolean;
+  correct: Record<string, number>;
 }
 
 export interface Lesson {
