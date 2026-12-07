@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { generatePath, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiArrowLeft, FiArrowRight, FiCheck, FiClock } from 'react-icons/fi';
+import { getApiErrorMessage } from '@/core/api/axiosClient';
 import { PATHS } from '@/core/config/paths';
 import { LESSON_STEPS, type LessonStep } from '@/core/types/models';
 import { Badge, Button, Card, ErrorState, Loader, PageHeader, toast } from '@/shared/ui';
@@ -61,7 +62,11 @@ function LessonView({ lessonId }: { lessonId: string }) {
             : PATHS.student.root,
         );
       },
+      // например «Сначала сдайте тест урока»
+      onError: (e) => toast(getApiErrorMessage(e), 'error'),
     });
+  // завершить можно после теста; урок без теста или уже пройденный — сразу
+  const canFinish = quizPassed || lesson.quiz.length === 0 || lesson.status === 'completed';
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-6">
@@ -118,7 +123,7 @@ function LessonView({ lessonId }: { lessonId: string }) {
         ) : (
           <Button
             onClick={finish}
-            disabled={!quizPassed}
+            disabled={!canFinish}
             loading={complete.isPending}
             leftIcon={<FiCheck />}
           >
