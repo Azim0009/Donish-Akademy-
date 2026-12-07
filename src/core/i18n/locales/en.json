@@ -370,7 +370,10 @@
     "title": "Title",
     "descriptionLabel": "Description",
     "published": "Published",
-    "draft": "Draft"
+    "draft": "Draft",
+    "delete": "Delete course",
+    "deleteConfirm": "Delete the course “{{title}}” with all modules and lessons? This can’t be undone.",
+    "deleted": "Course deleted"
   },
   "modules": {
     "description": "Order matters: the next module unlocks after the previous one",

@@ -134,6 +134,8 @@ function useDirectorMutation<TVars, TRes>(fn: (v: TVars) => Promise<TRes>) {
 const post = <T>(url: string, body: unknown) =>
   api.post<ApiResponse<T>>(url, body).then((r) => r.data.data);
 
+/** Удалить курс: только без групп и без прогресса учеников */
+export const useDeleteTrack = () => useDirectorMutation((id: string) => api.delete(E.track(id)));
 export const useCreateTrack = () =>
   useDirectorMutation((b: { title: string; description: string }) => post<Track>(E.tracks, b));
 export const useCreateModule = (trackId: string) =>

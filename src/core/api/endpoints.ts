@@ -70,6 +70,7 @@ export const ENDPOINTS = {
   director: {
     dashboard: '/director/dashboard',
     tracks: '/director/tracks',
+    track: (id: string) => `/director/tracks/${id}`,
     trackModules: (trackId: string) => `/director/tracks/${trackId}/modules`,
     moduleLessons: (moduleId: string) => `/director/modules/${moduleId}/lessons`,
     lesson: (id: string) => `/director/lessons/${id}`,

@@ -1,13 +1,16 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { generatePath, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { FiLayers, FiPlus, FiUsers } from 'react-icons/fi';
+import { FiLayers, FiPlus, FiTrash2, FiUsers } from 'react-icons/fi';
+import { getApiErrorMessage } from '@/core/api/axiosClient';
+import type { Track } from '@/core/types/models';
 import { PATHS } from '@/core/config/paths';
 import {
   Badge,
   Button,
   Card,
   ErrorState,
+  IconButton,
   Input,
   Loader,
   Modal,
@@ -15,12 +18,13 @@ import {
   Textarea,
   toast,
 } from '@/shared/ui';
-import { useDirectorTracks, useCreateTrack } from '../api/directorApi';
+import { useDirectorTracks, useCreateTrack, useDeleteTrack } from '../api/directorApi';
 
 export default function TracksDirectorPage() {
   const { t } = useTranslation();
   const { data, isLoading, isError, refetch } = useDirectorTracks();
   const create = useCreateTrack();
+  const remove = useDeleteTrack();
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -40,6 +44,18 @@ export default function TracksDirectorPage() {
         },
       },
     );
+
+  const onDelete = (e: MouseEvent, tr: Track) => {
+    // кнопка внутри ссылки на курс — не открываем курс
+    e.preventDefault();
+    e.stopPropagation();
+    if (!window.confirm(t('tracks.deleteConfirm', { title: tr.title }))) return;
+    remove.mutate(tr.id, {
+      onSuccess: () => toast(t('tracks.deleted'), 'success'),
+      // например «По этому курсу есть группы…»
+      onError: (err) => toast(getApiErrorMessage(err), 'error'),
+    });
+  };
 
   return (
     <>
@@ -71,13 +87,21 @@ export default function TracksDirectorPage() {
                 )}
               </div>
               <p className="text-sm text-muted">{tr.description}</p>
-              <div className="mt-auto flex gap-4 pt-2 text-sm text-muted">
+              <div className="mt-auto flex items-center gap-4 pt-2 text-sm text-muted">
                 <span className="flex items-center gap-1.5">
                   <FiLayers /> {t('student.modulesCount', { count: tr.modulesCount })}
                 </span>
                 <span className="flex items-center gap-1.5">
                   <FiUsers /> {tr.studentsCount}
                 </span>
+                <IconButton
+                  label={t('tracks.delete')}
+                  className="ml-auto hover:text-danger"
+                  disabled={remove.isPending}
+                  onClick={(e) => onDelete(e, tr)}
+                >
+                  <FiTrash2 />
+                </IconButton>
               </div>
             </Card>
           </Link>
