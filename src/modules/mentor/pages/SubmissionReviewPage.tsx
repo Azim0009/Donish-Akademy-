@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiCheck, FiX } from 'react-icons/fi';
+import { getApiErrorMessage } from '@/core/api/axiosClient';
 import { PATHS } from '@/core/config/paths';
 import { formatDateTime } from '@/core/utils/format';
 import { submissionTone } from '@/shared/lib/statusTone';
@@ -28,6 +29,8 @@ export default function SubmissionReviewPage() {
           toast(status === 'passed' ? t('mentor.passedToast', { name: s.studentName }) : t('mentor.failedToast', { name: s.studentName }));
           navigate(PATHS.mentor.reviewQueue);
         },
+        // например «Напишите ученику, что исправить» или «Работа уже проверена»
+        onError: (e) => toast(getApiErrorMessage(e), 'error'),
       },
     );
 

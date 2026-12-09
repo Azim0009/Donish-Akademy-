@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { generatePath, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiCheckCircle, FiSend } from 'react-icons/fi';
+import { getApiErrorMessage } from '@/core/api/axiosClient';
 import { PATHS } from '@/core/config/paths';
 import type { CodeFiles } from '@/core/types/models';
 import { Badge, Button, Card, ErrorState, Loader, PageHeader, toast } from '@/shared/ui';
@@ -22,6 +23,8 @@ export default function LessonEditorPage() {
   const send = () =>
     submit.mutate(code ?? lesson.exercise.starterCode, {
       onSuccess: () => toast(t('editor.submitted')),
+      // например «Предыдущая работа ещё на проверке» или «Это задание уже принято»
+      onError: (e) => toast(getApiErrorMessage(e), 'error'),
     });
 
   return (
