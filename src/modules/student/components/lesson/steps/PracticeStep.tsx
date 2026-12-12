@@ -4,6 +4,7 @@ import { FiCheckCircle, FiCode } from 'react-icons/fi';
 import { PATHS } from '@/core/config/paths';
 import type { Lesson } from '@/core/types/models';
 import { Button } from '@/shared/ui';
+import { SubmissionNote } from '../SubmissionStatus';
 
 /**
  * Практика. В MVP — только type='code'. Остальные типы заложены под направления V1
@@ -16,6 +17,11 @@ export function PracticeStep({ lesson }: { lesson: Lesson }) {
     <div className="grid gap-6 lg:grid-cols-[1fr_280px]">
       <div>
         <h2 className="h-display text-xl">{ex.title}</h2>
+        {lesson.mySubmission && (
+          <div className="mt-3">
+            <SubmissionNote submission={lesson.mySubmission} />
+          </div>
+        )}
         <p className="mt-2 max-w-[60ch] text-[16px] leading-7">{ex.description}</p>
         <h3 className="mb-2 mt-6 text-sm font-semibold">{t('lesson.criteria')}</h3>
         <ul className="flex flex-col gap-2">

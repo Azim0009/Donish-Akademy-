@@ -54,5 +54,11 @@ export const useCompleteLesson = () => {
   });
 };
 
-export const useSubmitExercise = (exerciseId: string) =>
-  useMutation({ mutationFn: (code: CodeFiles) => learningApi.submitExercise(exerciseId, code) });
+// id задания = id урока, поэтому после отправки обновляем урок (статус домашки)
+export const useSubmitExercise = (exerciseId: string) => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (code: CodeFiles) => learningApi.submitExercise(exerciseId, code),
+    onSuccess: () => qc.invalidateQueries({ queryKey: learningKeys.lesson(exerciseId) }),
+  });
+};

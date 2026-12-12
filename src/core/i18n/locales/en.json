@@ -350,7 +350,11 @@
   "submission": {
     "pending": "Pending",
     "passed": "Accepted",
-    "failed": "Changes requested"
+    "failed": "Changes requested",
+    "feedback": "Mentor's comment",
+    "waitReview": "Your work is under review — wait for your mentor",
+    "done": "Assignment accepted ✅",
+    "fixAndResend": "Fix it based on the comment and submit again"
   },
   "director": {
     "dashboardTitle": "Dushanbe branch",

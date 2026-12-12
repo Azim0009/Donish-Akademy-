@@ -230,6 +230,15 @@ export interface Lesson {
   exercise: Exercise;
   quiz: QuizQuestion[];
   nextLessonId: ID | null;
+  /** Последняя отправка домашки этим учеником (только в кабинете ученика) */
+  mySubmission?: MySubmission | null;
+}
+
+export interface MySubmission {
+  status: SubmissionStatus;
+  feedback: string | null;
+  attempt: number;
+  code: CodeFiles;
 }
 
 export type SubmissionStatus = 'pending' | 'passed' | 'failed';

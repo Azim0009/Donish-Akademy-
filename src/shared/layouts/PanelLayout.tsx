@@ -107,7 +107,8 @@ export function PanelLayout({ titleKey, basePath, menu, topNav }: Props) {
           <p className="text-xs text-muted">{t('layout.branch')}</p>
           <p className="text-sm font-medium">
             {user.branchId
-              ? t(`branches.${user.branchId}`, { defaultValue: user.branchId })
+              ? (user.branchName ??
+                t(`branches.${user.branchId}`, { defaultValue: user.branchId }))
               : t('layout.allBranches')}
           </p>
         </div>

@@ -53,6 +53,8 @@ export default function SubmissionReviewPage() {
               <p className="text-xs text-muted">{formatDateTime(s.submittedAt)}</p>
             </div>
           </Card>
+          {/* после проверки без комментария пустой блок не показываем */}
+          {(s.status === 'pending' || s.feedback) && (
           <Card className="flex flex-col gap-4 p-5">
             {s.status === 'pending' ? (
               <>
@@ -74,6 +76,7 @@ export default function SubmissionReviewPage() {
               </>
             )}
           </Card>
+          )}
         </div>
       </div>
     </>

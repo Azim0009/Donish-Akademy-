@@ -5,9 +5,10 @@ import { FiCheckCircle, FiSend } from 'react-icons/fi';
 import { getApiErrorMessage } from '@/core/api/axiosClient';
 import { PATHS } from '@/core/config/paths';
 import type { CodeFiles } from '@/core/types/models';
-import { Badge, Button, Card, ErrorState, Loader, PageHeader, toast } from '@/shared/ui';
+import { Button, Card, ErrorState, Loader, PageHeader, toast } from '@/shared/ui';
 import { CodeEditorPanel } from '@/shared/editor/CodeEditorPanel';
 import { useLesson, useSubmitExercise } from '../hooks/useLearning';
+import { SubmissionBadge, SubmissionNote } from '../components/lesson/SubmissionStatus';
 
 /** Практика: условие + Monaco + live preview + отправка решения ментору */
 export default function LessonEditorPage() {
@@ -20,8 +21,14 @@ export default function LessonEditorPage() {
   if (isLoading) return <Loader />;
   if (isError || !lesson) return <ErrorState onRetry={refetch} />;
 
+  const mine = lesson.mySubmission;
+  // пока работа на проверке или уже зачтена — отправлять снова нельзя
+  const locked = mine?.status === 'pending' || mine?.status === 'passed';
+  // в редакторе — последнее решение ученика (чтобы исправить по комментарию)
+  const startCode = mine?.code ?? lesson.exercise.starterCode;
+
   const send = () =>
-    submit.mutate(code ?? lesson.exercise.starterCode, {
+    submit.mutate(code ?? startCode, {
       onSuccess: () => toast(t('editor.submitted')),
       // например «Предыдущая работа ещё на проверке» или «Это задание уже принято»
       onError: (e) => toast(getApiErrorMessage(e), 'error'),
@@ -32,13 +39,14 @@ export default function LessonEditorPage() {
       <PageHeader
         back={{ to: generatePath(PATHS.student.lesson, { lessonId }), label: lesson.title }}
         title={lesson.exercise.title}
-        meta={submit.data && <Badge tone="amber" dot>{t('editor.onReview')}</Badge>}
+        meta={<SubmissionBadge submission={mine} />}
         actions={
-          <Button onClick={send} loading={submit.isPending} leftIcon={<FiSend />}>
+          <Button onClick={send} loading={submit.isPending} disabled={locked} leftIcon={<FiSend />}>
             {t('editor.submit')}
           </Button>
         }
       />
+      {mine && <SubmissionNote submission={mine} />}
       <Card className="flex flex-col gap-3 p-5 lg:flex-row lg:items-start lg:gap-8">
         <p className="max-w-[60ch] flex-1">{lesson.exercise.description}</p>
         <ul className="flex flex-col gap-1.5 lg:w-[360px]">
@@ -49,7 +57,7 @@ export default function LessonEditorPage() {
           ))}
         </ul>
       </Card>
-      <CodeEditorPanel initialCode={lesson.exercise.starterCode} onChange={setCode} height={480} />
+      <CodeEditorPanel initialCode={startCode} onChange={setCode} height={480} />
     </div>
   );
 }
