@@ -15,13 +15,15 @@ export const learningKeys = {
 export const useTracks = () =>
   useQuery({ queryKey: learningKeys.tracks, queryFn: learningApi.getTracks });
 
+// пустой id (курс ещё не загружен) — запрос не отправляем
 export const useTrack = (id: string) =>
-  useQuery({ queryKey: learningKeys.track(id), queryFn: () => learningApi.getTrack(id) });
+  useQuery({ queryKey: learningKeys.track(id), queryFn: () => learningApi.getTrack(id), enabled: !!id });
 
 export const useModules = (trackId: string) =>
   useQuery({
     queryKey: learningKeys.modules(trackId),
     queryFn: () => learningApi.getModules(trackId),
+    enabled: !!trackId,
   });
 
 export const useLesson = (id: string) =>

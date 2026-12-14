@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FiExternalLink, FiPlus, FiUserCheck } from 'react-icons/fi';
-import { PATHS } from '@/core/config/paths';
+import { FiPlus, FiUserCheck } from 'react-icons/fi';
 import { formatTjs } from '@/shared/lib/partners';
 import {
   Avatar,
@@ -42,22 +41,6 @@ export default function PartnersPage() {
             <p className="truncate text-xs text-muted">{p.specialty}</p>
           </div>
         </div>
-      ),
-    },
-    {
-      key: 'link',
-      header: t('superAdmin.partners.link'),
-      hideOnMobile: true,
-      cell: (p) => (
-        <a
-          href={PATHS.partnerPage.replace(':code', p.code)}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1 text-sm text-brand-strong hover:underline"
-          onClick={(e) => e.stopPropagation()}
-        >
-          /p/{p.code} <FiExternalLink aria-hidden />
-        </a>
       ),
     },
     {

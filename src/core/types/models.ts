@@ -674,7 +674,7 @@ export interface Partner {
 }
 
 export type PartnerStudentStatus = 'new' | 'enrolled' | 'rejected';
-/** Ученик (заявка), пришедший по ссылке партнёра */
+/** Ученик партнёра (добавляет сам партнёр) */
 export interface PartnerStudent {
   id: ID;
   partnerId: ID;
@@ -694,16 +694,6 @@ export interface PartnerDashboard {
   /** Доход партнёра в месяц: ученики × цена × доля */
   monthlyIncome: number;
   recent: PartnerStudent[];
-}
-
-/** Публичная страница партнёра */
-export interface PartnerPublic {
-  name: string;
-  specialty: string;
-  bio: string;
-  code: string;
-  /** Опубликованные курсы с программой: модули и названия уроков */
-  courses: (PartnerCourse & { program: { title: string; lessons: string[] }[] })[];
 }
 
 // ---------- AI-ментор ----------

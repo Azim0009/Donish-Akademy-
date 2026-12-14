@@ -44,7 +44,8 @@ export default function MyScoresPage() {
   const isCurrent = month === data.currentMonth;
   const r = monthResult(m?.weeks ?? [], m?.extra);
   const main = r.done ? r.avg : r.pace;
-  const anyData = r.filled > 0;
+  // хотя бы один балл в месяце (неделя может быть ещё не заполнена до конца)
+  const anyData = r.totals.some((x) => x !== null);
 
   const hint = r.done
     ? t(`scores.my.hint.${r.status}`, { n: PASS })

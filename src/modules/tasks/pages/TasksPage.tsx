@@ -1,4 +1,5 @@
-import { useState, type DragEvent } from 'react';
+import { useEffect, useState, type DragEvent } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   FiAlertCircle,
@@ -59,6 +60,16 @@ export default function TasksPage() {
   const [search, setSearch] = useState('');
   const [open, setOpen] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
+  // переход из уведомления: ?scope=created&task=<id> — нужная вкладка и открытая задача
+  const [params, setParams] = useSearchParams();
+  useEffect(() => {
+    const s = params.get('scope');
+    const task = params.get('task');
+    if (!s && !task) return;
+    if (s === 'mine' || s === 'created' || s === 'all') setScope(s);
+    if (task) setOpen(task);
+    setParams({}, { replace: true });
+  }, [params, setParams]);
   const { data, isLoading, isError, refetch } = useTasks({ scope, search });
   const mine = useTasks({ scope: 'mine' });
   const created = useTasks({ scope: 'created' });

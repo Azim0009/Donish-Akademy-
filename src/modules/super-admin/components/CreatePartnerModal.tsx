@@ -14,14 +14,12 @@ import { Button, Input, Modal, toast } from '@/shared/ui';
 import { useCreatePartner } from '../api/superAdminApi';
 
 const PHONE = /^\+?[\d\s()-]{9,20}$/;
-const CODE = /^[a-z0-9-]{3,30}$/;
 
-/** Новый преподаватель-партнёр: данные, код ссылки, доля, логин и пароль */
+/** Новый преподаватель-партнёр: данные, доля, логин и пароль */
 export function CreatePartnerModal({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   const create = useCreatePartner();
-  const [f, setF] = useState({ name: '', phone: '', specialty: '', code: '', share: '30' });
-  const [codeTouched, setCodeTouched] = useState(false);
+  const [f, setF] = useState({ name: '', phone: '', specialty: '', share: '30' });
   const [login, setLogin] = useState('');
   const [loginTouched, setLoginTouched] = useState(false);
   const [password, setPassword] = useState(() => generatePassword());
@@ -29,13 +27,11 @@ export function CreatePartnerModal({ onClose }: { onClose: () => void }) {
   const [created, setCreated] = useState<CreatedCredentials | null>(null);
 
   const auto = loginFromName(f.name);
-  const code = codeTouched ? f.code : (auto.split('.')[0] ?? '');
   const loginValue = loginTouched ? login : auto;
   const errors = {
     name: f.name.trim().length < 3 ? t('superAdmin.partners.nameError') : undefined,
     phone: !PHONE.test(f.phone.trim()) ? t('validation.phone') : undefined,
     specialty: f.specialty.trim().length < 2 ? t('validation.required') : undefined,
-    code: !CODE.test(code) ? t('superAdmin.partners.codeError') : undefined,
     share: !(Number(f.share) >= 5 && Number(f.share) <= 70)
       ? t('superAdmin.partners.shareError')
       : undefined,
@@ -54,7 +50,6 @@ export function CreatePartnerModal({ onClose }: { onClose: () => void }) {
         name: f.name.trim(),
         phone: f.phone.trim(),
         specialty: f.specialty.trim(),
-        code,
         sharePercent: Number(f.share),
         login: loginValue,
         password,
@@ -120,17 +115,6 @@ export function CreatePartnerModal({ onClose }: { onClose: () => void }) {
             value={f.specialty}
             onChange={set('specialty')}
             error={show('specialty')}
-          />
-          <Input
-            label={t('superAdmin.partners.code')}
-            id="pt-code"
-            hint={`${window.location.origin}/p/${code || '…'}`}
-            value={code}
-            onChange={(e) => {
-              setCodeTouched(true);
-              setF((x) => ({ ...x, code: e.target.value.toLowerCase() }));
-            }}
-            error={show('code')}
           />
           <Input
             label={t('superAdmin.partners.share')}

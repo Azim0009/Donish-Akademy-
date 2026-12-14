@@ -522,7 +522,7 @@
     "partners": {
       "description": "External teachers with their own courses and link. They get a share of their students’ payments.",
       "create": "Add partner",
-      "createHint": "The partner gets a login, their own /p/… link and a workspace for courses.",
+      "createHint": "The partner gets a login, password and a workspace for courses and students.",
       "partner": "Partner",
       "link": "Link",
       "courses": "Courses",
@@ -1407,14 +1407,14 @@
     "applications": "Applications",
     "enrolled": "Studying",
     "income": "Your income / mo",
-    "recent": "New applications",
+    "recent": "New students",
     "allStudents": "All students →",
-    "noApplications": "No applications yet",
-    "noApplicationsHint": "Share your link in WhatsApp or Telegram — applications will appear here.",
-    "coursesHint": "Published courses are shown on your page via your link.",
+    "noApplications": "No students yet",
+    "noApplicationsHint": "Add a student in “Students” — click “Add student”.",
+    "coursesHint": "Create a course, add modules and lessons, then publish it.",
     "noCourses": "No courses yet",
     "noCoursesHint": "Create your first course and publish it.",
-    "studentsHint": "Applications and students who came via your link.",
+    "studentsHint": "Your students. Add them yourself — you get a share of their payments.",
     "courseCol": "Course",
     "dateCol": "Date",
     "statusCol": "Status",
@@ -1431,7 +1431,7 @@
       "enrolled": "{{name}} enrolled in the course",
       "rejected": "{{name}}’s application rejected"
     },
-    "waText": "Hello, {{name}}! This is about your application to “{{course}}” at Donish Academy.",
+    "waText": "Hi {{name}}! This is about the “{{course}}” course at Donish Academy.",
     "level": {
       "beginner": "Beginner",
       "intermediate": "Intermediate",
@@ -1500,7 +1500,15 @@
       "deleteLessonHint": "Lesson “{{title}}” will be deleted.",
       "cannotUndo": "This cannot be undone.",
       "deleted": "Deleted"
-    }
+    },
+    "addStudent": "Add student",
+    "addStudentHint": "The student is enrolled in your course right away.",
+    "studentName": "Full name",
+    "studentPhone": "Phone",
+    "studentCourse": "Course",
+    "chooseCourse": "Choose a course",
+    "noCoursesYet": "Create a course in “Courses” first.",
+    "studentAdded": "{{name}} added"
   },
   "partnerPage": {
     "badge": "Donish Academy partner teacher",

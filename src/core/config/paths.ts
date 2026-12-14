@@ -12,7 +12,6 @@ export const PATHS = {
   resetPassword: '/reset-password/:token',
   app: '/app',
   /** Страница преподавателя-партнёра по его ссылке */
-  partnerPage: '/p/:code',
   forbidden: '/403',
 
   // Student — кабинет ученика

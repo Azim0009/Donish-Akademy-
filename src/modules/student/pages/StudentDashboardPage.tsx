@@ -2,13 +2,12 @@ import { generatePath, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiArrowRight, FiAward, FiBookOpen, FiTrendingUp } from 'react-icons/fi';
 import { PATHS } from '@/core/config/paths';
-import { MAIN_TRACK } from '@/core/config/course';
 import { LiveSessionCard } from '@/shared/components/LiveSessionCard';
 import { useNow } from '@/shared/hooks/useNow';
 import { nextSession } from '@/shared/lib/liveSession';
 import { useAuthStore } from '@/core/auth/authStore';
 import { Button, Card, ErrorState, Loader, Section, StatCard } from '@/shared/ui';
-import { useModules, useMyLiveSessions, useProgress } from '../hooks/useLearning';
+import { useModules, useMyLiveSessions, useProgress, useTrack } from '../hooks/useLearning';
 import { LearningPath } from '../components/LearningPath';
 import { LevelCard } from '../components/LevelCard';
 
@@ -16,11 +15,14 @@ export default function StudentDashboardPage() {
   const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const progress = useProgress();
-  const modules = useModules(MAIN_TRACK.id);
+  // курс ученика — из прогресса (у каждого филиала свои курсы)
+  const trackId = progress.data?.trackId ?? '';
+  const modules = useModules(trackId);
+  const track = useTrack(trackId);
   const live = useMyLiveSessions();
   const now = useNow();
 
-  if (progress.isLoading || modules.isLoading) return <Loader />;
+  if (progress.isLoading) return <Loader />;
   if (progress.isError || !progress.data) return <ErrorState onRetry={() => progress.refetch()} />;
 
   const p = progress.data;
@@ -67,17 +69,19 @@ export default function StudentDashboardPage() {
         <StatCard label={t('student.quizAverage')} value={`${p.quizAverage}%`} icon={<FiAward />} tone="info" />
       </div>
 
-      <Section
-        title={t('student.roadmap')}
-        description={MAIN_TRACK.title}
-        action={
-          <Link to={generatePath(PATHS.student.track, { trackId: MAIN_TRACK.id })} className="text-sm font-medium text-brand-strong hover:underline">
-            {t('common.openAll')}
-          </Link>
-        }
-      >
-        {modules.data && <LearningPath modules={modules.data} />}
-      </Section>
+      {p.trackId && (
+        <Section
+          title={t('student.roadmap')}
+          description={track.data?.title}
+          action={
+            <Link to={generatePath(PATHS.student.track, { trackId: p.trackId })} className="text-sm font-medium text-brand-strong hover:underline">
+              {t('common.openAll')}
+            </Link>
+          }
+        >
+          {modules.isLoading ? <Loader /> : modules.data && <LearningPath modules={modules.data} />}
+        </Section>
+      )}
     </div>
   );
 }

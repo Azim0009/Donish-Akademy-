@@ -45,10 +45,6 @@ export const ENDPOINTS = {
     lesson: (id: string) => `/partner/lessons/${id}`,
   },
   ai: { ask: '/ai/ask' },
-  publicPartner: {
-    page: (code: string) => `/public/partners/${code}`,
-    apply: (code: string) => `/public/partners/${code}/apply`,
-  },
   mentor: {
     dashboard: '/mentor/dashboard',
     groups: '/mentor/groups',

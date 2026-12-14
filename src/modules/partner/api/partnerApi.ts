@@ -9,7 +9,6 @@ import type {
   PartnerCourse,
   PartnerCourseInput,
   PartnerDashboard,
-  PartnerPublic,
   PartnerStudent,
   PartnerStudentStatus,
 } from '@/core/types/models';
@@ -46,23 +45,12 @@ export const useSetCourseStatus = () =>
     api.patch(E.course(id), { status }),
   );
 export const useDeleteCourse = () => usePartnerMutation((id: string) => api.delete(E.course(id)));
+export const useAddPartnerStudent = () =>
+  usePartnerMutation((b: { name: string; phone: string; courseId: string }) => api.post(E.students, b));
 export const useSetStudentStatus = () =>
   usePartnerMutation(({ id, status }: { id: string; status: PartnerStudentStatus }) =>
     api.patch(E.student(id), { status }),
   );
-
-// --- Публичная страница партнёра ---
-export const usePartnerPublic = (code: string) =>
-  useQuery({
-    queryKey: ['public', 'partner', code],
-    queryFn: () => get<PartnerPublic>(ENDPOINTS.publicPartner.page(code)),
-    retry: false,
-  });
-export const useApplyToPartner = (code: string) =>
-  useMutation({
-    mutationFn: (b: { name: string; phone: string; courseId: string }) =>
-      api.post(ENDPOINTS.publicPartner.apply(code), b),
-  });
 
 // --- Конструктор курса: модули и уроки ---
 export const usePartnerCourseBuilder = (courseId: string) =>

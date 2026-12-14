@@ -241,7 +241,7 @@ export const usePartners = () =>
   useQuery({ queryKey: ['super-admin', 'partners'], queryFn: () => get<PartnerRow[]>(E.partners) });
 export const useCreatePartner = () =>
   useSuperMutation(
-    (b: { name: string; phone: string; specialty: string; code: string; sharePercent: number; login: string; password: string }) =>
+    (b: { name: string; phone: string; specialty: string; sharePercent: number; login: string; password: string }) =>
       api.post<ApiResponse<Partner>>(E.partners, b).then((r) => r.data.data),
   );
 export const useUpdatePartner = () =>

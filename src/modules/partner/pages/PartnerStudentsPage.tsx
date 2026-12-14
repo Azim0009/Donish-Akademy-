@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FiCheck, FiMessageCircle, FiX } from 'react-icons/fi';
+import { FiCheck, FiMessageCircle, FiUserPlus, FiX } from 'react-icons/fi';
 import { formatDate } from '@/core/utils/format';
 import type { PartnerStudent, PartnerStudentStatus } from '@/core/types/models';
 import { whatsappLink } from '@/shared/lib/credentials';
@@ -20,15 +20,17 @@ import {
   type Column,
 } from '@/shared/ui';
 import { usePartnerStudents, useSetStudentStatus } from '../api/partnerApi';
+import { AddPartnerStudentModal } from '../components/AddPartnerStudentModal';
 
 type Filter = 'all' | PartnerStudentStatus;
 
-/** Ученики и заявки, пришедшие по ссылке партнёра */
+/** Ученики партнёра: добавляет сам, меняет статус, пишет в WhatsApp */
 export default function PartnerStudentsPage() {
   const { t } = useTranslation();
   const { data, isLoading, isError, refetch } = usePartnerStudents();
   const setStatus = useSetStudentStatus();
   const [filter, setFilter] = useState<Filter>('all');
+  const [adding, setAdding] = useState(false);
   if (isLoading) return <Loader />;
   if (isError || !data) return <ErrorState onRetry={refetch} />;
 
@@ -131,7 +133,16 @@ export default function PartnerStudentsPage() {
 
   return (
     <>
-      <PageHeader title={t('pages.partner.students')} description={t('partner.studentsHint')} />
+      <PageHeader
+        title={t('pages.partner.students')}
+        description={t('partner.studentsHint')}
+        actions={
+          <Button leftIcon={<FiUserPlus />} onClick={() => setAdding(true)}>
+            {t('partner.addStudent')}
+          </Button>
+        }
+      />
+      {adding && <AddPartnerStudentModal onClose={() => setAdding(false)} />}
       <div className="-mx-1 mb-4 overflow-x-auto px-1">
         <Tabs<Filter>
           value={filter}

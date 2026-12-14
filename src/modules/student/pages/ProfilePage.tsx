@@ -3,11 +3,10 @@ import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 import { FiAward, FiLock } from 'react-icons/fi';
 import { PATHS } from '@/core/config/paths';
-import { MAIN_TRACK } from '@/core/config/course';
 import { useAuthStore } from '@/core/auth/authStore';
 import { formatDate, formatNumber } from '@/core/utils/format';
 import { Avatar, Button, Card, ErrorState, Loader, ProgressBar, Section } from '@/shared/ui';
-import { useModules, useProgress } from '../hooks/useLearning';
+import { useModules, useProgress, useTrack } from '../hooks/useLearning';
 import { ActivityCalendar } from '../components/ActivityCalendar';
 import { LevelCard } from '../components/LevelCard';
 import { CURRENCY } from '@/shared/components/Doll';
@@ -19,7 +18,8 @@ export default function ProfilePage() {
   const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const progress = useProgress();
-  const modules = useModules(MAIN_TRACK.id);
+  const modules = useModules(progress.data?.trackId ?? '');
+  const track = useTrack(progress.data?.trackId ?? '');
 
   if (progress.isLoading) return <Loader />;
   if (progress.isError || !progress.data || !user) return <ErrorState onRetry={() => progress.refetch()} />;
@@ -42,7 +42,7 @@ export default function ProfilePage() {
         <Card className="p-5">
           <p className="text-sm text-muted">{t('profile.currentTrack')}</p>
           <Link to={generatePath(PATHS.student.track, { trackId: p.trackId })} className="mt-1 block font-semibold hover:text-brand-strong">
-            {MAIN_TRACK.title}
+            {track.data?.title}
           </Link>
           <ProgressBar value={Math.round((p.completedLessons / p.totalLessons) * 100)} className="mt-3" />
           <p className="mt-2 text-xs text-muted">{t('profile.modulesDone', { done: doneModules, total: modules.data?.length ?? 3 })}</p>
