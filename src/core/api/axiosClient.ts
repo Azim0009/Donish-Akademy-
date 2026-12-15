@@ -14,6 +14,12 @@ export const api = axios.create({
 api.interceptors.request.use((config) => {
   const { accessToken, user } = useAuthStore.getState();
   if (accessToken) config.headers.Authorization = `Bearer ${accessToken}`;
+  // Пустые фильтры (groupId: '', search: '') не отправляем — иначе backend ждёт UUID и отвечает 422
+  if (config.params && typeof config.params === 'object') {
+    config.params = Object.fromEntries(
+      Object.entries(config.params).filter(([, v]) => v !== '' && v !== null && v !== undefined),
+    );
+  }
   // Только для моков: подсказываем MSW, какая роль делает запрос.
   // Реальный backend берёт роль из JWT, этот заголовок он игнорирует.
   if (env.useMocks && user) {
