@@ -30,11 +30,8 @@ export default function LandingPage() {
           <h1 className="h-display text-[38px] leading-[1.08] sm:text-[52px]">{t('landing.title')}</h1>
           <p className="mt-5 max-w-lg text-lg text-muted">{t('landing.subtitle')}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to={PATHS.register}>
-              <Button size="lg" rightIcon={<FiArrowRight />} tabIndex={-1}>{t('landing.start')}</Button>
-            </Link>
             <Link to={PATHS.login}>
-              <Button size="lg" variant="secondary" tabIndex={-1}>{t('landing.haveAccount')}</Button>
+              <Button size="lg" rightIcon={<FiArrowRight />} tabIndex={-1}>{t('auth.login')}</Button>
             </Link>
           </div>
           <p className="mt-6 text-sm text-muted">{t('landing.free')}</p>
@@ -108,8 +105,8 @@ export default function LandingPage() {
             <h2 className="h-display text-[28px] leading-tight">{t('landing.ctaTitle')}</h2>
             <p className="mt-2 opacity-85">{t('landing.ctaText')}</p>
           </div>
-          <Link to={PATHS.register}>
-            <Button size="lg" className="bg-white !text-brand-strong hover:bg-white/90" tabIndex={-1}>{t('landing.start')}</Button>
+          <Link to={PATHS.login}>
+            <Button size="lg" className="bg-white !text-brand-strong hover:bg-white/90" tabIndex={-1}>{t('auth.login')}</Button>
           </Link>
         </div>
       </section>

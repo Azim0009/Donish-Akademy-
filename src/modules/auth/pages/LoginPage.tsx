@@ -155,12 +155,6 @@ export default function LoginPage() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-muted">
-        {t('auth.noAccount')}{' '}
-        <Link to={PATHS.register} className="font-medium text-brand-strong hover:underline">
-          {t('auth.register')}
-        </Link>
-      </p>
 
       {env.useMocks && (
         <div className="mt-8 rounded-card border border-dashed border-line p-4">

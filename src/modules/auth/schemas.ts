@@ -15,18 +15,6 @@ export const loginSchema = z.object({
   password: z.string().min(1, 'validation.required'),
 });
 
-export const registerSchema = z
-  .object({
-    name: z.string().min(2, 'validation.nameMin'),
-    email,
-    password,
-    confirmPassword: z.string(),
-  })
-  .refine((d) => d.password === d.confirmPassword, {
-    message: 'validation.passwordsMatch',
-    path: ['confirmPassword'],
-  });
-
 export const forgotPasswordSchema = z.object({ email });
 
 export const resetPasswordSchema = z
@@ -37,6 +25,5 @@ export const resetPasswordSchema = z
   });
 
 export type LoginForm = z.infer<typeof loginSchema>;
-export type RegisterForm = z.infer<typeof registerSchema>;
 export type ForgotPasswordForm = z.infer<typeof forgotPasswordSchema>;
 export type ResetPasswordForm = z.infer<typeof resetPasswordSchema>;

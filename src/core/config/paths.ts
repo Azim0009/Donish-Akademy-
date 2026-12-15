@@ -7,7 +7,6 @@ export const PATHS = {
   // Публичные
   home: '/',
   login: '/login',
-  register: '/register',
   forgotPassword: '/forgot-password',
   resetPassword: '/reset-password/:token',
   app: '/app',

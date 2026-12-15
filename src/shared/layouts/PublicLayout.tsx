@@ -27,11 +27,8 @@ export function PublicLayout() {
               </Link>
             ) : (
               <>
-                <Link to={PATHS.login} className="hidden px-2 text-sm font-medium hover:text-brand-strong sm:block">
-                  {t('auth.login')}
-                </Link>
-                <Link to={PATHS.register}>
-                  <Button size="sm" tabIndex={-1}>{t('landing.start')}</Button>
+                <Link to={PATHS.login}>
+                  <Button size="sm" tabIndex={-1}>{t('auth.login')}</Button>
                 </Link>
               </>
             )}

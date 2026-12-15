@@ -73,21 +73,6 @@ export const authHandlers = [
     return ok({ user: toUser(u), accessToken: `mock-token-${u.role}` });
   }),
 
-  http.post(url(ENDPOINTS.auth.register), async ({ request }) => {
-    const body = (await request.json()) as { name: string; email: string };
-    if (allUsers.some((u) => u.email === body.email))
-      return fail(409, 'EMAIL_ALREADY_EXISTS', 'Этот email уже зарегистрирован');
-    const user = {
-      ...DEV_USERS.student,
-      id: `user_${Date.now()}`,
-      name: body.name,
-      email: body.email,
-      xp: 0,
-      level: 1,
-    };
-    return ok({ user, accessToken: 'mock-token-student' });
-  }),
-
   http.post(url(ENDPOINTS.auth.refresh), () => ok({ accessToken: 'mock-token-refreshed' })),
   http.post(url(ENDPOINTS.auth.logout), () => ok(null)),
   http.post(url(ENDPOINTS.auth.forgotPassword), () => ok(null)),

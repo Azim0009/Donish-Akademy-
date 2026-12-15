@@ -1,7 +1,6 @@
 /** Все эндпоинты backend (без префикса /api/v1 — он в baseURL) */
 export const ENDPOINTS = {
   auth: {
-    register: '/auth/register',
     login: '/auth/login',
     refresh: '/auth/refresh',
     logout: '/auth/logout',
