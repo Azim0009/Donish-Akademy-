@@ -904,7 +904,8 @@
       "login": "Login",
       "date": "Date",
       "city": "City"
-    }
+    },
+    "readOnlyNote": "Contract templates are the same for the whole network — only SuperAdmin can change them. A new employee's contract is created from the template automatically."
   },
   "dashboard": {
     "allBranches": "All branches",

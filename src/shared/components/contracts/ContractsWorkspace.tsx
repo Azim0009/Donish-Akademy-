@@ -147,6 +147,8 @@ function TemplatesList({ scope }: { scope: ContractsScope }) {
   const { data, isLoading, isError, refetch } = useContractTemplates(scope);
   const save = useSaveTemplate(scope);
   const [edit, setEdit] = useState<ContractTemplate | null>(null);
+  // шаблоны общие для всей сети — меняет только SuperAdmin, директор только смотрит
+  const canEdit = scope === 'superAdmin';
 
   if (isLoading) return <Loader />;
   if (isError || !data) return <ErrorState onRetry={refetch} />;
@@ -154,7 +156,7 @@ function TemplatesList({ scope }: { scope: ContractsScope }) {
   return (
     <>
       <p className="mb-4 rounded-ctl bg-amber-soft px-4 py-3 text-[13px] text-amber">
-        {t('contracts.demoNote')}
+        {t(canEdit ? 'contracts.demoNote' : 'contracts.readOnlyNote')}
       </p>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {data.map((tpl) => (
@@ -178,9 +180,11 @@ function TemplatesList({ scope }: { scope: ContractsScope }) {
               {t('contracts.updated', { date: formatDateTime(tpl.updatedAt), who: tpl.updatedBy })}
             </p>
             <div className="flex flex-wrap gap-2">
-              <Button size="sm" leftIcon={<FiEdit2 />} onClick={() => setEdit(tpl)}>
-                {t('common.edit')}
-              </Button>
+              {canEdit && (
+                <Button size="sm" leftIcon={<FiEdit2 />} onClick={() => setEdit(tpl)}>
+                  {t('common.edit')}
+                </Button>
+              )}
               <ContractActions
                 title={tpl.title}
                 body={tpl.body}
@@ -191,7 +195,7 @@ function TemplatesList({ scope }: { scope: ContractsScope }) {
           </Card>
         ))}
       </div>
-      {edit && (
+      {canEdit && edit && (
         <TemplateEditorModal
           template={edit}
           onClose={() => setEdit(null)}
