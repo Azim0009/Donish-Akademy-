@@ -64,6 +64,10 @@ export const useResetStudentPassword = () =>
     post<UserListItem>(E.studentPassword(id), { password }),
   );
 
+/** Снять блок входа (ученик ошибся паролем 3+ раза) */
+export const useUnlockStudent = () =>
+  useAdminMutation((id: string) => post<UserListItem>(E.studentUnlock(id), {}));
+
 /** Записались через отдел продаж, аккаунта ещё нет */
 export const useWonLeads = () =>
   useQuery({ queryKey: ['administrator', 'won-leads'], queryFn: () => get<Lead[]>(E.wonLeads) });

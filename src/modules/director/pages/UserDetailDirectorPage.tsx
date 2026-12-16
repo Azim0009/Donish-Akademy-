@@ -2,7 +2,7 @@ import { generatePath, Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiLock, FiMail, FiPhone, FiUnlock } from 'react-icons/fi';
 import { PATHS } from '@/core/config/paths';
-import { formatDate, formatNumber, timeAgo } from '@/core/utils/format';
+import { formatDate, formatDateTime, formatNumber, timeAgo } from '@/core/utils/format';
 import {
   Avatar,
   Badge,
@@ -16,7 +16,7 @@ import {
   Section,
   toast,
 } from '@/shared/ui';
-import { useDirectorUser, useToggleBlock } from '../api/directorApi';
+import { useDirectorUser, useToggleBlock, useUnlockLogin } from '../api/directorApi';
 import { CURRENCY } from '@/shared/components/Doll';
 
 export default function UserDetailDirectorPage() {
@@ -24,6 +24,7 @@ export default function UserDetailDirectorPage() {
   const { userId = '' } = useParams();
   const { data, isLoading, isError, refetch } = useDirectorUser(userId);
   const toggle = useToggleBlock();
+  const unlock = useUnlockLogin();
 
   if (isLoading) return <Loader />;
   if (isError || !data) return <ErrorState onRetry={refetch} />;
@@ -53,6 +54,26 @@ export default function UserDetailDirectorPage() {
               </Badge>
             )}
           </div>
+          {u.loginLockedUntil && (
+            <div className="mt-4 w-full rounded-ctl bg-amber-soft p-3 text-left text-sm">
+              <p className="font-medium text-amber">
+                {t('users.loginLocked', { time: formatDateTime(u.loginLockedUntil) })}
+              </p>
+              <p className="mt-0.5 text-xs text-muted">{t('users.loginLockedHint')}</p>
+              <Button
+                size="sm"
+                variant="secondary"
+                className="mt-3"
+                leftIcon={<FiUnlock />}
+                loading={unlock.isPending}
+                onClick={() =>
+                  unlock.mutate(u.id, { onSuccess: (r) => toast(t('users.unlockedLoginToast', { name: r.name })) })
+                }
+              >
+                {t('users.unlockLogin')}
+              </Button>
+            </div>
+          )}
           <ul className="mt-5 flex w-full flex-col gap-2.5 border-t border-line pt-5 text-left text-sm">
             <li className="flex items-center gap-3">
               <FiMail className="text-muted" /> {u.email}

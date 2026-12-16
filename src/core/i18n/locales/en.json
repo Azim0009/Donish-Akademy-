@@ -485,7 +485,11 @@
     "allRoles": "All roles",
     "allBranches": "All branches",
     "allDescription": "All users across all branches",
-    "created": "Account for {{name}} created"
+    "created": "Account for {{name}} created",
+    "loginLocked": "Sign-in locked until {{time}}",
+    "unlockLogin": "Unlock sign-in",
+    "unlockedLoginToast": "{{name}} can sign in again",
+    "loginLockedHint": "Wrong password several times in a row"
   },
   "superAdmin": {
     "dashboardTitle": "Donish Academy network",

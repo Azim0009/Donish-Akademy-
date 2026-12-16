@@ -503,7 +503,11 @@
     "allRoles": "Все роли",
     "allBranches": "Все филиалы",
     "allDescription": "Все пользователи всех филиалов",
-    "created": "Аккаунт для {{name}} создан"
+    "created": "Аккаунт для {{name}} создан",
+    "loginLocked": "Вход закрыт до {{time}}",
+    "unlockLogin": "Снять блок входа",
+    "unlockedLoginToast": "{{name}} снова может войти",
+    "loginLockedHint": "Неверный пароль несколько раз подряд"
   },
   "superAdmin": {
     "dashboardTitle": "Сеть Donish Academy",

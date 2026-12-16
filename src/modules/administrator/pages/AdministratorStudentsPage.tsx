@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FiKey, FiSearch, FiUserCheck, FiUserPlus } from 'react-icons/fi';
+import { FiKey, FiSearch, FiUnlock, FiUserCheck, FiUserPlus } from 'react-icons/fi';
 import type { UserListItem } from '@/core/types/models';
-import { timeAgo } from '@/core/utils/format';
+import { formatDateTime, timeAgo } from '@/core/utils/format';
 import {
   Avatar,
   Badge,
@@ -15,9 +15,10 @@ import {
   PageHeader,
   Select,
   Table,
+  toast,
   type Column,
 } from '@/shared/ui';
-import { useAdministratorStudents, useWonLeads } from '../api/administratorApi';
+import { useAdministratorStudents, useUnlockStudent, useWonLeads } from '../api/administratorApi';
 import { AddStudentModal } from '../components/AddStudentModal';
 import { ResetPasswordModal } from '../components/ResetPasswordModal';
 
@@ -36,6 +37,7 @@ export default function AdministratorStudentsPage() {
     null | { name: string; phone: string; leadId: string } | 'empty'
   >(null);
   const [resetFor, setResetFor] = useState<UserListItem | null>(null);
+  const unlock = useUnlockStudent();
 
   const groups = useMemo(() => {
     const m = new Map<string, string>();
@@ -72,6 +74,10 @@ export default function AdministratorStudentsPage() {
       cell: (u) =>
         u.isBlocked ? (
           <Badge tone="red">{t('users.blocked')}</Badge>
+        ) : u.loginLockedUntil ? (
+          <span title={t('users.loginLockedHint')}>
+            <Badge tone="amber">{t('users.loginLocked', { time: formatDateTime(u.loginLockedUntil) })}</Badge>
+          </span>
         ) : (
           <Badge tone="green" dot>
             {t('users.active')}
@@ -89,9 +95,22 @@ export default function AdministratorStudentsPage() {
       header: '',
       className: 'w-px text-right',
       cell: (u) => (
-        <IconButton label={t('administrator.newPassword')} onClick={() => setResetFor(u)}>
-          <FiKey />
-        </IconButton>
+        <div className="flex justify-end gap-1">
+          {u.loginLockedUntil && (
+            <IconButton
+              label={t('users.unlockLogin')}
+              disabled={unlock.isPending}
+              onClick={() =>
+                unlock.mutate(u.id, { onSuccess: (r) => toast(t('users.unlockedLoginToast', { name: r.name })) })
+              }
+            >
+              <FiUnlock />
+            </IconButton>
+          )}
+          <IconButton label={t('administrator.newPassword')} onClick={() => setResetFor(u)}>
+            <FiKey />
+          </IconButton>
+        </div>
       ),
     },
   ];

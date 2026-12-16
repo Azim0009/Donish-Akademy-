@@ -56,6 +56,8 @@ export interface UserListItem {
   isBlocked: boolean;
   roles?: Role[];
   deniedSections?: string[];
+  /** вход закрыт после неверных паролей до этого времени (null — блока нет) */
+  loginLockedUntil?: string | null;
 }
 
 export type BranchStatus = 'draft' | 'active' | 'suspended' | 'archived';

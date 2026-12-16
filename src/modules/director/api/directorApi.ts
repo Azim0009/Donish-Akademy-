@@ -198,6 +198,11 @@ export const useSaveAccess = (id: string) =>
   useDirectorMutation((b: { roles: string[]; deniedSections: string[] }) =>
     api.patch<ApiResponse<UserListItem>>(E.userAccess(id), b).then((r) => r.data.data),
   );
+/** Снять блок входа после неверных паролей */
+export const useUnlockLogin = () =>
+  useDirectorMutation((id: string) =>
+    api.post<ApiResponse<UserListItem>>(E.userUnlock(id)).then((r) => r.data.data),
+  );
 export const useToggleBlock = () =>
   useDirectorMutation((id: string) =>
     api.patch<ApiResponse<UserListItem>>(E.userBlock(id)).then((r) => r.data.data),

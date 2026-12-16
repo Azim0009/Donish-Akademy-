@@ -485,7 +485,11 @@
     "allRoles": "Ҳамаи нақшҳо",
     "allBranches": "Ҳамаи филиалҳо",
     "allDescription": "Ҳамаи корбарони ҳамаи филиалҳо",
-    "created": "Аккаунт барои {{name}} сохта шуд"
+    "created": "Аккаунт барои {{name}} сохта шуд",
+    "loginLocked": "Воридшавӣ то {{time}} баста",
+    "unlockLogin": "Бастани воридро бардоштан",
+    "unlockedLoginToast": "{{name}} боз ворид шуда метавонад",
+    "loginLockedHint": "Чанд маротиба пароли нодуруст"
   },
   "superAdmin": {
     "dashboardTitle": "Шабакаи Donish Academy",
