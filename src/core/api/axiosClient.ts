@@ -10,9 +10,15 @@ export const api = axios.create({
   withCredentials: true, // refresh-токен в httpOnly cookie
 });
 
-// 1) Добавляем access-токен в каждый запрос
-api.interceptors.request.use((config) => {
-  const { accessToken, user } = useAuthStore.getState();
+// 1) Добавляем access-токен в каждый запрос.
+//    Пропуск берём ЗАРАНЕЕ, а не после ошибки 401:
+//    - после обновления страницы токена в памяти нет → сначала /auth/refresh, потом запрос;
+//    - токену осталось меньше минуты → тоже сначала обновляем.
+//    Так в Network и в логе бэкенда нет лишних красных 401.
+api.interceptors.request.use(async (config) => {
+  const isAuthCall = config.url?.startsWith('/auth/');
+  const accessToken = isAuthCall ? useAuthStore.getState().accessToken : await freshToken();
+  const { user } = useAuthStore.getState();
   if (accessToken) config.headers.Authorization = `Bearer ${accessToken}`;
   // Пустые фильтры (groupId: '', search: '') не отправляем — иначе backend ждёт UUID и отвечает 422
   if (config.params && typeof config.params === 'object') {
@@ -29,7 +35,7 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// 2) При 401 — один раз обновляем токен и повторяем запрос.
+// 2) Запасной вариант: если всё же пришёл 401 — один раз обновляем токен и повторяем запрос.
 //    Если несколько запросов упали одновременно, refresh всё равно вызывается один раз.
 let refreshPromise: Promise<string> | null = null;
 
@@ -40,6 +46,37 @@ async function refreshAccessToken(): Promise<string> {
     { withCredentials: true },
   );
   return res.data.data.accessToken;
+}
+
+/** Когда истекает токен (мс). JWT = три части через точку, во второй — JSON с exp (в секундах). */
+function tokenExpiresAt(token: string): number | null {
+  try {
+    const part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    const exp = (JSON.parse(atob(part)) as { exp?: unknown }).exp;
+    return typeof exp === 'number' ? exp * 1000 : null;
+  } catch {
+    return null; // не JWT (например, демо-токен моков) — считаем свежим
+  }
+}
+
+/** Рабочий токен для запроса: если его нет или он вот-вот истечёт — сначала обновляем. */
+async function freshToken(): Promise<string | null> {
+  const { accessToken, user } = useAuthStore.getState();
+  if (!user) return accessToken; // не вошёл — обновлять нечего
+  if (accessToken) {
+    const exp = tokenExpiresAt(accessToken);
+    if (exp === null || exp - Date.now() > 60_000) return accessToken;
+  }
+  try {
+    // все одновременные запросы ждут ОДИН refresh (refresh-токен одноразовый)
+    refreshPromise ??= refreshAccessToken().finally(() => (refreshPromise = null));
+    const token = await refreshPromise;
+    useAuthStore.getState().setAccessToken(token);
+    return token;
+  } catch {
+    useAuthStore.getState().logout(); // сессия кончилась — на страницу входа
+    return null;
+  }
 }
 
 api.interceptors.response.use(

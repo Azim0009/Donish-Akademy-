@@ -6,7 +6,7 @@ import { router } from './router/router';
 export function App() {
   return (
     <AppProviders>
-      <RouterProvider router={router} />
+      <RouterProvider router={router} future={{ v7_startTransition: true }} />
       <Toaster />
     </AppProviders>
   );
