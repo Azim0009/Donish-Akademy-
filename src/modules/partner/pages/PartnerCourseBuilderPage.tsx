@@ -48,7 +48,7 @@ export default function PartnerCourseBuilderPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { courseId = '' } = useParams();
-  const { data, isLoading, isError, refetch } = usePartnerCourseBuilder(courseId);
+  const { data, isLoading, isError, error, refetch } = usePartnerCourseBuilder(courseId);
   const createModule = useCreateModule(courseId);
   const updateModule = useUpdateModule();
   const deleteModule = useDeleteModule();
@@ -67,7 +67,7 @@ export default function PartnerCourseBuilderPage() {
   } | null>(null);
 
   if (isLoading) return <Loader />;
-  if (isError || !data) return <ErrorState onRetry={refetch} />;
+  if (isError || !data) return <ErrorState onRetry={refetch} error={error} />;
   const { course, modules } = data;
   const totalLessons = modules.reduce((s, m) => s + m.lessons.length, 0);
   const onError = (e: unknown) => toast(getApiErrorMessage(e), 'error');

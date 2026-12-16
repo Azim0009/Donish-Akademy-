@@ -10,11 +10,11 @@ import { usePartnerLesson, useSavePartnerLesson } from '../api/partnerApi';
 export default function PartnerLessonEditPage() {
   const { t } = useTranslation();
   const { lessonId = '' } = useParams();
-  const { data, isLoading, isError, refetch } = usePartnerLesson(lessonId);
+  const { data, isLoading, isError, error, refetch } = usePartnerLesson(lessonId);
   const save = useSavePartnerLesson(lessonId);
 
   if (isLoading) return <Loader />;
-  if (isError || !data) return <ErrorState onRetry={refetch} />;
+  if (isError || !data) return <ErrorState onRetry={refetch} error={error} />;
 
   return (
     <LessonEditor

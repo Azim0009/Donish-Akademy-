@@ -23,13 +23,13 @@ import { CourseFormModal } from '../components/CourseFormModal';
 /** Курсы партнёра: черновик → опубликован (виден на его странице по ссылке) */
 export default function PartnerCoursesPage() {
   const { t } = useTranslation();
-  const { data, isLoading, isError, refetch } = usePartnerCourses();
+  const { data, isLoading, isError, error, refetch } = usePartnerCourses();
   const setStatus = useSetCourseStatus();
   const remove = useDeleteCourse();
   const [edit, setEdit] = useState<PartnerCourse | null | 'new'>(null);
 
   if (isLoading) return <Loader />;
-  if (isError || !data) return <ErrorState onRetry={refetch} />;
+  if (isError || !data) return <ErrorState onRetry={refetch} error={error} />;
 
   const toggle = (c: PartnerCourse) =>
     setStatus.mutate(

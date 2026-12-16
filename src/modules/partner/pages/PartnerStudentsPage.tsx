@@ -27,12 +27,12 @@ type Filter = 'all' | PartnerStudentStatus;
 /** Ученики партнёра: добавляет сам, меняет статус, пишет в WhatsApp */
 export default function PartnerStudentsPage() {
   const { t } = useTranslation();
-  const { data, isLoading, isError, refetch } = usePartnerStudents();
+  const { data, isLoading, isError, error, refetch } = usePartnerStudents();
   const setStatus = useSetStudentStatus();
   const [filter, setFilter] = useState<Filter>('all');
   const [adding, setAdding] = useState(false);
   if (isLoading) return <Loader />;
-  if (isError || !data) return <ErrorState onRetry={refetch} />;
+  if (isError || !data) return <ErrorState onRetry={refetch} error={error} />;
 
   const count = (f: PartnerStudentStatus) => data.filter((s) => s.status === f).length;
   const rows = filter === 'all' ? data : data.filter((s) => s.status === filter);

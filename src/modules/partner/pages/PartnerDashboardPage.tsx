@@ -11,9 +11,9 @@ import { usePartnerDashboard } from '../api/partnerApi';
 /** Главная партнёра: ученики и доход */
 export default function PartnerDashboardPage() {
   const { t } = useTranslation();
-  const { data, isLoading, isError, refetch } = usePartnerDashboard();
+  const { data, isLoading, isError, error, refetch } = usePartnerDashboard();
   if (isLoading) return <Loader />;
-  if (isError || !data) return <ErrorState onRetry={refetch} />;
+  if (isError || !data) return <ErrorState onRetry={refetch} error={error} />;
   const p = data.partner;
   return (
     <div className="flex flex-col gap-5">
