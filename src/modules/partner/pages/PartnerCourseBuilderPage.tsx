@@ -18,7 +18,6 @@ import { PATHS } from '@/core/config/paths';
 import type { PartnerModule } from '@/core/types/models';
 import { GroupFormatBadge } from '@/shared/components/groups/GroupFormatBadge';
 import {
-  Badge,
   Button,
   Card,
   EmptyState,
@@ -40,6 +39,7 @@ import {
   useReorderModules,
   useUpdateModule,
 } from '../api/partnerApi';
+import { CourseReviewNote, CourseStatusBadge } from '../components/CourseStatus';
 
 type ModuleForm = { id?: string; title: string; description: string };
 
@@ -147,9 +147,7 @@ export default function PartnerCourseBuilderPage() {
         })}
         meta={
           <>
-            <Badge tone={course.status === 'published' ? 'green' : 'gray'}>
-              {t(`partner.course.status.${course.status}`)}
-            </Badge>
+            <CourseStatusBadge status={course.status} />
             <GroupFormatBadge format={course.format} />
           </>
         }
@@ -160,6 +158,7 @@ export default function PartnerCourseBuilderPage() {
         }
       />
 
+      <CourseReviewNote course={course} className="mb-4" />
       {modules.length === 0 ? (
         <Card>
           <EmptyState

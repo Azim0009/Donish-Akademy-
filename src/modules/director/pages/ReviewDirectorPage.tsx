@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FiCheck, FiCornerUpLeft, FiEye, FiFileText } from 'react-icons/fi';
+import { FiCheck, FiCornerUpLeft, FiEye } from 'react-icons/fi';
 import { getApiErrorMessage } from '@/core/api/axiosClient';
-import type { Lesson } from '@/core/types/models';
-import { TheoryStep } from '@/modules/student/components/lesson/steps/TheoryStep';
+import { LessonBody, ReturnModal } from '@/shared/components/review/ReviewParts';
+import { PartnerReviewList } from '@/modules/partner/components/PartnerReviewList';
+import { usePartnerReviewQueue } from '@/modules/partner/api/partnerReviewApi';
 import {
   Badge,
   Button,
@@ -14,7 +15,6 @@ import {
   Modal,
   PageHeader,
   Section,
-  Textarea,
   toast,
 } from '@/shared/ui';
 import {
@@ -32,6 +32,7 @@ import {
 export default function ReviewDirectorPage() {
   const { t } = useTranslation();
   const { data, isLoading, isError, error, refetch } = useReviewQueue();
+  const partners = usePartnerReviewQueue();
   const approve = useApproveModule();
   const back = useReturnModule();
   const [viewing, setViewing] = useState<string | null>(null);
@@ -44,10 +45,17 @@ export default function ReviewDirectorPage() {
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-6">
       <PageHeader title={t('pages.director.review')} description={t('review.description')} />
+      {partners.data && partners.data.length > 0 && (
+        <Section title={t('partnerReview.title')}>
+          <PartnerReviewList items={partners.data} />
+        </Section>
+      )}
       {data.length === 0 ? (
+        partners.data?.length ? null : (
         <Card className="p-6">
           <EmptyState icon={<FiCheck />} title={t('review.empty')} />
         </Card>
+        )
       ) : (
         data.map((track) => (
           <Section key={track.id} title={track.title}>
@@ -147,82 +155,9 @@ function LessonPreview({ id, onClose }: { id: string; onClose: () => void }) {
               ))}
             </div>
           )}
-          <LessonFacts lesson={lesson} />
-          {lesson.theoryContent ? (
-            <TheoryStep content={lesson.theoryContent} />
-          ) : (
-            <p className="text-sm text-muted">{t('review.noTheory')}</p>
-          )}
+          <LessonBody lesson={lesson} />
         </div>
       )}
-    </Modal>
-  );
-}
-
-function LessonFacts({ lesson }: { lesson: Lesson }) {
-  const { t } = useTranslation();
-  const facts = [
-    `${t('review.duration')}: ${lesson.durationMinutes} ${t('review.min')}`,
-    lesson.videoUrl ? `${t('review.video')}: ${lesson.videoUrl}` : t('review.noVideo'),
-    `${t('review.quiz')}: ${lesson.quiz.length}`,
-    lesson.exercise?.title ? `${t('review.exercise')}: ${lesson.exercise.title}` : t('review.noExercise'),
-  ];
-  return (
-    <ul className="flex flex-col gap-1 rounded-ctl bg-sunken p-3 text-[13px]">
-      {facts.map((f) => (
-        <li key={f} className="flex items-center gap-2 break-all">
-          <FiFileText className="shrink-0 text-muted" /> {f}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function ReturnModal({
-  title,
-  saving,
-  onSave,
-  onClose,
-}: {
-  title: string;
-  saving: boolean;
-  onSave: (comment: string) => void;
-  onClose: () => void;
-}) {
-  const { t } = useTranslation();
-  const [comment, setComment] = useState('');
-  const [tried, setTried] = useState(false);
-  const error = tried && comment.trim().length < 3 ? t('review.commentError') : undefined;
-  return (
-    <Modal
-      open
-      onClose={onClose}
-      title={t('review.returnTitle', { name: title })}
-      footer={
-        <>
-          <Button variant="secondary" onClick={onClose}>
-            {t('common.cancel')}
-          </Button>
-          <Button
-            loading={saving}
-            onClick={() => {
-              setTried(true);
-              if (comment.trim().length >= 3) onSave(comment.trim());
-            }}
-          >
-            {t('review.return')}
-          </Button>
-        </>
-      }
-    >
-      <Textarea
-        label={t('review.comment')}
-        rows={4}
-        value={comment}
-        onChange={(e) => setComment(e.target.value)}
-        error={error}
-        placeholder={t('review.commentPlaceholder')}
-      />
     </Modal>
   );
 }

@@ -129,6 +129,7 @@ export const PATHS = {
     contracts: '/super-admin/contracts',
     courses: '/super-admin/courses',
     partners: '/super-admin/partners',
+    partnerReview: '/super-admin/partner-review',
     requests: '/super-admin/requests',
     finance: '/super-admin/finance',
     reports: '/super-admin/reports',

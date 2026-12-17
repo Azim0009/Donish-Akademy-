@@ -645,7 +645,8 @@ export interface MyGroup {
 
 // ---------- Партнёры-преподаватели ----------
 export type CourseLevel = 'beginner' | 'intermediate' | 'advanced';
-export type PartnerCourseStatus = 'draft' | 'published';
+/** draft — черновик; pending — на проверке; returned — вернули; published — принят и опубликован */
+export type PartnerCourseStatus = 'draft' | 'pending' | 'returned' | 'published';
 
 /** Курс партнёра: своё направление, цена и формат */
 export interface PartnerCourse {
@@ -660,6 +661,8 @@ export interface PartnerCourse {
   durationMonths: number;
   lessonsCount: number;
   status: PartnerCourseStatus;
+  /** Почему вернули на доработку */
+  reviewComment?: string;
   studentsCount: number;
   createdAt: string;
 }

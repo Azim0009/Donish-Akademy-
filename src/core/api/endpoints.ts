@@ -35,6 +35,7 @@ export const ENDPOINTS = {
     dashboard: '/partner/dashboard',
     courses: '/partner/courses',
     course: (id: string) => `/partner/courses/${id}`,
+    courseSubmit: (id: string) => `/partner/courses/${id}/submit`,
     students: '/partner/students',
     student: (id: string) => `/partner/students/${id}`,
     courseModules: (id: string) => `/partner/courses/${id}/modules`,
@@ -42,6 +43,13 @@ export const ENDPOINTS = {
     module: (id: string) => `/partner/modules/${id}`,
     moduleLessons: (id: string) => `/partner/modules/${id}/lessons`,
     lesson: (id: string) => `/partner/lessons/${id}`,
+  },
+  partnerReview: {
+    list: '/partner-review',
+    course: (id: string) => `/partner-review/courses/${id}`,
+    lesson: (id: string) => `/partner-review/lessons/${id}`,
+    approve: (id: string) => `/partner-review/courses/${id}/approve`,
+    return: (id: string) => `/partner-review/courses/${id}/return`,
   },
   ai: { ask: '/ai/ask' },
   mentor: {

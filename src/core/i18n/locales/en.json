@@ -131,7 +131,8 @@
       "requests": "Requests",
       "finance": "Finance",
       "reports": "Reports",
-      "partners": "Partners"
+      "partners": "Partners",
+      "partnerReview": "Partner courses to review"
     },
     "administrator": {
       "dashboard": "Home",
@@ -1485,9 +1486,15 @@
       "deleted": "Course deleted",
       "status": {
         "draft": "Draft",
-        "published": "Published"
+        "published": "Published",
+        "pending": "Under review",
+        "returned": "Returned"
       },
-      "titleError2": "At least 2 characters"
+      "titleError2": "At least 2 characters",
+      "submit": "Send for review",
+      "sent": "Course sent for review",
+      "pendingNote": "The course is under review. It will be published after approval.",
+      "returnedNote": "Returned for changes"
     },
     "builder": {
       "open": "Modules & lessons",
@@ -1819,5 +1826,13 @@
     "quiz": "Quiz questions",
     "exercise": "Homework",
     "noExercise": "No homework"
+  },
+  "partnerReview": {
+    "title": "Partner courses",
+    "by": "Partner · {{name}}",
+    "noLessons": "No lessons",
+    "approved": "{{name}}: approved and published",
+    "returned": "{{name}}: returned to the partner",
+    "superHint": "Online partners' courses. Open the lessons, check them and approve the course or return it with a comment."
   }
 }

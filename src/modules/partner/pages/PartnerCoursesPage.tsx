@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FiBookOpen, FiEdit2, FiEye, FiEyeOff, FiLayers, FiPlus, FiTrash2 } from 'react-icons/fi';
+import { FiBookOpen, FiClock, FiEdit2, FiEyeOff, FiLayers, FiPlus, FiSend, FiTrash2 } from 'react-icons/fi';
 import { generatePath, Link } from 'react-router-dom';
 import { PATHS } from '@/core/config/paths';
 import { getApiErrorMessage } from '@/core/api/axiosClient';
@@ -17,31 +17,32 @@ import {
   PageHeader,
   toast,
 } from '@/shared/ui';
-import { useDeleteCourse, usePartnerCourses, useSetCourseStatus } from '../api/partnerApi';
+import { useDeleteCourse, usePartnerCourses, useSetCourseStatus, useSubmitCourse } from '../api/partnerApi';
+import { CourseStatusBadge, CourseReviewNote } from '../components/CourseStatus';
 import { CourseFormModal } from '../components/CourseFormModal';
 
-/** Курсы партнёра: черновик → опубликован (виден на его странице по ссылке) */
+/** Курсы партнёра: черновик → на проверке → принят (опубликован) или вернули с комментарием */
 export default function PartnerCoursesPage() {
   const { t } = useTranslation();
   const { data, isLoading, isError, error, refetch } = usePartnerCourses();
   const setStatus = useSetCourseStatus();
+  const submit = useSubmitCourse();
   const remove = useDeleteCourse();
   const [edit, setEdit] = useState<PartnerCourse | null | 'new'>(null);
 
   if (isLoading) return <Loader />;
   if (isError || !data) return <ErrorState onRetry={refetch} error={error} />;
 
-  const toggle = (c: PartnerCourse) =>
+  const unpublish = (c: PartnerCourse) =>
     setStatus.mutate(
-      { id: c.id, status: c.status === 'published' ? 'draft' : 'published' },
-      {
-        onSuccess: () =>
-          toast(
-            t(c.status === 'published' ? 'partner.course.unpublished' : 'partner.course.published'),
-            'success',
-          ),
-      },
+      { id: c.id, status: 'draft' },
+      { onSuccess: () => toast(t('partner.course.unpublished'), 'success') },
     );
+  const send = (c: PartnerCourse) =>
+    submit.mutate(c.id, {
+      onSuccess: () => toast(t('partner.course.sent'), 'success'),
+      onError: (e) => toast(getApiErrorMessage(e), 'error'),
+    });
   const del = (c: PartnerCourse) =>
     remove.mutate(c.id, {
       onSuccess: () => toast(t('partner.course.deleted'), 'success'),
@@ -72,9 +73,7 @@ export default function PartnerCoursesPage() {
           {data.map((c) => (
             <Card key={c.id} className="flex flex-col gap-3 p-5">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge tone={c.status === 'published' ? 'green' : 'gray'}>
-                  {t(`partner.course.status.${c.status}`)}
-                </Badge>
+                <CourseStatusBadge status={c.status} />
                 <GroupFormatBadge format={c.format} />
                 <Badge>{t(`partner.level.${c.level}`)}</Badge>
               </div>
@@ -87,6 +86,7 @@ export default function PartnerCoursesPage() {
                 </Link>
                 <p className="mt-1 line-clamp-2 text-sm text-muted">{c.description}</p>
               </div>
+              <CourseReviewNote course={c} />
               <dl className="grid grid-cols-3 gap-2 text-sm">
                 <div>
                   <dt className="text-xs text-muted">{t('partner.course.priceShort')}</dt>
@@ -104,17 +104,25 @@ export default function PartnerCoursesPage() {
                 </div>
               </dl>
               <div className="mt-auto flex flex-wrap gap-2 border-t border-line pt-3">
-                <Button
-                  size="sm"
-                  variant={c.status === 'published' ? 'secondary' : 'primary'}
-                  leftIcon={c.status === 'published' ? <FiEyeOff /> : <FiEye />}
-                  onClick={() => toggle(c)}
-                  disabled={setStatus.isPending}
-                >
-                  {c.status === 'published'
-                    ? t('partner.course.unpublish')
-                    : t('partner.course.publish')}
-                </Button>
+                {c.status === 'published' ? (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    leftIcon={<FiEyeOff />}
+                    onClick={() => unpublish(c)}
+                    disabled={setStatus.isPending}
+                  >
+                    {t('partner.course.unpublish')}
+                  </Button>
+                ) : c.status === 'pending' ? (
+                  <Button size="sm" variant="secondary" leftIcon={<FiClock />} disabled>
+                    {t('partner.course.status.pending')}
+                  </Button>
+                ) : (
+                  <Button size="sm" leftIcon={<FiSend />} onClick={() => send(c)} loading={submit.isPending}>
+                    {t('partner.course.submit')}
+                  </Button>
+                )}
                 <Link
                   to={generatePath(PATHS.partner.course, { courseId: c.id })}
                   className="inline-flex"

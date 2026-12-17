@@ -44,6 +44,8 @@ export const useSetCourseStatus = () =>
   usePartnerMutation(({ id, status }: { id: string; status: PartnerCourse['status'] }) =>
     api.patch(E.course(id), { status }),
   );
+export const useSubmitCourse = () =>
+  usePartnerMutation((id: string) => api.post(E.courseSubmit(id), {}));
 export const useDeleteCourse = () => usePartnerMutation((id: string) => api.delete(E.course(id)));
 export const useAddPartnerStudent = () =>
   usePartnerMutation((b: { name: string; phone: string; courseId: string }) => api.post(E.students, b));

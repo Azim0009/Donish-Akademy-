@@ -85,6 +85,12 @@ export const MENUS: Record<Role, MenuItem[]> = {
       section: 'super_admin.partners',
     },
     {
+      to: PATHS.superAdmin.partnerReview,
+      labelKey: 'pages.superAdmin.partnerReview',
+      icon: FiClipboard,
+      section: 'super_admin.partners',
+    },
+    {
       to: PATHS.superAdmin.requests,
       labelKey: 'pages.superAdmin.requests',
       icon: FiInbox,
