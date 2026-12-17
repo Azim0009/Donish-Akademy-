@@ -212,6 +212,9 @@ export interface QuizResult {
   score: number;
   total: number;
   passed: boolean;
+  /** По каждому вопросу: ответил верно или нет */
+  right: Record<string, boolean>;
+  /** Правильные варианты — приходят только когда тест сдан */
   correct: Record<string, number>;
 }
 

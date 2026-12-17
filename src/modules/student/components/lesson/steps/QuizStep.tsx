@@ -10,8 +10,8 @@ import { learningApi } from '../../../api/learningApi';
 
 /**
  * Мини-тест урока (выбор одного ответа).
- * Ответы проверяет сервер: правильные варианты приходят только после проверки,
- * поэтому их нельзя подсмотреть заранее в DevTools.
+ * Ответы проверяет сервер. Не сдал — видно только «верно/неверно» по каждому вопросу;
+ * правильные варианты сервер присылает лишь после сдачи (иначе ключ можно подсмотреть и пересдать).
  */
 export function QuizStep({
   lessonId,
@@ -48,8 +48,9 @@ export function QuizStep({
           <div className="grid gap-2 sm:grid-cols-2">
             {q.options.map((opt, i) => {
               const selected = answers[q.id] === i;
-              const correct = result !== null && i === result.correct[q.id];
-              const wrong = result !== null && selected && i !== result.correct[q.id];
+              const correct =
+                result !== null && (i === result.correct[q.id] || (selected && result.right[q.id]));
+              const wrong = result !== null && selected && !result.right[q.id];
               return (
                 <label
                   key={opt}
