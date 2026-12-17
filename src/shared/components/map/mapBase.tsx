@@ -7,19 +7,19 @@ export const TJ_CENTER: [number, number] = [38.86, 71.0];
 export const TJ_ZOOM = 6;
 
 /**
- * Подложка карты: OpenStreetMap в оформлении CARTO (бесплатно, без ключа).
- * Тёмная тема сайта — тёмная карта, светлая — светлая.
+ * Подложка карты: OpenStreetMap — бесплатно и без ключа.
+ * (CARTO теперь требует ключ API, Google и Яндекс — тоже ключ и оплату.)
+ * В тёмной теме карту затемняем фильтром (класс map-dark в index.css).
  */
 export function MapTiles() {
   const theme = useThemeStore((s) => s.theme);
-  const style = theme === 'dark' ? 'dark_all' : 'light_all';
   return (
     <TileLayer
-      key={style}
-      url={`https://{s}.basemaps.cartocdn.com/${style}/{z}/{x}/{y}{r}.png`}
-      attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-      subdomains="abcd"
+      key={theme}
+      url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+      attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
       maxZoom={19}
+      className={theme === 'dark' ? 'map-dark' : undefined}
     />
   );
 }
