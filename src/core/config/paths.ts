@@ -35,6 +35,7 @@ export const PATHS = {
     live: '/mentor/live',
     course: '/mentor/course',
     lessonEdit: '/mentor/lessons/:lessonId/edit',
+    draftEdit: '/mentor/drafts/:draftId/edit',
     studentProgress: '/mentor/students/:studentId',
     reviewQueue: '/mentor/submissions',
     submission: '/mentor/submissions/:submissionId',

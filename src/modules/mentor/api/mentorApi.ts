@@ -10,6 +10,7 @@ import type {
   Lesson,
   LiveSession,
   LiveSessionInput,
+  ReviewStatus,
   Submission,
   UserListItem,
   WeekScore,
@@ -109,6 +110,7 @@ export const useSaveMentorLesson = (id: string) => {
       qc.invalidateQueries({ queryKey: ['mentor', 'lesson', id] });
       // название урока могло поменяться
       qc.invalidateQueries({ queryKey: ['mentor', 'course-lessons'] });
+      qc.invalidateQueries({ queryKey: ['mentor', 'builder'] });
     },
   });
 };
@@ -174,5 +176,74 @@ export const useSetGroupAi = (groupId: string) => {
   return useMutation({
     mutationFn: (b: { aiMentor?: boolean; aiHintsOnly?: boolean }) => api.patch(E.groupAi(groupId), b),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['mentor'] }),
+  });
+};
+
+// --- Конструктор курса: новые модули и уроки ментора (до одобрения директора) ---
+export interface BuilderLesson {
+  id: string;
+  /** lesson — принятый урок; draft — новый урок ментора */
+  kind: 'lesson' | 'draft';
+  title: string;
+  order: number;
+  status: ReviewStatus;
+  /** у принятого урока есть правки на проверке */
+  hasChanges: boolean;
+  comment: string;
+}
+export interface BuilderModule {
+  id: string;
+  kind: 'module' | 'draft';
+  title: string;
+  description: string;
+  order: number;
+  status: ReviewStatus;
+  comment: string;
+  lessons: BuilderLesson[];
+}
+export interface BuilderTrack {
+  id: string;
+  title: string;
+  canCreate: boolean;
+  toSend: number;
+  pending: number;
+  modules: BuilderModule[];
+}
+
+const BUILDER = ['mentor', 'builder'];
+const useBuilderMutation = <A, R>(fn: (a: A) => Promise<R>) => {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: fn, onSuccess: () => qc.invalidateQueries({ queryKey: BUILDER }) });
+};
+const post = <T>(u: string, b?: object) => api.post<ApiResponse<T>>(u, b ?? {}).then((r) => r.data.data);
+
+export const useCourseBuilder = () =>
+  useQuery({ queryKey: BUILDER, queryFn: () => get<BuilderTrack[]>(E.courseBuilder) });
+export const useAddDraftModule = () =>
+  useBuilderMutation((b: { trackId: string; title: string; description: string }) =>
+    post<null>(E.trackModules(b.trackId), { title: b.title, description: b.description }),
+  );
+export const useAddDraftLesson = () =>
+  useBuilderMutation((b: { moduleId: string; title: string }) =>
+    post<Lesson>(E.moduleLessons(b.moduleId), { title: b.title }),
+  );
+export const useDeleteDraftLesson = () =>
+  useBuilderMutation((id: string) => api.delete(E.draftLesson(id)));
+export const useDeleteDraftModule = () =>
+  useBuilderMutation((id: string) => api.delete(E.draftModule(id)));
+export const useSubmitTrack = () =>
+  useBuilderMutation((trackId: string) => post<{ sent: number }>(E.trackSubmit(trackId)));
+
+/** Новый урок-черновик ментора */
+export const useDraftLesson = (id: string) =>
+  useQuery({ queryKey: ['mentor', 'draft', id], queryFn: () => get<Lesson>(E.draftLesson(id)) });
+export const useSaveDraftLesson = (id: string) => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (b: Lesson) => api.put<ApiResponse<Lesson>>(E.draftLesson(id), b).then((r) => r.data.data),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['mentor', 'draft', id] });
+      qc.invalidateQueries({ queryKey: BUILDER });
+    },
   });
 };

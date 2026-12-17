@@ -11,6 +11,7 @@ const MyGroupsPage = lazy(() => import('./pages/MyGroupsPage'));
 const MentorLivePage = lazy(() => import('./pages/MentorLivePage'));
 const MentorCoursePage = lazy(() => import('./pages/MentorCoursePage'));
 const MentorLessonEditPage = lazy(() => import('./pages/MentorLessonEditPage'));
+const MentorDraftLessonEditPage = lazy(() => import('./pages/MentorDraftLessonEditPage'));
 const GroupDetailPage = lazy(() => import('./pages/GroupDetailPage'));
 const StudentProgressPage = lazy(() => import('./pages/StudentProgressPage'));
 const ReviewQueuePage = lazy(() => import('./pages/ReviewQueuePage'));
@@ -31,6 +32,7 @@ export const mentorRoutes: RouteObject = {
     { path: PATHS.mentor.live, element: <MentorLivePage /> },
     { path: PATHS.mentor.course, element: <MentorCoursePage /> },
     { path: PATHS.mentor.lessonEdit, element: <MentorLessonEditPage /> },
+    { path: PATHS.mentor.draftEdit, element: <MentorDraftLessonEditPage /> },
     { path: PATHS.mentor.groups, element: <MyGroupsPage /> },
     { path: PATHS.mentor.group, element: <GroupDetailPage /> },
     { path: PATHS.mentor.studentProgress, element: <StudentProgressPage /> },

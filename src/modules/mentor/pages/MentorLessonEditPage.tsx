@@ -5,6 +5,7 @@ import { PATHS } from '@/core/config/paths';
 import { LessonEditor } from '@/shared/components/lesson-editor/LessonEditor';
 import { ErrorState, Loader, toast } from '@/shared/ui';
 import { useMentorLesson, useSaveMentorLesson } from '../api/mentorApi';
+import { ReviewNote } from '../components/course/ReviewBadge';
 
 /** Ментор наполняет урок курса своей группы: теория, видео, пример, задание, тест */
 export default function MentorLessonEditPage() {
@@ -17,16 +18,19 @@ export default function MentorLessonEditPage() {
   if (isError || !data) return <ErrorState onRetry={refetch} />;
 
   return (
-    <LessonEditor
+    <>
+      <ReviewNote status={data.reviewStatus} comment={data.reviewComment} />
+      <LessonEditor
       initial={data}
       back={{ to: PATHS.mentor.course, label: t('pages.mentor.course') }}
       saving={save.isPending}
       onSave={(l) =>
         save.mutate(l, {
-          onSuccess: () => toast(t('lessonsDirector.saved')),
+          onSuccess: () => toast(t('mentorCourse.savedDraft')),
           onError: (e) => toast(getApiErrorMessage(e), 'error'),
         })
       }
-    />
+      />
+    </>
   );
 }

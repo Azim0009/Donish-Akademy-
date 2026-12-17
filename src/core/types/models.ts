@@ -238,7 +238,15 @@ export interface Lesson {
   nextLessonId: ID | null;
   /** Последняя отправка домашки этим учеником (только в кабинете ученика) */
   mySubmission?: MySubmission | null;
+  /** Ментор: правки на проверке у директора — draft / pending / returned (null — правок нет) */
+  reviewStatus?: ReviewStatus | null;
+  reviewComment?: string;
+  /** Новый урок-черновик ментора (ещё не принят) */
+  isDraft?: boolean;
 }
+
+/** Состояние черновика ментора: черновик / на проверке / возвращён; approved — принят */
+export type ReviewStatus = 'approved' | 'draft' | 'pending' | 'returned';
 
 export interface MySubmission {
   status: SubmissionStatus;

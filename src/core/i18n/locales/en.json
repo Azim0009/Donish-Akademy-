@@ -30,7 +30,8 @@
     "search": "Search",
     "vsLastMonth": "vs last month",
     "save": "Save",
-    "create": "Create"
+    "create": "Create",
+    "add": "Add"
   },
   "errors": {
     "forbidden": "Access denied",
@@ -1764,7 +1765,29 @@
     "empty": "No expenses for these dates"
   },
   "mentorCourse": {
-    "description": "The course of your groups. Open a lesson to add materials, video, an exercise and a quiz.",
-    "empty": "You have no groups with a course yet"
+    "description": "Your groups' course. Students will see new and changed content after the director approves it.",
+    "empty": "You have no groups with a course yet",
+    "addModule": "Add module",
+    "addLesson": "Add lesson",
+    "name": "Title",
+    "moduleDescription": "Description (optional)",
+    "noLessons": "No lessons yet",
+    "submit_one": "Send for review ({{count}})",
+    "submit_other": "Send for review ({{count}})",
+    "sent": "Sent to the director: {{count}}",
+    "pendingHint": "Under review by the director: {{count}}. Students still see the previous version.",
+    "directorComment": "Director's comment",
+    "savedDraft": "Saved. Send for review when you are done",
+    "status": {
+      "approved": "Approved",
+      "draft": "Draft",
+      "pending": "Under review",
+      "returned": "Returned"
+    },
+    "note": {
+      "draft": "Your changes are saved but not sent to the director yet. Students see the previous version.",
+      "pending": "Your changes are under review. Students see the previous version.",
+      "returned": "The director returned it for changes. Fix it and send again."
+    }
   }
 }
