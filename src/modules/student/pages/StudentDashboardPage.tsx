@@ -64,9 +64,9 @@ export default function StudentDashboardPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <LevelCard progress={p} />
-        <StatCard label={t('student.lessonsDone')} value={`${p.completedLessons}/${p.totalLessons}`} icon={<FiBookOpen />} />
+        <StatCard label={t('student.lessonsDone')} to={PATHS.student.tracks} value={`${p.completedLessons}/${p.totalLessons}`} icon={<FiBookOpen />} />
         <StatCard label={t('student.streak')} value={t('common.days', { count: p.streakDays })} icon={<FiTrendingUp />} tone="amber" />
-        <StatCard label={t('student.quizAverage')} value={`${p.quizAverage}%`} icon={<FiAward />} tone="info" />
+        <StatCard label={t('student.quizAverage')} to={PATHS.student.scores} value={`${p.quizAverage}%`} icon={<FiAward />} tone="info" />
       </div>
 
       {p.trackId && (

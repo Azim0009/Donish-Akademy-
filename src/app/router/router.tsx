@@ -29,13 +29,5 @@ export const router = createBrowserRouter([
   { path: PATHS.app, element: <RoleHomeRedirect /> },
   { path: PATHS.forbidden, element: <ForbiddenPage /> },
   { path: '*', element: <NotFoundPage /> },
-], {
-  // Заранее включаем поведение React Router v7 — убирает жёлтые предупреждения в Console
-  future: {
-    v7_relativeSplatPath: true,
-    v7_fetcherPersist: true,
-    v7_normalizeFormMethod: true,
-    v7_partialHydration: true,
-    v7_skipActionErrorRevalidation: true,
-  },
-});
+// React Router v7: поведение v7 теперь по умолчанию — флаги future больше не нужны
+]);

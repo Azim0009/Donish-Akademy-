@@ -16,10 +16,10 @@ export default function MentorDashboardPage() {
     <>
       <PageHeader title={t('mentor.dashboardTitle')} description={t('mentor.dashboardDescription')} />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label={t('mentor.myGroups')} value={data.groupsCount} icon={<FiGrid />} />
-        <StatCard label={t('superAdmin.students')} value={data.studentsCount} icon={<FiUsers />} tone="info" />
-        <StatCard label={t('mentor.toReview')} value={data.pendingCount} icon={<FiCheckSquare />} tone={data.pendingCount ? 'amber' : 'brand'} />
-        <StatCard label={t('groups.avgProgress')} value={`${data.avgProgress}%`} icon={<FiTrendingUp />} />
+        <StatCard label={t('mentor.myGroups')} to={PATHS.mentor.groups} value={data.groupsCount} icon={<FiGrid />} />
+        <StatCard label={t('superAdmin.students')} to={PATHS.mentor.groups} value={data.studentsCount} icon={<FiUsers />} tone="info" />
+        <StatCard label={t('mentor.toReview')} to={PATHS.mentor.reviewQueue} value={data.pendingCount} icon={<FiCheckSquare />} tone={data.pendingCount ? 'amber' : 'brand'} />
+        <StatCard label={t('groups.avgProgress')} to={PATHS.mentor.groups} value={`${data.avgProgress}%`} icon={<FiTrendingUp />} />
       </div>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[1.3fr_1fr]">

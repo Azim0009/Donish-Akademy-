@@ -22,8 +22,8 @@ export default function PartnerDashboardPage() {
         description={t('partner.dashboardHint', { specialty: p.specialty, share: p.sharePercent })}
       />
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <KpiCard icon={<FiInbox />} label={t('partner.applications')} value={data.applications} />
-        <KpiCard icon={<FiUsers />} label={t('partner.enrolled')} value={data.enrolled} />
+        <KpiCard icon={<FiInbox />} label={t('partner.applications')} to={PATHS.partner.students} value={data.applications} />
+        <KpiCard icon={<FiUsers />} label={t('partner.enrolled')} to={PATHS.partner.students} value={data.enrolled} />
         <KpiCard
           icon={<FiDollarSign />}
           label={t('partner.income')}

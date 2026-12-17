@@ -24,6 +24,7 @@ import {
   Input,
   Loader,
   PageHeader,
+  Pager,
   Tabs,
 } from '@/shared/ui';
 import { useLeads, useLeadStats } from '../api/leadsApi';
@@ -176,17 +177,7 @@ export default function LeadsPage() {
                 <LeadRow key={l.id} lead={l} onOpen={() => setOpen(l.id)} />
               ))}
             </ul>
-            {pages > 1 && (
-              <div className="mt-4 flex items-center justify-center gap-3 text-sm">
-                <Button size="sm" variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>
-                  {t('common.prev')}
-                </Button>
-                <span className="text-muted">{t('common.pageOf', { page, pages })}</span>
-                <Button size="sm" variant="secondary" disabled={page >= pages} onClick={() => setPage(page + 1)}>
-                  {t('common.next')}
-                </Button>
-              </div>
-            )}
+            <Pager page={page} pages={pages} onPage={setPage} />
           </>
         )}
       </Card>

@@ -34,12 +34,12 @@ export default function AdministratorDashboardPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label={t('administrator.students')}
+          label={t('administrator.students')} to={PATHS.administrator.students}
           value={data.studentsCount}
           icon={<FiUsers />}
         />
         <StatCard
-          label={t('administrator.active')}
+          label={t('administrator.active')} to={PATHS.administrator.students}
           value={data.activeCount}
           icon={<FiUserCheck />}
           tone="info"

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiLogIn, FiSearch } from 'react-icons/fi';
 import type { UserListItem } from '@/core/types/models';
@@ -40,7 +40,9 @@ const roleTone: Record<Role, BadgeTone> = {
 export default function AllUsersPage() {
   const { t } = useTranslation();
   const [search, setSearch] = useState('');
-  const [role, setRole] = useState('');
+  // с дашборда приходят с ?role=student / ?role=mentor — сразу показываем нужных
+  const [params] = useSearchParams();
+  const [role, setRole] = useState(params.get('role') ?? '');
   const [branchId, setBranchId] = useState('');
   const { data, isLoading, isError, refetch } = useAllUsers({ search, role, branchId });
   const branches = useBranches({});

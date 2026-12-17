@@ -82,6 +82,8 @@ export type BranchInput = Pick<
   | 'description'
   | 'photoUrl'
   | 'features'
+  | 'latitude'
+  | 'longitude'
 >;
 
 const keys = {

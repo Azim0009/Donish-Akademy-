@@ -584,7 +584,11 @@
     "groups": "Groups",
     "createdAt": "Created",
     "photo": "Branch photo",
-    "photoHint": "The building or entrance — to recognise the branch at a glance"
+    "photoHint": "The building or entrance — to recognise the branch at a glance",
+    "location": "Point on the map",
+    "locationHint": "Click on the map where the branch is",
+    "locationSet": "Point",
+    "locationClear": "Remove point"
   },
   "branchStatus": {
     "active": "Active",
@@ -965,7 +969,8 @@
     "crossRequests": "Cross-branch requests",
     "toRequests": "Go to requests",
     "newCount_one": "{{count}} new",
-    "newCount_other": "{{count}} new"
+    "newCount_other": "{{count}} new",
+    "mapNoPoint": "Without a point on the map: {{count}} — set it in Branches → edit"
   },
   "requests": {
     "description": "Branch directors ask to transfer a student, open a course, move a mentor or delete a group. SuperAdmin decides.",

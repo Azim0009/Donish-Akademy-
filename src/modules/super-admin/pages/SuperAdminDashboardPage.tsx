@@ -102,42 +102,42 @@ export default function SuperAdminDashboardPage() {
       <div className="grid grid-cols-1 gap-3 min-[460px]:grid-cols-2 md:grid-cols-3 xl:gap-4 2xl:grid-cols-6">
         <KpiCard
           icon={<FiUsers />}
-          label={t('dashboard.totalStudents')}
+          label={t('dashboard.totalStudents')} to={`${PATHS.superAdmin.users}?role=student`}
           value={formatNumber(k.students.value)}
           delta={k.students.delta}
           hint={vs}
         />
         <KpiCard
           icon={<FiBookOpen />}
-          label={t('dashboard.activeCourses')}
+          label={t('dashboard.activeCourses')} to={PATHS.superAdmin.courses}
           value={formatNumber(k.courses.value)}
           delta={k.courses.delta}
           hint={vs}
         />
         <KpiCard
           icon={<FiGrid />}
-          label={t('dashboard.activeGroups')}
+          label={t('dashboard.activeGroups')} to={PATHS.superAdmin.branches}
           value={formatNumber(k.groups.value)}
           delta={k.groups.delta}
           hint={vs}
         />
         <KpiCard
           icon={<FiUserCheck />}
-          label={t('dashboard.mentors')}
+          label={t('dashboard.mentors')} to={`${PATHS.superAdmin.users}?role=mentor`}
           value={formatNumber(k.mentors.value)}
           delta={k.mentors.delta}
           hint={vs}
         />
         <KpiCard
           icon={<FiDollarSign />}
-          label={t('dashboard.revenueN', { count: period })}
+          label={t('dashboard.revenueN', { count: period })} to={PATHS.superAdmin.finance}
           value={formatMoney(k.revenue.value)}
           delta={k.revenue.delta}
           hint={vs}
         />
         <KpiCard
           icon={<FiFileText />}
-          label={t('dashboard.newRequests')}
+          label={t('dashboard.newRequests')} to={PATHS.superAdmin.requests}
           value={formatNumber(k.requests.value)}
           delta={k.requests.delta}
           hint={vs}

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import clsx from 'clsx';
+import { Link } from 'react-router-dom';
 import { FiArrowDownRight, FiArrowUpRight } from 'react-icons/fi';
 import { Card } from '@/shared/ui';
 
@@ -10,15 +11,18 @@ export function KpiCard({
   value,
   delta,
   hint,
+  to,
 }: {
   icon: ReactNode;
   label: string;
   value: ReactNode;
   delta?: number;
   hint?: string;
+  /** Карточка-ссылка: нажал — открылся нужный раздел */
+  to?: string;
 }) {
-  return (
-    <Card className="flex min-w-0 flex-col gap-3 p-4">
+  const card = (
+    <Card className={clsx('flex h-full min-w-0 flex-col gap-3 p-4', to && 'transition-colors hover:border-brand/60 hover:bg-sunken')}>
       <div className="flex min-w-0 items-start gap-3">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-soft text-lg text-brand-strong">
           {icon}
@@ -43,5 +47,12 @@ export function KpiCard({
         </p>
       )}
     </Card>
+  );
+  return to ? (
+    <Link to={to} aria-label={label} className="block min-w-0 rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+      {card}
+    </Link>
+  ) : (
+    card
   );
 }

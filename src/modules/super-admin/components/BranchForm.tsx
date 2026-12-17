@@ -8,6 +8,7 @@ import { ALL_FEATURES } from '@/core/navigation/branchFeatures';
 import { ImageUpload } from '@/shared/components/ImageUpload';
 import type { BranchInput } from '../api/superAdminApi';
 import { BranchFeaturesPicker } from './BranchFeaturesPicker';
+import { LocationPicker } from '@/shared/components/map/LocationPicker';
 
 // Правила из архитектуры: название 2–150, уникальный код, корректный email/телефон, без HTML
 const noHtml = (s: string) => !/[<>]/.test(s);
@@ -52,11 +53,18 @@ export function BranchForm({ defaultValues, onSubmit, loading, submitLabel, onCa
   // фото и функции — вне react-hook-form, добавляем при отправке
   const [photoUrl, setPhotoUrl] = useState<string | null>(defaultValues?.photoUrl ?? null);
   const [features, setFeatures] = useState<string[]>(defaultValues?.features ?? ALL_FEATURES);
+  const [point, setPoint] = useState<[number, number] | null>(
+    defaultValues?.latitude != null && defaultValues?.longitude != null
+      ? [defaultValues.latitude, defaultValues.longitude]
+      : null,
+  );
   const err = (k: keyof BranchInput) => errors[k]?.message && t(errors[k]!.message!);
 
   return (
     <form
-      onSubmit={handleSubmit((v) => onSubmit({ ...v, photoUrl, features }))}
+      onSubmit={handleSubmit((v) =>
+        onSubmit({ ...v, photoUrl, features, latitude: point?.[0] ?? null, longitude: point?.[1] ?? null }),
+      )}
       className="flex flex-col gap-6"
     >
       <Card className="grid gap-5 p-6 md:grid-cols-2">
@@ -125,6 +133,10 @@ export function BranchForm({ defaultValues, onSubmit, loading, submitLabel, onCa
           {...register('email')}
           error={err('email')}
         />
+        <div className="md:col-span-2">
+          <p className="mb-1.5 text-[13px] font-medium">{t('branch.location')}</p>
+          <LocationPicker value={point} onChange={setPoint} />
+        </div>
       </Card>
       <Card className="p-6">
         <h2 className="mb-1 text-[15px] font-semibold">{t('features.title')}</h2>

@@ -116,6 +116,18 @@ export const useDirectorUsers = (params: {
     queryFn: () => get<UserListItem[]>(E.users, params),
     placeholderData: keepPreviousData,
   });
+/** Ученики по страницам (по 50): поиск и фильтр делает сервер, total — сколько всего */
+export const useDirectorUsersPage = (params: { role: DirectorUserRole; search?: string; groupId?: string; page: number }) =>
+  useQuery({
+    queryKey: keys.users({ ...params, paged: true }),
+    queryFn: () =>
+      api
+        .get<ApiResponse<UserListItem[]>>(E.users, {
+          params: { ...params, search: params.search || undefined, groupId: params.groupId || undefined },
+        })
+        .then((r) => ({ rows: r.data.data, total: r.data.meta?.total ?? r.data.data.length, pageSize: r.data.meta?.pageSize ?? 50 })),
+    placeholderData: keepPreviousData,
+  });
 export const useDirectorUser = (id: string) =>
   useQuery({
     queryKey: keys.user(id),

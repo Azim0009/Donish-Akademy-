@@ -70,35 +70,35 @@ export default function DirectorDashboardPage() {
       <div className="grid grid-cols-1 gap-3 [@container(min-width:520px)]:grid-cols-2 [@container(min-width:720px)]:grid-cols-3 [@container(min-width:1150px)]:grid-cols-5 [@container(min-width:1150px)]:gap-4">
         <KpiCard
           icon={<FiUsers />}
-          label={t('dashboard.students')}
+          label={t('dashboard.students')} to={PATHS.director.students}
           value={formatNumber(k.students.value)}
           delta={k.students.delta}
           hint={vs}
         />
         <KpiCard
           icon={<FiGrid />}
-          label={t('dashboard.activeGroups')}
+          label={t('dashboard.activeGroups')} to={PATHS.director.groups}
           value={formatNumber(k.groups.value)}
           delta={k.groups.delta}
           hint={vs}
         />
         <KpiCard
           icon={<FiUserCheck />}
-          label={t('dashboard.mentors')}
+          label={t('dashboard.mentors')} to={PATHS.director.mentors}
           value={formatNumber(k.mentors.value)}
           delta={k.mentors.delta}
           hint={vs}
         />
         <KpiCard
           icon={<FiFileText />}
-          label={t('dashboard.newRequests')}
+          label={t('dashboard.newRequests')} to={PATHS.director.leads}
           value={formatNumber(k.applications.value)}
           delta={k.applications.delta}
           hint={vs}
         />
         <KpiCard
           icon={<FiDollarSign />}
-          label={t('dashboard.revenueN', { count: period })}
+          label={t('dashboard.revenueN', { count: period })} to={PATHS.director.statistics}
           value={formatMoney(k.revenue.value)}
           delta={k.revenue.delta}
           hint={vs}

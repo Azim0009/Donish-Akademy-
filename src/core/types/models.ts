@@ -81,6 +81,9 @@ export interface Branch {
   photoUrl?: string | null;
   /** включённые функции филиала (ключи из core/navigation/branchFeatures.ts). Нет — всё включено */
   features?: string[];
+  /** Точка на карте (ставит SuperAdmin в форме филиала) */
+  latitude?: number | null;
+  longitude?: number | null;
   createdAt: string;
   directorName: string | null;
   studentsCount: number;

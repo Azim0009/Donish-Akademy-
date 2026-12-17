@@ -15,3 +15,4 @@ export { Table, type Column } from './Table';
 export { Modal } from './Modal';
 export { Toaster, toast } from './Toaster';
 export { Logo, LogoMark } from './Logo';
+export * from './Pager';
