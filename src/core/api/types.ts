@@ -21,6 +21,8 @@ export type ApiErrorCode =
   | 'ENTITY_NOT_FOUND'
   | 'EMAIL_ALREADY_EXISTS'
   | 'ACCOUNT_BLOCKED'
+  | 'SECTION_DISABLED'
+  | 'TOO_MANY_REQUESTS'
   | 'CONCURRENCY_CONFLICT';
 
 export interface PageMeta {

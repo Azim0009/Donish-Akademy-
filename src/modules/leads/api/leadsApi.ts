@@ -13,11 +13,15 @@ const data = <T>(p: Promise<{ data: ApiResponse<T> }>) => p.then((r) => r.data.d
 /** кэш свой у каждого пользователя */
 const useUid = () => useAuthStore((s) => s.user?.id ?? 'anon');
 
-export const useLeads = (params: { status?: string; search?: string }) => {
+/** Лиды по страницам: фильтр и поиск делает сервер, meta.total — сколько всего */
+export const useLeads = (params: { status?: string; search?: string; page?: number }) => {
   const uid = useUid();
   return useQuery({
     queryKey: [...KEY, uid, 'list', params],
-    queryFn: () => get<Lead[]>(E.list, params),
+    queryFn: () =>
+      api
+        .get<ApiResponse<Lead[]>>(E.list, { params: { ...params, search: params.search || undefined } })
+        .then((r) => ({ rows: r.data.data, total: r.data.meta?.total ?? r.data.data.length, pageSize: r.data.meta?.pageSize ?? 50 })),
     placeholderData: keepPreviousData,
   });
 };

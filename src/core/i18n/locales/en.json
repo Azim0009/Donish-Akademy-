@@ -31,7 +31,10 @@
     "vsLastMonth": "vs last month",
     "save": "Save",
     "create": "Create",
-    "add": "Add"
+    "add": "Add",
+    "prev": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{page}} of {{pages}}"
   },
   "errors": {
     "forbidden": "Access denied",
@@ -1798,7 +1801,8 @@
       "pending": "Your changes are under review. Students see the previous version.",
       "returned": "The director returned it for changes. Fix it and send again."
     },
-    "saveDraft": "Save draft"
+    "saveDraft": "Save draft",
+    "noAccess": "The director has not given you lesson access yet: you can only view the course. To add and edit lessons, ask the director to turn on \"Can create lessons\"."
   },
   "review": {
     "description": "Mentors' lessons and edits. Open a lesson, check it and approve the whole month or return it with a comment. Students see nothing new until approved.",

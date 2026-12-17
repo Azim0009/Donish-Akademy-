@@ -55,6 +55,7 @@ export default function MentorCoursePage() {
             key={track.id}
             title={track.title}
             action={
+              track.canCreate && (
               <Button
                 size="sm"
                 leftIcon={<FiSend />}
@@ -69,8 +70,14 @@ export default function MentorCoursePage() {
               >
                 {t('mentorCourse.submit', { count: track.toSend })}
               </Button>
+              )
             }
           >
+            {!track.canCreate && (
+              <p className="mb-3 rounded-ctl bg-sunken px-3 py-2 text-[13px] text-muted">
+                {t('mentorCourse.noAccess')}
+              </p>
+            )}
             {track.pending > 0 && (
               <p className="mb-3 rounded-ctl bg-info-soft px-3 py-2 text-[13px] text-info">
                 {t('mentorCourse.pendingHint', { count: track.pending })}
@@ -114,11 +121,15 @@ export default function MentorCoursePage() {
                     {m.lessons.map((l) => (
                       <div key={l.id} className="flex items-center gap-3 px-4 py-3 text-sm hover:bg-sunken">
                         <span className="w-6 shrink-0 text-muted">{l.order}</span>
-                        <Link to={lessonLink(l)} className="min-w-0 flex-1 truncate hover:text-brand-strong">
-                          {l.title}
-                        </Link>
+                        {track.canCreate ? (
+                          <Link to={lessonLink(l)} className="min-w-0 flex-1 truncate hover:text-brand-strong">
+                            {l.title}
+                          </Link>
+                        ) : (
+                          <span className="min-w-0 flex-1 truncate">{l.title}</span>
+                        )}
                         {(l.kind === 'draft' || l.hasChanges) && <ReviewBadge status={l.status} />}
-                        {l.kind === 'draft' && l.status !== 'pending' && (
+                        {track.canCreate && l.kind === 'draft' && l.status !== 'pending' && (
                           <IconButton
                             label={t('common.delete')}
                             onClick={() => delLesson.mutate(l.id, { onError: fail })}
@@ -126,9 +137,11 @@ export default function MentorCoursePage() {
                             <FiTrash2 />
                           </IconButton>
                         )}
-                        <Link to={lessonLink(l)} aria-label={t('common.edit')}>
-                          <FiEdit2 className="shrink-0 text-muted" />
-                        </Link>
+                        {track.canCreate && (
+                          <Link to={lessonLink(l)} aria-label={t('common.edit')}>
+                            <FiEdit2 className="shrink-0 text-muted" />
+                          </Link>
+                        )}
                       </div>
                     ))}
                   </Card>

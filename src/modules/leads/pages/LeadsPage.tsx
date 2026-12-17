@@ -49,28 +49,25 @@ export default function LeadsPage() {
   const { t } = useTranslation();
   const [filter, setFilter] = useState<Filter>('active');
   const [search, setSearch] = useState('');
+  const [page, setPage] = useState(1);
   const [open, setOpen] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
-  const { data, isLoading, isError, refetch } = useLeads({ search });
+  // фильтр, поиск и порядок (пробные на сегодня — наверх) делает сервер, по 50 на страницу
+  const { data, isLoading, isError, refetch } = useLeads({ status: filter, search, page });
   const stats = useLeadStats();
 
-  const all = data ?? [];
-  const rows = all.filter((l) =>
-    filter === 'all' ? true : filter === 'active' ? ACTIVE.includes(l.status) : l.status === filter,
-  );
-  // пробные на сегодня — наверх
-  rows.sort(
-    (a, b) =>
-      Number(isToday(b.trialAt) && b.status === 'trial') -
-      Number(isToday(a.trialAt) && a.status === 'trial'),
-  );
-  const opened = all.find((l) => l.id === open);
-  const count = (f: Filter) =>
-    all.filter((l) =>
-      f === 'all' ? true : f === 'active' ? ACTIVE.includes(l.status) : l.status === f,
-    ).length;
+  const rows = data?.rows ?? [];
+  const pages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
+  const opened = rows.find((l) => l.id === open);
   const s = stats.data;
   const total = s ? Object.values(s.byStatus).reduce((a, b) => a + b, 0) : 0;
+  // счётчики вкладок — из статистики (она считает все лиды, а не одну страницу)
+  const count = (f: Filter) =>
+    !s ? undefined : f === 'all' ? total : f === 'active' ? ACTIVE.reduce((a, st) => a + (s.byStatus[st] ?? 0), 0) : s.byStatus[f] ?? 0;
+  const pickFilter = (f: Filter) => {
+    setFilter(f);
+    setPage(1);
+  };
 
   return (
     <>
@@ -121,7 +118,7 @@ export default function LeadsPage() {
               <button
                 key={st}
                 type="button"
-                onClick={() => setFilter(st)}
+                onClick={() => pickFilter(st)}
                 className={clsx(
                   'flex items-center gap-2 rounded-ctl px-2 py-1.5 text-left text-sm hover:bg-sunken',
                   filter === st && 'bg-sunken',
@@ -141,7 +138,7 @@ export default function LeadsPage() {
           <div className="-mx-1 overflow-x-auto px-1">
             <Tabs<Filter>
               value={filter}
-              onChange={setFilter}
+              onChange={pickFilter}
               tabs={[
                 { value: 'active', label: t('leads.active'), count: count('active') },
                 ...LEAD_STATUSES.map((st) => ({
@@ -158,7 +155,10 @@ export default function LeadsPage() {
             placeholder={t('leads.search')}
             leftIcon={<FiSearch />}
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
             className="lg:ml-auto lg:w-64"
           />
         </div>
@@ -170,11 +170,24 @@ export default function LeadsPage() {
         ) : rows.length === 0 ? (
           <EmptyState title={t('leads.empty')} />
         ) : (
-          <ul className="flex flex-col divide-y divide-line">
-            {rows.map((l) => (
-              <LeadRow key={l.id} lead={l} onOpen={() => setOpen(l.id)} />
-            ))}
-          </ul>
+          <>
+            <ul className="flex flex-col divide-y divide-line">
+              {rows.map((l) => (
+                <LeadRow key={l.id} lead={l} onOpen={() => setOpen(l.id)} />
+              ))}
+            </ul>
+            {pages > 1 && (
+              <div className="mt-4 flex items-center justify-center gap-3 text-sm">
+                <Button size="sm" variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>
+                  {t('common.prev')}
+                </Button>
+                <span className="text-muted">{t('common.pageOf', { page, pages })}</span>
+                <Button size="sm" variant="secondary" disabled={page >= pages} onClick={() => setPage(page + 1)}>
+                  {t('common.next')}
+                </Button>
+              </div>
+            )}
+          </>
         )}
       </Card>
 
