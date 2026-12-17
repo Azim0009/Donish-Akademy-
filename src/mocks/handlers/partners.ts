@@ -413,6 +413,9 @@ export const partnerHandlers = [
       coursesCount: 0,
       studentsCount: 0,
       clicks: 0,
+      mode: 'online',
+      branchId: null,
+      branchName: null,
     };
     partners.push(p);
     return ok(p);

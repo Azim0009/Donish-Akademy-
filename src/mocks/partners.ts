@@ -29,6 +29,9 @@ export const partners: Partner[] = [
     coursesCount: 0,
     studentsCount: 0,
     clicks: 214,
+    mode: 'online',
+    branchId: null,
+    branchName: null,
   },
   {
     id: 'partner_2',
@@ -45,6 +48,9 @@ export const partners: Partner[] = [
     coursesCount: 0,
     studentsCount: 0,
     clicks: 96,
+    mode: 'online',
+    branchId: null,
+    branchName: null,
   },
 ];
 

@@ -673,6 +673,10 @@ export interface Partner {
   coursesCount: number;
   studentsCount: number;
   clicks: number;
+  /** online — без филиала (SuperAdmin); offline — ведёт занятия в филиале (его директор) */
+  mode: 'online' | 'offline';
+  branchId: ID | null;
+  branchName: string | null;
 }
 
 export type PartnerStudentStatus = 'new' | 'enrolled' | 'rejected';

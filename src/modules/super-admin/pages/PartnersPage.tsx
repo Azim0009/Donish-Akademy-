@@ -11,12 +11,13 @@ import {
   ErrorState,
   Loader,
   PageHeader,
+  Select,
   Switch,
   Table,
   toast,
   type Column,
 } from '@/shared/ui';
-import { usePartners, useUpdatePartner, type PartnerRow } from '../api/superAdminApi';
+import { useBranches, usePartners, useUpdatePartner, type PartnerRow } from '../api/superAdminApi';
 import { CreatePartnerModal } from '../components/CreatePartnerModal';
 
 /** Преподаватели-партнёры сети: свои курсы, своя ссылка, доля с оплат */
@@ -24,6 +25,7 @@ export default function PartnersPage() {
   const { t } = useTranslation();
   const { data, isLoading, isError, refetch } = usePartners();
   const update = useUpdatePartner();
+  const branches = useBranches({ status: 'active' });
   const [open, setOpen] = useState(false);
 
   if (isLoading) return <Loader />;
@@ -41,6 +43,32 @@ export default function PartnersPage() {
             <p className="truncate text-xs text-muted">{p.specialty}</p>
           </div>
         </div>
+      ),
+    },
+    {
+      key: 'format',
+      header: t('superAdmin.partners.format'),
+      cell: (p) => (
+        // формат можно поменять прямо в таблице: онлайн ↔ офлайн в филиале
+        <Select
+          aria-label={t('superAdmin.partners.format')}
+          className="min-w-[180px]"
+          value={p.mode === 'offline' && p.branchId ? p.branchId : 'online'}
+          options={[
+            { value: 'online', label: t('superAdmin.partners.online') },
+            ...(branches.data ?? []).map((b) => ({
+              value: b.id,
+              label: `${t('superAdmin.partners.offline')} · ${b.name}`,
+            })),
+          ]}
+          onChange={(e) => {
+            const v = e.target.value;
+            update.mutate(
+              v === 'online' ? { id: p.id, mode: 'online' } : { id: p.id, mode: 'offline', branchId: v },
+              { onSuccess: (r) => toast(t('superAdmin.partners.formatChanged', { name: r.name }), 'success') },
+            );
+          }}
+        />
       ),
     },
     {

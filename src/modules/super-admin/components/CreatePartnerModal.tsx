@@ -10,8 +10,8 @@ import {
   loginFromName,
   staffEmail,
 } from '@/shared/lib/credentials';
-import { Button, Input, Modal, toast } from '@/shared/ui';
-import { useCreatePartner } from '../api/superAdminApi';
+import { Button, Input, Modal, Select, Tabs, toast } from '@/shared/ui';
+import { useBranches, useCreatePartner } from '../api/superAdminApi';
 
 const PHONE = /^\+?[\d\s()-]{9,20}$/;
 
@@ -25,6 +25,10 @@ export function CreatePartnerModal({ onClose }: { onClose: () => void }) {
   const [password, setPassword] = useState(() => generatePassword());
   const [tried, setTried] = useState(false);
   const [created, setCreated] = useState<CreatedCredentials | null>(null);
+  // онлайн — без филиала (управляет SuperAdmin); офлайн — выбираем филиал (управляет его директор)
+  const [mode, setMode] = useState<'online' | 'offline'>('online');
+  const [branchId, setBranchId] = useState('');
+  const branches = useBranches({ status: 'active' });
 
   const auto = loginFromName(f.name);
   const loginValue = loginTouched ? login : auto;
@@ -37,6 +41,7 @@ export function CreatePartnerModal({ onClose }: { onClose: () => void }) {
       : undefined,
     login: !LOGIN_RE.test(loginValue) ? t('credentials.loginError') : undefined,
     password: !isStrongPassword(password) ? t('credentials.passwordError') : undefined,
+    branch: mode === 'offline' && !branchId ? t('superAdmin.partners.branchError') : undefined,
   };
   const show = (k: keyof typeof errors) => (tried ? errors[k] : undefined);
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) =>
@@ -53,6 +58,8 @@ export function CreatePartnerModal({ onClose }: { onClose: () => void }) {
         sharePercent: Number(f.share),
         login: loginValue,
         password,
+        mode,
+        branchId: mode === 'offline' ? branchId : undefined,
       },
       {
         onSuccess: (p) => {
@@ -127,6 +134,30 @@ export function CreatePartnerModal({ onClose }: { onClose: () => void }) {
             onChange={set('share')}
             error={show('share')}
           />
+        </div>
+        <div className="flex flex-col gap-3">
+          <p className="text-sm font-medium">{t('superAdmin.partners.format')}</p>
+          <Tabs
+            tabs={[
+              { value: 'online', label: t('superAdmin.partners.online') },
+              { value: 'offline', label: t('superAdmin.partners.offline') },
+            ]}
+            value={mode}
+            onChange={setMode}
+          />
+          <p className="text-xs text-muted">
+            {t(mode === 'online' ? 'superAdmin.partners.onlineHint' : 'superAdmin.partners.offlineHint')}
+          </p>
+          {mode === 'offline' && (
+            <Select
+              label={t('superAdmin.partners.branch')}
+              value={branchId}
+              onChange={(e) => setBranchId(e.target.value)}
+              placeholder={t('superAdmin.partners.chooseBranch')}
+              options={(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))}
+              error={show('branch')}
+            />
+          )}
         </div>
         <CredentialsFields
           login={loginValue}

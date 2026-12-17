@@ -241,10 +241,28 @@ export const usePartners = () =>
   useQuery({ queryKey: ['super-admin', 'partners'], queryFn: () => get<PartnerRow[]>(E.partners) });
 export const useCreatePartner = () =>
   useSuperMutation(
-    (b: { name: string; phone: string; specialty: string; sharePercent: number; login: string; password: string }) =>
+    (b: {
+      name: string;
+      phone: string;
+      specialty: string;
+      sharePercent: number;
+      login: string;
+      password: string;
+      mode: 'online' | 'offline';
+      branchId?: string;
+    }) =>
       api.post<ApiResponse<Partner>>(E.partners, b).then((r) => r.data.data),
   );
 export const useUpdatePartner = () =>
-  useSuperMutation(({ id, ...b }: { id: string; isActive?: boolean; sharePercent?: number }) =>
+  useSuperMutation(({
+    id,
+    ...b
+  }: {
+    id: string;
+    isActive?: boolean;
+    sharePercent?: number;
+    mode?: 'online' | 'offline';
+    branchId?: string;
+  }) =>
     api.patch<ApiResponse<Partner>>(E.partner(id), b).then((r) => r.data.data),
   );

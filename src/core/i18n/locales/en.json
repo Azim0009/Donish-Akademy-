@@ -546,7 +546,16 @@
       "shareError": "5 to 70%",
       "nameError": "Enter first and last name",
       "phone": "Phone",
-      "created": "Partner {{name}} added"
+      "created": "Partner {{name}} added",
+      "format": "Format",
+      "online": "Online",
+      "offline": "Offline",
+      "onlineHint": "No branch. Managed by SuperAdmin.",
+      "offlineHint": "Teaches in a branch. Managed by that branch's director.",
+      "branch": "Branch",
+      "chooseBranch": "Choose a branch",
+      "branchError": "Choose a branch",
+      "formatChanged": "{{name}}'s format changed"
     }
   },
   "branch": {
