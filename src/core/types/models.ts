@@ -27,6 +27,8 @@ export interface User {
   deniedSections?: string[];
   /** Функции филиала сотрудника (что включил SuperAdmin) */
   branchFeatures?: string[];
+  /** Ментор может добавлять модули и уроки (доступ даёт директор) */
+  canCreateLessons?: boolean;
 }
 
 /** Пользователь в списках панелей управления */
@@ -58,6 +60,8 @@ export interface UserListItem {
   deniedSections?: string[];
   /** вход закрыт после неверных паролей до этого времени (null — блока нет) */
   loginLockedUntil?: string | null;
+  /** Ментор может добавлять модули и уроки */
+  canCreateLessons?: boolean;
 }
 
 export type BranchStatus = 'draft' | 'active' | 'suspended' | 'archived';

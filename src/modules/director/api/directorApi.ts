@@ -198,6 +198,11 @@ export const useSaveAccess = (id: string) =>
   useDirectorMutation((b: { roles: string[]; deniedSections: string[] }) =>
     api.patch<ApiResponse<UserListItem>>(E.userAccess(id), b).then((r) => r.data.data),
   );
+/** Ментору: можно / нельзя добавлять модули и уроки */
+export const useLessonAccess = () =>
+  useDirectorMutation(({ id, enabled }: { id: string; enabled: boolean }) =>
+    api.patch<ApiResponse<UserListItem>>(E.userLessonAccess(id), { enabled }).then((r) => r.data.data),
+  );
 /** Снять блок входа после неверных паролей */
 export const useUnlockLogin = () =>
   useDirectorMutation((id: string) =>

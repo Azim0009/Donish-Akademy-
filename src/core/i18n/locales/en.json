@@ -489,7 +489,11 @@
     "loginLocked": "Sign-in locked until {{time}}",
     "unlockLogin": "Unlock sign-in",
     "unlockedLoginToast": "{{name}} can sign in again",
-    "loginLockedHint": "Wrong password several times in a row"
+    "loginLockedHint": "Wrong password several times in a row",
+    "lessonAccess": "Can create lessons",
+    "lessonAccessHint": "Adds modules and lessons to their group's course. New content goes to you for review.",
+    "lessonAccessOn": "{{name}} can now create lessons",
+    "lessonAccessOff": "{{name}} can no longer create lessons"
   },
   "superAdmin": {
     "dashboardTitle": "Donish Academy network",

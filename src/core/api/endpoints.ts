@@ -76,6 +76,7 @@ export const ENDPOINTS = {
     user: (id: string) => `/director/users/${id}`,
     userBlock: (id: string) => `/director/users/${id}/block`,
     userUnlock: (id: string) => `/director/users/${id}/unlock`,
+    userLessonAccess: (id: string) => `/director/users/${id}/lesson-access`,
     userAccess: (id: string) => `/director/users/${id}/access`,
     contractTemplates: '/director/contract-templates',
     contractTemplate: (id: string) => `/director/contract-templates/${id}`,

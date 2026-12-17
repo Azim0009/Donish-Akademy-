@@ -489,7 +489,11 @@
     "loginLocked": "Воридшавӣ то {{time}} баста",
     "unlockLogin": "Бастани воридро бардоштан",
     "unlockedLoginToast": "{{name}} боз ворид шуда метавонад",
-    "loginLockedHint": "Чанд маротиба пароли нодуруст"
+    "loginLockedHint": "Чанд маротиба пароли нодуруст",
+    "lessonAccess": "Дарс сохта метавонад",
+    "lessonAccessHint": "Ба курси гурӯҳи худ модул ва дарс илова мекунад. Навҳо ба шумо барои санҷиш меоянд.",
+    "lessonAccessOn": "{{name}} акнун дарс сохта метавонад",
+    "lessonAccessOff": "{{name}} дигар дарс намесозад"
   },
   "superAdmin": {
     "dashboardTitle": "Шабакаи Donish Academy",

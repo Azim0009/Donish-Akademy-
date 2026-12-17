@@ -507,7 +507,11 @@
     "loginLocked": "Вход закрыт до {{time}}",
     "unlockLogin": "Снять блок входа",
     "unlockedLoginToast": "{{name}} снова может войти",
-    "loginLockedHint": "Неверный пароль несколько раз подряд"
+    "loginLockedHint": "Неверный пароль несколько раз подряд",
+    "lessonAccess": "Может создавать уроки",
+    "lessonAccessHint": "Добавляет модули и уроки в курс своей группы. Новое уходит вам на проверку.",
+    "lessonAccessOn": "{{name}} теперь может создавать уроки",
+    "lessonAccessOff": "{{name}} больше не создаёт уроки"
   },
   "superAdmin": {
     "dashboardTitle": "Сеть Donish Academy",

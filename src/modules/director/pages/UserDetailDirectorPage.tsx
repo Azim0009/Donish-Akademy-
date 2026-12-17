@@ -14,9 +14,10 @@ import {
   PageHeader,
   ProgressBar,
   Section,
+  Switch,
   toast,
 } from '@/shared/ui';
-import { useDirectorUser, useToggleBlock, useUnlockLogin } from '../api/directorApi';
+import { useDirectorUser, useLessonAccess, useToggleBlock, useUnlockLogin } from '../api/directorApi';
 import { CURRENCY } from '@/shared/components/Doll';
 
 export default function UserDetailDirectorPage() {
@@ -25,11 +26,13 @@ export default function UserDetailDirectorPage() {
   const { data, isLoading, isError, refetch } = useDirectorUser(userId);
   const toggle = useToggleBlock();
   const unlock = useUnlockLogin();
+  const lessonAccess = useLessonAccess();
 
   if (isLoading) return <Loader />;
   if (isError || !data) return <ErrorState onRetry={refetch} />;
   const u = data.user;
   const isStudent = u.role === 'student';
+  const isMentor = u.role === 'mentor' || (u.roles ?? []).includes('mentor');
 
   return (
     <>
@@ -88,6 +91,27 @@ export default function UserDetailDirectorPage() {
             <dt className="text-muted">{t('common.lastActive')}</dt>
             <dd>{timeAgo(u.lastActiveAt)}</dd>
           </dl>
+          {isMentor && (
+            <div className="mt-5 w-full border-t border-line pt-4 text-left">
+              <Switch
+                checked={!!u.canCreateLessons}
+                label={t('users.lessonAccess')}
+                description={t('users.lessonAccessHint')}
+                onChange={(enabled) =>
+                  lessonAccess.mutate(
+                    { id: u.id, enabled },
+                    {
+                      onSuccess: (r) =>
+                        toast(
+                          t(r.canCreateLessons ? 'users.lessonAccessOn' : 'users.lessonAccessOff', { name: r.name }),
+                          'success',
+                        ),
+                    },
+                  )
+                }
+              />
+            </div>
+          )}
           <Button
             variant={u.isBlocked ? 'soft' : 'secondary'}
             className="mt-6 w-full"
