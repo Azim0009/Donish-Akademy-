@@ -114,7 +114,8 @@
       "user": "User profile",
       "statistics": "Statistics",
       "reports": "Reports",
-      "staff": "Staff"
+      "staff": "Staff",
+      "review": "Review"
     },
     "superAdmin": {
       "dashboard": "Overview",
@@ -1789,5 +1790,34 @@
       "pending": "Your changes are under review. Students see the previous version.",
       "returned": "The director returned it for changes. Fix it and send again."
     }
+  },
+  "review": {
+    "description": "Mentors' lessons and edits. Open a lesson, check it and approve the whole month or return it with a comment. Students see nothing new until approved.",
+    "empty": "Nothing to review",
+    "newModule": "New module · {{name}}",
+    "moduleOnly": "New module without lessons",
+    "kind": {
+      "new": "New lesson",
+      "edit": "Edit"
+    },
+    "open": "Open",
+    "approve": "Approve: {{name}}",
+    "approved": "{{name}}: approved, students can see it",
+    "return": "Return",
+    "returned": "{{name}}: returned to the mentor",
+    "returnTitle": "Return for changes: {{name}}",
+    "comment": "What to fix",
+    "commentPlaceholder": "For example: add a 5-question quiz",
+    "commentError": "Write what to fix",
+    "current": "Students see now",
+    "newVersion": "New version",
+    "noTheory": "No theory",
+    "duration": "Duration",
+    "min": "min",
+    "video": "Video",
+    "noVideo": "No video",
+    "quiz": "Quiz questions",
+    "exercise": "Homework",
+    "noExercise": "No homework"
   }
 }

@@ -5,6 +5,7 @@ import {
   FiBell,
   FiDollarSign,
   FiInbox,
+  FiClipboard,
   FiCreditCard,
   FiPhoneCall,
   FiBriefcase,
@@ -151,6 +152,12 @@ export const MENUS: Record<Role, MenuItem[]> = {
       to: PATHS.director.tracks,
       labelKey: 'pages.director.tracks',
       icon: FiBookOpen,
+      section: 'director.tracks',
+    },
+    {
+      to: PATHS.director.review,
+      labelKey: 'pages.director.review',
+      icon: FiClipboard,
       section: 'director.tracks',
     },
     {

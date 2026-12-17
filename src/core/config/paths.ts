@@ -51,6 +51,7 @@ export const PATHS = {
     trackModules: '/director/tracks/:trackId/modules',
     moduleLessons: '/director/modules/:moduleId/lessons',
     lessonEdit: '/director/lessons/:lessonId/edit',
+    review: '/director/review',
     groups: '/director/groups',
     group: '/director/groups/:groupId',
     mentors: '/director/mentors',

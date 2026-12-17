@@ -11,6 +11,7 @@ const TracksDirectorPage = lazy(() => import('./pages/TracksDirectorPage'));
 const ModulesDirectorPage = lazy(() => import('./pages/ModulesDirectorPage'));
 const LessonsDirectorPage = lazy(() => import('./pages/LessonsDirectorPage'));
 const LessonEditDirectorPage = lazy(() => import('./pages/LessonEditDirectorPage'));
+const ReviewDirectorPage = lazy(() => import('./pages/ReviewDirectorPage'));
 const GroupsDirectorPage = lazy(() => import('./pages/GroupsDirectorPage'));
 const GroupDetailDirectorPage = lazy(() => import('./pages/GroupDetailDirectorPage'));
 const MentorsDirectorPage = lazy(() => import('./pages/MentorsDirectorPage'));
@@ -44,6 +45,7 @@ export const directorRoutes: RouteObject = {
     { path: PATHS.director.trackModules, element: <ModulesDirectorPage /> },
     { path: PATHS.director.moduleLessons, element: <LessonsDirectorPage /> },
     { path: PATHS.director.lessonEdit, element: <LessonEditDirectorPage /> },
+    { path: PATHS.director.review, element: <ReviewDirectorPage /> },
     { path: PATHS.director.groups, element: <GroupsDirectorPage /> },
     { path: PATHS.director.group, element: <GroupDetailDirectorPage /> },
     { path: PATHS.director.mentors, element: <MentorsDirectorPage /> },

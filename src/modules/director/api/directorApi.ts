@@ -212,3 +212,41 @@ export const useToggleBlock = () =>
   useDirectorMutation((id: string) =>
     api.patch<ApiResponse<UserListItem>>(E.userBlock(id)).then((r) => r.data.data),
   );
+
+// --- Проверка уроков ментора (по модулям = месяцам) ---
+export interface ReviewItem {
+  id: string;
+  /** new — новый урок; edit — правка принятого урока */
+  kind: 'new' | 'edit';
+  title: string;
+  authorName: string;
+  lessonId: string | null;
+}
+export interface ReviewModule {
+  id: string;
+  /** module — принятый модуль; draft — новый модуль ментора */
+  kind: 'module' | 'draft';
+  title: string;
+  order: number;
+  authorName: string;
+  items: ReviewItem[];
+}
+export interface ReviewTrack {
+  id: string;
+  title: string;
+  modules: ReviewModule[];
+}
+export const useReviewQueue = () =>
+  useQuery({ queryKey: ['director', 'review'], queryFn: () => get<ReviewTrack[]>(E.review) });
+export const useReviewLesson = (id: string | null) =>
+  useQuery({
+    queryKey: ['director', 'review', 'lesson', id],
+    queryFn: () => get<{ draft: Lesson; current: Lesson | null }>(E.reviewLesson(id!)),
+    enabled: !!id,
+  });
+export const useApproveModule = () =>
+  useDirectorMutation((moduleId: string) => post<{ sent: number }>(E.reviewApprove(moduleId), {}));
+export const useReturnModule = () =>
+  useDirectorMutation((b: { moduleId: string; comment: string }) =>
+    post<{ sent: number }>(E.reviewReturn(b.moduleId), { comment: b.comment }),
+  );
