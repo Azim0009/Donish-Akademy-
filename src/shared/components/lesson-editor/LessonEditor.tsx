@@ -17,11 +17,14 @@ export function LessonEditor({
   back,
   onSave,
   saving,
+  saveLabel,
 }: {
   initial: Lesson;
   back: { to: string; label: string };
   onSave: (lesson: Lesson) => void;
   saving: boolean;
+  /** Текст кнопки: у директора урок сразу у учеников, у ментора — черновик до проверки */
+  saveLabel?: string;
 }) {
   const { t } = useTranslation();
   const [tab, setTab] = useState<Tab>('theory');
@@ -42,7 +45,7 @@ export function LessonEditor({
         title={lesson.title}
         actions={
           <Button loading={saving} onClick={() => onSave(lesson)}>
-            {t('lessonsDirector.publish')}
+            {saveLabel ?? t('lessonsDirector.publish')}
           </Button>
         }
       />

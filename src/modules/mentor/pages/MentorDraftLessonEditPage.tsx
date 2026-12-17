@@ -21,6 +21,7 @@ export default function MentorDraftLessonEditPage() {
     <>
       <ReviewNote status={data.reviewStatus} comment={data.reviewComment} />
       <LessonEditor
+        saveLabel={t('mentorCourse.saveDraft')}
         initial={data}
         back={{ to: PATHS.mentor.course, label: t('pages.mentor.course') }}
         saving={save.isPending}

@@ -1535,7 +1535,8 @@
     "studentCourse": "Course",
     "chooseCourse": "Choose a course",
     "noCoursesYet": "Create a course in “Courses” first.",
-    "studentAdded": "{{name}} added"
+    "studentAdded": "{{name}} added",
+    "saveLesson": "Save"
   },
   "partnerPage": {
     "badge": "Donish Academy partner teacher",
@@ -1796,7 +1797,8 @@
       "draft": "Your changes are saved but not sent to the director yet. Students see the previous version.",
       "pending": "Your changes are under review. Students see the previous version.",
       "returned": "The director returned it for changes. Fix it and send again."
-    }
+    },
+    "saveDraft": "Save draft"
   },
   "review": {
     "description": "Mentors' lessons and edits. Open a lesson, check it and approve the whole month or return it with a comment. Students see nothing new until approved.",

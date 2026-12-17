@@ -18,6 +18,7 @@ export default function PartnerLessonEditPage() {
 
   return (
     <LessonEditor
+        saveLabel={t('partner.saveLesson')}
       initial={data}
       back={{
         to: generatePath(PATHS.partner.course, { courseId: data.trackId }),
