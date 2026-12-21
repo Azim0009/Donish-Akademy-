@@ -39,7 +39,7 @@ export default function LessonsDirectorPage() {
   const create = useCreateLesson(moduleId);
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState('');
-  const [duration, setDuration] = useState(6);
+  const [duration, setDuration] = useState(120);
 
   if (isLoading) return <Loader />;
   if (isError || !data) return <ErrorState onRetry={refetch} />;
@@ -114,7 +114,7 @@ export default function LessonsDirectorPage() {
               {t('common.cancel')}
             </Button>
             <Button
-              disabled={title.trim().length < 2}
+              disabled={title.trim().length < 2 || !Number.isInteger(duration) || duration < 10 || duration > 600}
               loading={create.isPending}
               onClick={() =>
                 create.mutate(
@@ -143,8 +143,8 @@ export default function LessonsDirectorPage() {
           <Input
             label={t('lessonsDirector.duration')}
             type="number"
-            min={2}
-            max={20}
+            min={10}
+            max={600}
             value={duration}
             onChange={(e) => setDuration(Number(e.target.value))}
           />
