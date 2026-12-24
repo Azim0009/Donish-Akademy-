@@ -24,7 +24,7 @@ export function LearningPath({ modules }: { modules: TrackModule[] }) {
         const open = openId === m.id && !m.isLocked;
         const percent = m.lessonsCount ? Math.round((m.completedLessons / m.lessonsCount) * 100) : 0;
         return (
-          <li key={m.id} className="relative flex gap-4 pb-4 last:pb-0 sm:gap-5">
+          <li key={m.id} className="relative flex gap-3 pb-3 last:pb-0 sm:gap-5 sm:pb-4">
             {/* линия пути */}
             {i < modules.length - 1 && (
               <span className={clsx('absolute left-[21px] top-12 h-[calc(100%-40px)] w-[3px] rounded-full', done ? 'bg-brand' : 'bg-line')} />
@@ -52,17 +52,17 @@ export function LearningPath({ modules }: { modules: TrackModule[] }) {
                 disabled={m.isLocked}
                 onClick={() => setOpenId(open ? null : m.id)}
                 aria-expanded={open}
-                className="flex w-full items-center gap-4 p-4 text-left disabled:cursor-not-allowed sm:p-5"
+                className="flex w-full items-center gap-3 p-3 text-left disabled:cursor-not-allowed sm:gap-4 sm:p-5"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className={clsx('font-display text-[17px] font-semibold', m.isLocked && 'text-muted')}>{m.title}</h3>
+                    <h3 className={clsx('font-display text-[15px] font-semibold sm:text-[17px]', m.isLocked && 'text-muted')}>{m.title}</h3>
                     {done && <Badge tone="green">{t('module.status.completed')}</Badge>}
                     {active && <Badge tone="amber">{t('module.status.in_progress')}</Badge>}
                   </div>
-                  <p className="mt-0.5 text-sm text-muted">{m.isLocked ? t('module.lockedHint') : m.description}</p>
+                  <p className="mt-0.5 line-clamp-1 text-sm text-muted sm:line-clamp-none">{m.isLocked ? t('module.lockedHint') : m.description}</p>
                   {!m.isLocked && (
-                    <div className="mt-3 flex items-center gap-3">
+                    <div className="mt-2 flex items-center gap-3 sm:mt-3">
                       <ProgressBar value={percent} size="sm" className="max-w-[220px]" />
                       <span className="text-xs text-muted">
                         {m.completedLessons}/{m.lessonsCount} {t('module.lessons')}
@@ -102,12 +102,12 @@ export function LearningPath({ modules }: { modules: TrackModule[] }) {
                         {available ? (
                           <Link
                             to={generatePath(PATHS.student.lesson, { lessonId: l.id })}
-                            className={clsx('flex items-center gap-3 rounded-ctl px-3 py-2.5 hover:bg-sunken', lessonCurrent && 'bg-brand-soft/60')}
+                            className={clsx('flex items-center gap-3 rounded-ctl px-3 py-2 hover:bg-sunken sm:py-2.5', lessonCurrent && 'bg-brand-soft/60')}
                           >
                             {inner}
                           </Link>
                         ) : (
-                          <div className="flex items-center gap-3 px-3 py-2.5" title={t('module.lessonLocked')}>
+                          <div className="flex items-center gap-3 px-3 py-2 sm:py-2.5" title={t('module.lessonLocked')}>
                             {inner}
                           </div>
                         )}

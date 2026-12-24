@@ -113,7 +113,7 @@ export default function GroupDetailPage() {
         }
       />
       <AiMentorCard groupId={groupId} />
-      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-3 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="-mx-1 overflow-x-auto px-1">
           <Tabs<Tab>
             value={tab}

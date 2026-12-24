@@ -35,7 +35,7 @@ export default function LessonEditorPage() {
     });
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-3 sm:gap-5">
       <PageHeader
         back={{ to: generatePath(PATHS.student.lesson, { lessonId }), label: lesson.title }}
         title={lesson.exercise.title}
@@ -47,7 +47,7 @@ export default function LessonEditorPage() {
         }
       />
       {mine && <SubmissionNote submission={mine} />}
-      <Card className="flex flex-col gap-3 p-5 lg:flex-row lg:items-start lg:gap-8">
+      <Card className="flex flex-col gap-3 p-4 sm:p-5 lg:flex-row lg:items-start lg:gap-8">
         <p className="max-w-[60ch] flex-1">{lesson.exercise.description}</p>
         <ul className="flex flex-col gap-1.5 lg:w-[360px]">
           {lesson.exercise.criteria.map((c) => (
@@ -57,7 +57,7 @@ export default function LessonEditorPage() {
           ))}
         </ul>
       </Card>
-      <CodeEditorPanel initialCode={startCode} onChange={setCode} height={480} />
+      <CodeEditorPanel initialCode={startCode} onChange={setCode} height={window.matchMedia('(max-width: 639px)').matches ? 360 : 480} />
     </div>
   );
 }

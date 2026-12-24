@@ -13,6 +13,8 @@ interface Props {
   tone?: 'brand' | 'amber' | 'info' | 'danger';
   /** Карточка-ссылка: нажал — открылся нужный раздел */
   to?: string;
+  /** Компактная плитка: на телефоне меньше отступы, без иконки (для 3 плиток в ряд) */
+  dense?: boolean;
 }
 
 const tones = {
@@ -22,14 +24,14 @@ const tones = {
   danger: 'bg-danger-soft text-danger',
 };
 
-export function StatCard({ label, value, icon, delta, hint, tone = 'brand', to }: Props) {
+export function StatCard({ label, value, icon, delta, hint, tone = 'brand', to, dense }: Props) {
   const card = (
-    <Card className={clsx('flex h-full flex-col gap-3 p-5', to && 'transition-colors hover:border-brand/60 hover:bg-sunken')}>
+    <Card className={clsx('flex h-full flex-col', dense ? 'gap-1.5 p-3 sm:gap-3 sm:p-5' : 'gap-3 p-5', to && 'transition-colors hover:border-brand/60 hover:bg-sunken')}>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[13px] text-muted">{label}</span>
-        {icon && <span className={clsx('flex h-9 w-9 items-center justify-center rounded-ctl text-lg', tones[tone])}>{icon}</span>}
+        <span className={clsx(dense ? 'text-xs leading-tight sm:text-[13px]' : 'text-[13px]', 'text-muted')}>{label}</span>
+        {icon && <span className={clsx('h-9 w-9 items-center justify-center rounded-ctl text-lg', dense ? 'hidden sm:flex' : 'flex', tones[tone])}>{icon}</span>}
       </div>
-      <div className="h-display text-[26px] leading-none">{value}</div>
+      <div className={clsx('h-display leading-none', dense ? 'text-lg sm:text-[26px]' : 'text-[26px]')}>{value}</div>
       {(delta !== undefined || hint) && (
         <div className="flex items-center gap-1.5 text-[13px]">
           {delta !== undefined && (

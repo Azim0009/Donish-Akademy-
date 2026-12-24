@@ -21,7 +21,7 @@ export default function MyGroupsPage() {
     <>
       <PageHeader title={t('pages.mentor.groups')} description={t('mentor.groupsDescription')} />
       <Tabs<'all' | GroupFormat>
-        className="mb-5"
+        className="mb-3 sm:mb-5"
         value={filter}
         onChange={setFilter}
         tabs={[
@@ -30,10 +30,10 @@ export default function MyGroupsPage() {
           { value: 'offline', label: t('groups.format.offline'), count: count('offline') },
         ]}
       />
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
         {list.map((g) => (
           <Link key={g.id} to={generatePath(PATHS.mentor.group, { groupId: g.id })} className="group">
-            <Card className="flex h-full items-center gap-5 p-5 transition-colors group-hover:border-brand/50">
+            <Card className="flex h-full items-center gap-4 p-4 transition-colors group-hover:border-brand/50 sm:gap-5 sm:p-5">
               <ProgressRing value={g.avgProgress} size={72} stroke={7} />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">

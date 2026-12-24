@@ -53,7 +53,7 @@ export function LessonEditor({
       <Tabs<Tab>
         value={tab}
         onChange={setTab}
-        className="mb-5"
+        className="mb-3 w-full sm:mb-5 sm:w-auto [&>button]:flex-1 [&>button]:justify-center [&>button]:px-1 sm:[&>button]:flex-none sm:[&>button]:px-3"
         tabs={[
           { value: 'theory', label: t('lesson.steps.theory') },
           { value: 'video', label: t('lesson.steps.video') },
@@ -64,7 +64,7 @@ export function LessonEditor({
       />
 
       {tab === 'theory' && (
-        <Card className="flex flex-col gap-4 p-6">
+        <Card className="flex flex-col gap-4 p-4 sm:p-6">
           <div className="grid gap-4 sm:grid-cols-[1fr_160px]">
             <Input
               label={t('lessonsDirector.title')}
@@ -83,13 +83,13 @@ export function LessonEditor({
             hint={t('lessonsDirector.markdownHint')}
             value={lesson.theoryContent}
             onChange={(e) => patch({ theoryContent: e.target.value })}
-            className="[&_textarea]:min-h-[320px] [&_textarea]:font-mono [&_textarea]:text-[13px]"
+            className="[&_textarea]:min-h-[220px] sm:[&_textarea]:min-h-[320px] [&_textarea]:font-mono [&_textarea]:text-[13px]"
           />
         </Card>
       )}
 
       {tab === 'video' && (
-        <Card className="flex flex-col gap-4 p-6">
+        <Card className="flex flex-col gap-4 p-4 sm:p-6">
           <Input
             label={t('lessonsDirector.videoUrl')}
             hint={t('lessonsDirector.videoHint')}
@@ -119,7 +119,7 @@ export function LessonEditor({
 
       {tab === 'practice' && (
         <div className="flex flex-col gap-5">
-          <Card className="grid gap-4 p-6">
+          <Card className="grid gap-4 p-4 sm:p-6">
             <Input
               label={t('lessonsDirector.exerciseTitle')}
               value={lesson.exercise.title}
@@ -153,7 +153,7 @@ export function LessonEditor({
       {tab === 'quiz' && (
         <div className="flex flex-col gap-4">
           {lesson.quiz.map((q, qi) => (
-            <Card key={q.id} className="flex flex-col gap-4 p-6">
+            <Card key={q.id} className="flex flex-col gap-4 p-4 sm:p-6">
               <div className="flex items-start gap-3">
                 <span className="h-display mt-8 w-6 text-brand-strong">{qi + 1}</span>
                 <Input
@@ -170,7 +170,7 @@ export function LessonEditor({
                   <FiTrash2 />
                 </IconButton>
               </div>
-              <fieldset className="grid gap-2 pl-9 sm:grid-cols-2">
+              <fieldset className="grid gap-2 sm:grid-cols-2 sm:pl-9">
                 <legend className="mb-2 text-[13px] text-muted">
                   {t('lessonsDirector.correctHint')}
                 </legend>

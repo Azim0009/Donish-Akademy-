@@ -306,6 +306,7 @@
     "simpleMode": "The code editor didn’t load (weak internet) — simple mode is on. Code and preview still work."
   },
   "profile": {
+    "tabProgress": "Progress",
     "since": "Learning since {{date}}",
     "edit": "Edit profile",
     "currentTrack": "Current track",
@@ -321,6 +322,8 @@
     "toNextLevel": "{{xp}} Doll to level {{level}}"
   },
   "mentor": {
+    "codeTab": "Code",
+    "reviewTab": "Review",
     "dashboardTitle": "Mentor workspace",
     "dashboardDescription": "Work to review and students who need help",
     "myGroups": "My groups",

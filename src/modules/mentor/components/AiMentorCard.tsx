@@ -18,7 +18,7 @@ export function AiMentorCard({ groupId }: { groupId: string }) {
     save.mutate(b, { onSuccess: () => toast(msg, 'success') });
 
   return (
-    <Card className="mb-5 p-5">
+    <Card className="mb-3 p-4 sm:mb-5 sm:p-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
         <div className="flex min-w-0 flex-1 items-start gap-3">
           <span
@@ -36,7 +36,7 @@ export function AiMentorCard({ groupId }: { groupId: string }) {
                 {data.aiMentor ? t('ai.on') : t('ai.off')}
               </Badge>
             </div>
-            <p className="text-sm text-muted">{t('ai.mentorHint')}</p>
+            <p className="hidden text-sm text-muted sm:block">{t('ai.mentorHint')}</p>
             {data.aiMentor && (
               <p className="mt-1 text-[13px]">
                 {t('ai.weekStats', { count: data.weekCount, students: data.askedStudents })}

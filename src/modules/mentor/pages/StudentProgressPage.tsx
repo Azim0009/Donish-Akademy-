@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { generatePath, Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
@@ -5,7 +6,7 @@ import { FiCheck } from 'react-icons/fi';
 import { PATHS } from '@/core/config/paths';
 import { formatNumber, timeAgo } from '@/core/utils/format';
 import { submissionTone } from '@/shared/lib/statusTone';
-import { Avatar, Badge, Card, EmptyState, ErrorState, Loader, PageHeader, ProgressBar, Section } from '@/shared/ui';
+import { Avatar, Badge, Card, EmptyState, ErrorState, Loader, PageHeader, ProgressBar, Section, Tabs } from '@/shared/ui';
 import { useStudentProgress } from '../api/mentorApi';
 import { CURRENCY } from '@/shared/components/Doll';
 
@@ -13,6 +14,8 @@ export default function StudentProgressPage() {
   const { t } = useTranslation();
   const { studentId = '' } = useParams();
   const { data, isLoading, isError, refetch } = useStudentProgress(studentId);
+  // на телефоне модули и работы — две вкладки
+  const [view, setView] = useState<'modules' | 'subs'>('modules');
   if (isLoading) return <Loader />;
   if (isError || !data) return <ErrorState onRetry={refetch} />;
   const s = data.student;
@@ -20,19 +23,29 @@ export default function StudentProgressPage() {
   return (
     <>
       <PageHeader back={{ to: s.groupId ? generatePath(PATHS.mentor.group, { groupId: s.groupId }) : PATHS.mentor.groups, label: s.groupName ?? t('pages.mentor.groups') }} title={t('pages.mentor.studentProgress')} />
-      <Card className="mb-6 flex flex-col gap-5 p-6 sm:flex-row sm:items-center">
+      <Card className="mb-3 flex flex-wrap items-center gap-3 p-4 sm:mb-6 sm:flex-nowrap sm:gap-5 sm:p-6">
         <Avatar name={s.name} size={64} />
-        <div className="flex-1">
+        <div className="min-w-0 flex-1 basis-40">
           <h2 className="h-display text-xl">{s.name}</h2>
           <p className="text-sm text-muted">{s.email} · {t('common.lastActive')}: {timeAgo(s.lastActiveAt)}</p>
         </div>
-        <div className="grid grid-cols-2 gap-6 text-center">
+        <div className="grid w-full grid-cols-2 gap-6 text-center sm:w-auto">
           <div><p className="h-display text-2xl">{s.progress}%</p><p className="text-xs text-muted">{t('users.progress')}</p></div>
           <div><p className="h-display text-2xl">{formatNumber(s.xp)}</p><p className="text-xs text-muted">{CURRENCY}</p></div>
         </div>
       </Card>
 
-      <div className="grid gap-6 xl:grid-cols-2">
+      <Tabs
+        className="mb-3 w-full sm:hidden [&>button]:flex-1 [&>button]:justify-center"
+        value={view}
+        onChange={setView}
+        tabs={[
+          { value: 'modules', label: t('mentor.modulesProgress') },
+          { value: 'subs', label: t('mentor.submissions'), count: data.submissions.length },
+        ]}
+      />
+      <div className="grid gap-3 sm:gap-6 xl:grid-cols-2">
+        <div className={view === 'modules' ? 'block' : 'hidden sm:block'}>
         <Section title={t('mentor.modulesProgress')}>
           <ul className="flex flex-col gap-4">
             {data.modules.map((m, i) => {
@@ -52,6 +65,8 @@ export default function StudentProgressPage() {
             })}
           </ul>
         </Section>
+        </div>
+        <div className={view === 'subs' ? 'block' : 'hidden sm:block'}>
         <Section title={t('mentor.submissions')}>
           {data.submissions.length ? (
             <ul className="divide-y divide-line">
@@ -71,6 +86,7 @@ export default function StudentProgressPage() {
             <EmptyState title={t('mentor.noSubmissions')} />
           )}
         </Section>
+        </div>
       </div>
     </>
   );

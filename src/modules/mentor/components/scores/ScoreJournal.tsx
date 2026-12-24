@@ -32,6 +32,8 @@ const ATT: { v: 2 | 1 | 0; key: string; on: string }[] = [
 const inputCls =
   'h-8 w-12 rounded-[8px] border border-line bg-surface text-center text-sm tabular-nums outline-none transition-colors placeholder:text-muted/60 focus:border-brand focus:ring-2 focus:ring-brand/20';
 
+const cardInput = inputCls.replace('w-12', 'w-full');
+
 export function ScoreJournal({
   data,
   rows,
@@ -56,17 +58,32 @@ export function ScoreJournal({
       return n;
     });
 
+  const waFor = (s: ScoreStudent, w: number) =>
+    whatsappLink(
+      s.phone,
+      weekWaText(t, {
+        name: s.name,
+        group: data.group.name,
+        month: data.month,
+        week: w,
+        row: rows[rowKey(s.id, w)] ?? null,
+        weeks: weeksOf(s.id),
+      }),
+    );
+
   return (
-    <div className="flex flex-col gap-4">
-      <ScoreRules
-        items={[
-          t('scores.rule.att'),
-          t('scores.rule.hw'),
-          t('scores.rule.bonus'),
-          t('scores.rule.exam'),
-          t('scores.rule.week'),
-        ]}
-      />
+    <div className="flex flex-col gap-3 sm:gap-4">
+      <div className="hidden sm:block">
+        <ScoreRules
+          items={[
+            t('scores.rule.att'),
+            t('scores.rule.hw'),
+            t('scores.rule.bonus'),
+            t('scores.rule.exam'),
+            t('scores.rule.week'),
+          ]}
+        />
+      </div>
       {Array.from({ length: WEEKS }, (_, i) => i + 1).map((w) => {
         const filled = data.students.map((s) => rows[rowKey(s.id, w)]).filter(hasData);
         const complete = filled.filter(isComplete);
@@ -82,7 +99,7 @@ export function ScoreJournal({
               type="button"
               onClick={() => toggle(w)}
               aria-expanded={isOpen}
-              className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 px-5 py-4 text-left hover:bg-sunken/50"
+              className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 text-left hover:bg-sunken/50 sm:px-5 sm:py-4"
             >
               <span className="font-semibold">{t('scores.weekN', { n: w })}</span>
               <span className="text-sm text-muted">
@@ -118,7 +135,22 @@ export function ScoreJournal({
               </span>
             </button>
             {isOpen && (
-              <div className="overflow-x-auto border-t border-line">
+              <ul className="divide-y divide-line border-t border-line md:hidden">
+                {data.students.map((s) => (
+                  <JournalCard
+                    key={s.id}
+                    student={s}
+                    week={w}
+                    row={rows[rowKey(s.id, w)] ?? null}
+                    state={status[rowKey(s.id, w)]}
+                    change={change}
+                    waHref={waFor(s, w)}
+                  />
+                ))}
+              </ul>
+            )}
+            {isOpen && (
+              <div className="hidden overflow-x-auto border-t border-line md:block">
                 <table className="w-full min-w-[860px] border-collapse text-sm">
                   <thead>
                     <tr className="bg-sunken/60 text-left text-xs text-muted">
@@ -286,5 +318,122 @@ const JournalRow = memo(function JournalRow({
         </span>
       </td>
     </tr>
+  );
+});
+
+/** Телефон: один ученик — одна карточка (вместо широкой таблицы) */
+const JournalCard = memo(function JournalCard({
+  student: s,
+  week: w,
+  row,
+  state,
+  change,
+  waHref,
+}: {
+  student: ScoreStudent;
+  week: number;
+  row: WeekScore | null;
+  state?: SaveState;
+  change: Change;
+  waHref: string | null;
+}) {
+  const { t } = useTranslation();
+  const total = weekTotal(row);
+  const filled = hasData(row);
+  const tone = isComplete(row) ? scoreTone(total) : 'none';
+  const num = (k: ScoreKey, label: string, max: number) => (
+    <input
+      className={cardInput}
+      inputMode="numeric"
+      aria-label={`${s.name}: ${label}`}
+      placeholder={k.startsWith('h') ? t('scores.hwShort') : '0'}
+      title={`${label} 0–${max}`}
+      value={row?.[k] ?? ''}
+      onChange={(e) => change(s.id, w, k, e.target.value.replace(/\D/g, ''))}
+    />
+  );
+  return (
+    <li className="px-4 py-3">
+      <div className="flex items-center gap-2.5">
+        <Avatar name={s.name} size={30} />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-1.5">
+            <span className="truncate font-medium">{s.name}</span>
+            {s.isBlocked && <Badge tone="red">{t('users.blocked')}</Badge>}
+          </div>
+          <div className="flex h-4 items-center gap-2 text-2xs text-muted">
+            {waHref && filled && (
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-brand-strong hover:underline"
+              >
+                <FiMessageCircle aria-hidden /> WhatsApp
+              </a>
+            )}
+            {state === 'saving' && <Spinner className="h-3 w-3" />}
+            {state === 'saved' && (
+              <span className="inline-flex items-center gap-0.5 text-brand-strong">
+                <FiCheck aria-hidden /> {t('scores.saved')}
+              </span>
+            )}
+            {state === 'error' && <span className="text-danger">{t('scores.saveErrorShort')}</span>}
+          </div>
+        </div>
+        <span className={clsx('text-lg font-semibold tabular-nums', scoreToneClass[tone])}>
+          {filled ? total : '—'}
+        </span>
+      </div>
+      <div className="mt-2.5 grid grid-cols-3 gap-2">
+        {LESSONS.map((l) => {
+          const ak = `a${l}` as ScoreKey;
+          return (
+            <div key={l} className="min-w-0">
+              <p className="mb-1 text-center text-2xs text-muted">
+                {t('scores.lessonN', { n: lessonNo(w, l) })}
+              </p>
+              <div
+                role="group"
+                aria-label={t('scores.attOf', { n: lessonNo(w, l) })}
+                className="flex justify-center gap-0.5"
+              >
+                {ATT.map((a) => {
+                  const on = row?.[ak] === a.v;
+                  return (
+                    <button
+                      key={a.v}
+                      type="button"
+                      aria-pressed={on}
+                      title={t(`scores.att.${a.key}`)}
+                      onClick={() => change(s.id, w, ak, on ? null : a.v)}
+                      className={clsx(
+                        'grid h-8 w-7 place-items-center rounded-[7px] border text-xs font-semibold tabular-nums transition-colors',
+                        on ? a.on : 'border-line text-muted',
+                      )}
+                    >
+                      {a.v}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="mt-1.5">
+                {num(`h${l}` as ScoreKey, t('scores.hwOf', { n: lessonNo(w, l) }), MAX.hw)}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        <label className="flex items-center gap-2 text-xs text-muted">
+          <span className="shrink-0">{t('scores.bonus')}</span>
+          {num('bonus', t('scores.bonus'), MAX.bonus)}
+        </label>
+        <label className="flex items-center gap-2 text-xs text-muted">
+          <span className="shrink-0">{t('scores.exam')}</span>
+          {num('exam', t('scores.exam'), MAX.exam)}
+        </label>
+      </div>
+    </li>
   );
 });

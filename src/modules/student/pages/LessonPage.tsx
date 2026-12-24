@@ -71,7 +71,7 @@ function LessonView({ lessonId }: { lessonId: string }) {
   const canFinish = quizPassed || lesson.quiz.length === 0 || lesson.status === 'completed';
 
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-6">
+    <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:gap-6">
       <PageHeader
         back={{
           to: generatePath(PATHS.student.track, { trackId: lesson.trackId }),
@@ -93,7 +93,7 @@ function LessonView({ lessonId }: { lessonId: string }) {
 
       <LessonStepper current={step} onChange={go} visited={visited} />
 
-      <Card className="p-5 sm:p-8">
+      <Card className="p-4 sm:p-8">
         {step === 'theory' && <TheoryStep content={lesson.theoryContent} />}
         {step === 'video' && <VideoStep url={lesson.videoUrl} title={lesson.title} />}
         {step === 'example' && <ExampleStep code={lesson.exampleCode} />}
@@ -109,7 +109,8 @@ function LessonView({ lessonId }: { lessonId: string }) {
         )}
       </Card>
 
-      <div className="flex items-center justify-between gap-3">
+      {/* на телефоне «Назад / Далее» закреплены вплотную к нижней панели (-bottom-4 = запас 5rem у main минус высота панели 4rem) */}
+      <div className="sticky -bottom-4 z-20 -mx-4 flex items-center justify-between gap-3 border-t border-line bg-canvas/95 px-4 py-2.5 backdrop-blur sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
         <Button
           variant="secondary"
           disabled={idx === 0}

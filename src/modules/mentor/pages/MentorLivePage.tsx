@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import clsx from 'clsx';
 import { FiCalendar, FiEdit2, FiFilm, FiPlus, FiTrash2 } from 'react-icons/fi';
 import type { LiveSession } from '@/core/types/models';
 import { getApiErrorMessage } from '@/core/api/axiosClient';
@@ -25,6 +26,8 @@ export default function MentorLivePage() {
   const remove = useDeleteLiveSession();
   const [modal, setModal] = useState<LiveModalMode | null>(null);
   const [groupFilter, setGroupFilter] = useState('all');
+  // на телефоне расписание и прошедшие уроки — две вкладки
+  const [tab, setTab] = useState<'schedule' | 'past'>('schedule');
 
   if (sessions.isLoading || groups.isLoading) return <Loader />;
   if (sessions.isError || !sessions.data) return <ErrorState onRetry={() => sessions.refetch()} />;
@@ -34,6 +37,7 @@ export default function MentorLivePage() {
   const upcoming = list.filter((s) => s.id !== next?.id && sessionState(s, now) !== 'ended');
   const past = list.filter((s) => sessionState(s, now) === 'ended').reverse();
   const noRecording = past.filter((s) => !s.recordingUrl).length;
+  const view = upcoming.length > 0 ? tab : 'past';
 
   const onDelete = (s: LiveSession) => {
     if (!window.confirm(t('live.deleteConfirm', { title: s.lessonTitle, group: s.groupName }))) return;
@@ -48,7 +52,7 @@ export default function MentorLivePage() {
   );
 
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-6">
+    <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:gap-6">
       <PageHeader
         title={t('pages.mentor.live')}
         description={t('live.mentorDescription')}
@@ -78,17 +82,30 @@ export default function MentorLivePage() {
       )}
 
       {upcoming.length > 0 && (
+        <Tabs
+          className="w-full sm:hidden [&>button]:flex-1 [&>button]:justify-center"
+          value={tab}
+          onChange={setTab}
+          tabs={[
+            { value: 'schedule', label: t('live.schedule'), count: upcoming.length },
+            { value: 'past', label: t('live.pastLessons'), count: past.length },
+          ]}
+        />
+      )}
+
+      {upcoming.length > 0 && (
+        <div className={clsx(view === 'schedule' ? 'block' : 'hidden', 'sm:block')}>
         <Section title={t('live.schedule')} bodyClassName="px-0 pb-2">
           <ul className="divide-y divide-line">
             {upcoming.map((s) => (
-              <li key={s.id} className="flex flex-col gap-3 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+              <li key={s.id} className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5">
                 <div className="min-w-0">
                   <p className="text-[13px] text-muted">
                     {formatDate(s.startsAt, { weekday: 'short', day: 'numeric', month: 'short' })} · {timeRange(s)} · {s.groupName} · {PROVIDER_LABEL[s.provider]}
                   </p>
                   <p className="font-medium">{t('live.lessonN', { n: s.lessonOrder })}. {s.lessonTitle}</p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-2">
                   <Badge tone={sessionTone[sessionState(s, now)]}>{t(`live.state.${sessionState(s, now)}`)}</Badge>
                   {rowActions(s)}
                 </div>
@@ -96,8 +113,10 @@ export default function MentorLivePage() {
             ))}
           </ul>
         </Section>
+        </div>
       )}
 
+      <div className={clsx(view === 'past' ? 'block' : 'hidden', 'sm:block')}>
       <Section
         title={t('live.pastLessons')}
         description={noRecording ? t('live.needRecordings', { count: noRecording }) : t('live.allRecorded')}
@@ -108,12 +127,12 @@ export default function MentorLivePage() {
         ) : (
           <ul className="divide-y divide-line">
             {past.map((s) => (
-              <li key={s.id} className="flex flex-col gap-3 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+              <li key={s.id} className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5">
                 <div className="min-w-0">
                   <p className="text-[13px] text-muted">{formatDate(s.startsAt, { day: 'numeric', month: 'long' })} · {s.groupName}</p>
                   <p className="font-medium">{t('live.lessonN', { n: s.lessonOrder })}. {s.lessonTitle}</p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-2">
                   {s.recordingUrl ? (
                     <>
                       <Badge tone="green">{t('live.recorded')}</Badge>
@@ -128,6 +147,7 @@ export default function MentorLivePage() {
           </ul>
         )}
       </Section>
+      </div>
 
       {modal && <LiveSessionModal mode={modal} groups={groups.data ?? []} onClose={() => setModal(null)} />}
     </div>

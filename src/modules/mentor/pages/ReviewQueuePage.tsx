@@ -50,9 +50,10 @@ export default function ReviewQueuePage() {
   return (
     <>
       <PageHeader title={t('pages.mentor.reviewQueue')} description={t('mentor.queueDescription')} />
-      <Card className="p-5">
-        <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <Card className="p-4 sm:p-5">
+        <div className="mb-3 flex flex-col gap-3 sm:mb-4 lg:flex-row lg:items-center lg:justify-between">
           <Tabs<Filter>
+            className="w-full lg:w-auto [&>button]:flex-1 [&>button]:justify-center [&>button]:px-1 lg:[&>button]:flex-none lg:[&>button]:px-3"
             value={status}
             onChange={setStatus}
             tabs={[

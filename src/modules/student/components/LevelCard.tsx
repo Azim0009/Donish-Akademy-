@@ -9,9 +9,9 @@ export function LevelCard({ progress }: { progress: Progress }) {
   const span = progress.xpForNextLevel - (progress.xpEarned - progress.xpInLevel);
   const pct = Math.round((progress.xpInLevel / span) * 100);
   return (
-    <Card className="p-5">
-      <div className="flex items-center gap-4">
-        <span className="flex h-14 w-14 flex-col items-center justify-center rounded-card bg-amber-soft text-amber">
+    <Card className="p-4 sm:p-5">
+      <div className="flex items-center gap-3 sm:gap-4">
+        <span className="flex h-12 w-12 flex-col items-center sm:h-14 sm:w-14 justify-center rounded-card bg-amber-soft text-amber">
           <span className="text-[10px] font-semibold leading-none">LVL</span>
           <span className="h-display text-xl leading-tight">{progress.level}</span>
         </span>
@@ -19,7 +19,7 @@ export function LevelCard({ progress }: { progress: Progress }) {
           <p className="flex items-center gap-1.5 text-sm text-muted">
             <DollAmount value={progress.xpEarned} />
           </p>
-          <ProgressBar value={pct} tone="amber" className="mt-2" />
+          <ProgressBar value={pct} tone="amber" className="mt-1.5 sm:mt-2" />
           <p className="mt-1.5 text-xs text-muted">
             {t('profile.toNextLevel', {
               xp: formatNumber(progress.xpForNextLevel - progress.xpEarned),

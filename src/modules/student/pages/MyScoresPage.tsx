@@ -35,6 +35,8 @@ export default function MyScoresPage() {
   const { t } = useTranslation();
   const { data, isLoading, isError, refetch } = useMyScores();
   const [picked, setPicked] = useState<number | null>(null);
+  // на телефоне показываем одну неделю (вкладки), на большом экране — все четыре
+  const [weekPick, setWeekPick] = useState<number | null>(null);
 
   if (isLoading) return <Loader />;
   if (isError || !data) return <ErrorState onRetry={refetch} />;
@@ -46,6 +48,7 @@ export default function MyScoresPage() {
   const main = r.done ? r.avg : r.pace;
   // хотя бы один балл в месяце (неделя может быть ещё не заполнена до конца)
   const anyData = r.totals.some((x) => x !== null);
+  const activeWeek = weekPick ?? (isCurrent ? data.currentWeek : 1);
 
   const hint = r.done
     ? t(`scores.my.hint.${r.status}`, { n: PASS })
@@ -54,27 +57,36 @@ export default function MyScoresPage() {
       : t('scores.my.keepGoing', { n: PASS });
 
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-5">
+    <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:gap-5">
       <PageHeader
         title={t('pages.student.scores')}
         description={t('scores.my.description', {
           group: data.groupName,
           mentor: data.mentorName ?? '—',
         })}
-        actions={<MonthSwitch value={month} available={data.currentMonth} onChange={setPicked} />}
+        actions={
+          <MonthSwitch
+            value={month}
+            available={data.currentMonth}
+            onChange={(v) => {
+              setPicked(v);
+              setWeekPick(null);
+            }}
+          />
+        }
       />
 
-      <Card className="p-5 sm:p-6">
-        <div className="flex flex-col gap-5 md:flex-row md:items-center">
-          <div className="flex items-center gap-4">
-            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-brand-soft text-2xl text-brand-strong">
+      <Card className="p-4 sm:p-6">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-5">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-soft text-2xl text-brand-strong sm:h-14 sm:w-14">
               <FiAward aria-hidden />
             </span>
             <div>
               <p className="text-sm text-muted">
                 {r.done ? t('scores.my.monthResult') : t('scores.my.paceNow')}
               </p>
-              <p className="h-display text-[34px] leading-tight">
+              <p className="h-display text-[28px] leading-tight sm:text-[34px]">
                 <span className={scoreToneClass[scoreTone(main)]}>{main ?? '—'}</span>
                 <span className="text-lg text-muted"> / 100</span>
               </p>
@@ -105,6 +117,7 @@ export default function MyScoresPage() {
         </div>
       </Card>
 
+      <div className="hidden sm:block">
       <ScoreRules
         items={[
           t('scores.rule.att'),
@@ -115,23 +128,44 @@ export default function MyScoresPage() {
           t('scores.rule.extra', { from: EXTRA_MIN, to: PASS - 1 }),
         ]}
       />
+      </div>
 
       {!m ? (
         <Card>
           <EmptyState title={t('scores.my.noData')} />
         </Card>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {Array.from({ length: WEEKS }, (_, i) => i + 1).map((w) => (
-            <WeekCard
-              key={w}
-              week={w}
-              row={m.weeks[w - 1] ?? null}
-              now={isCurrent && w === data.currentWeek}
-              ahead={isCurrent && w > data.currentWeek}
-            />
-          ))}
-        </div>
+        <>
+          <div role="tablist" className="grid grid-cols-4 gap-1 rounded-ctl bg-sunken p-1 md:hidden">
+            {Array.from({ length: WEEKS }, (_, i) => i + 1).map((w) => (
+              <button
+                key={w}
+                type="button"
+                role="tab"
+                aria-selected={w === activeWeek}
+                onClick={() => setWeekPick(w)}
+                className={clsx(
+                  'h-8 rounded-[8px] text-[13px] font-medium transition-colors',
+                  w === activeWeek ? 'bg-surface text-ink shadow-sm' : 'text-muted',
+                )}
+              >
+                {t('scores.weekN', { n: w })}
+              </button>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {Array.from({ length: WEEKS }, (_, i) => i + 1).map((w) => (
+              <div key={w} className={clsx(w === activeWeek ? 'block' : 'hidden', 'md:block')}>
+                <WeekCard
+                  week={w}
+                  row={m.weeks[w - 1] ?? null}
+                  now={isCurrent && w === data.currentWeek}
+                  ahead={isCurrent && w > data.currentWeek}
+                />
+              </div>
+            ))}
+          </div>
+        </>
       )}
     </div>
   );
@@ -159,8 +193,8 @@ function WeekCard({
     { label: t('scores.exam'), v: p.exam, max: MAX.exam },
   ];
   return (
-    <Card className={clsx('p-5', ahead && 'opacity-60')}>
-      <div className="mb-4 flex items-start justify-between gap-3">
+    <Card className={clsx('p-4 sm:p-5', ahead && 'opacity-60')}>
+      <div className="mb-3 flex items-start justify-between gap-3 sm:mb-4">
         <div>
           <div className="flex items-center gap-2">
             <h3 className="font-semibold">{t('scores.weekN', { n: week })}</h3>
@@ -186,7 +220,7 @@ function WeekCard({
         <p className="text-sm text-muted">{t('scores.ahead')}</p>
       ) : (
         <>
-          <div className="mb-4 flex gap-2">
+          <div className="mb-3 flex gap-2 sm:mb-4">
             {LESSONS.map((l) => {
               const a = row?.[`a${l}` as 'a1'];
               const h = row?.[`h${l}` as 'h1'];
