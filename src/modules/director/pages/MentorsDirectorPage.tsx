@@ -23,14 +23,14 @@ export default function MentorsDirectorPage() {
           </Button>
         }
       />
-      <Card className="p-5">
+      <Card className="p-4 sm:p-5">
         <Input
           aria-label={t('common.search')}
           placeholder={t('users.search')}
           leftIcon={<FiSearch />}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="mb-4 sm:w-80"
+          className="mb-3 sm:mb-4 sm:w-80"
         />
         {isLoading ? (
           <Loader />

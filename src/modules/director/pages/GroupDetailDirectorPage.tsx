@@ -50,16 +50,17 @@ export default function GroupDetailDirectorPage() {
         }
         actions={
           <>
-            <Button variant="secondary" leftIcon={<FiEdit2 />} onClick={() => setEditOpen(true)}>
-              {t('groups.edit')}
+            <Button variant="secondary" leftIcon={<FiEdit2 />} aria-label={t('groups.edit')} onClick={() => setEditOpen(true)}>
+              <span className="hidden sm:inline">{t('groups.edit')}</span>
             </Button>
             <Button
               variant="secondary"
               leftIcon={<FiTrash2 />}
               disabled={g.deleteRequested}
+              aria-label={t('groups.delete')}
               onClick={() => setDeleteOpen(true)}
             >
-              {t('groups.delete')}
+              <span className="hidden sm:inline">{t('groups.delete')}</span>
             </Button>
             <Button leftIcon={<FiUserPlus />} onClick={() => setOpen(true)}>
               {t('users.addStudent')}
@@ -67,20 +68,24 @@ export default function GroupDetailDirectorPage() {
           </>
         }
       />
-      <p className="mb-4 flex items-start gap-2 rounded-ctl bg-info-soft px-4 py-3 text-[13px] text-info">
+      <p className="mb-4 hidden items-start gap-2 rounded-ctl bg-info-soft px-4 py-3 text-[13px] text-info sm:flex">
         <FiInfo className="mt-0.5 shrink-0" />
         {t('groups.editRules')}
       </p>
-      <div className="mb-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <Card className="flex items-center gap-4 p-5">
-          {g.mentorName && <Avatar name={g.mentorName} size={44} />}
+      <div className="mb-3 grid grid-cols-2 gap-2 sm:mb-6 sm:gap-4 xl:grid-cols-4">
+        <Card className="flex items-center gap-3 p-3 sm:gap-4 sm:p-5">
+          {g.mentorName && (
+            <span className="hidden sm:block">
+              <Avatar name={g.mentorName} size={44} />
+            </span>
+          )}
           <div>
             <p className="text-xs text-muted">{t('groups.mentor')}</p>
             <p className="font-medium">{g.mentorName ?? t('groups.noMentor')}</p>
           </div>
         </Card>
-        <Card className="flex items-center gap-4 p-5">
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-soft text-brand-strong">
+        <Card className="flex items-center gap-3 p-3 sm:gap-4 sm:p-5">
+          <span className="hidden h-11 w-11 items-center justify-center rounded-full bg-brand-soft text-brand-strong sm:flex">
             <FiCalendar />
           </span>
           <div>
@@ -88,8 +93,8 @@ export default function GroupDetailDirectorPage() {
             <p className="font-medium">{g.schedule}</p>
           </div>
         </Card>
-        <Card className="flex items-center gap-4 p-5">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-strong">
+        <Card className="flex items-center gap-3 p-3 sm:gap-4 sm:p-5">
+          <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-strong sm:flex">
             {g.format === 'online' ? <FiWifi /> : <FiMapPin />}
           </span>
           <div className="min-w-0 flex-1">
@@ -107,7 +112,7 @@ export default function GroupDetailDirectorPage() {
             <FiEdit2 />
           </Button>
         </Card>
-        <Card className="flex items-center gap-4 p-5">
+        <Card className="flex items-center gap-3 p-3 sm:gap-4 sm:p-5">
           <ProgressRing value={g.avgProgress} size={48} stroke={5} />
           <div>
             <p className="text-xs text-muted">{t('groups.avgProgress')}</p>

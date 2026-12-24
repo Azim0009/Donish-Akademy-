@@ -28,6 +28,7 @@ import {
   Loader,
   Modal,
   PageHeader,
+  StatCard,
   Table,
   Tabs,
   toast,
@@ -199,7 +200,7 @@ export default function ExpensesPage() {
   ];
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-3 sm:gap-5">
       <PageHeader
         title={t('pages.accountant.expenses')}
         description={t('expenses.pageDescription')}
@@ -220,7 +221,13 @@ export default function ExpensesPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 sm:hidden">
+        <StatCard dense label={t('expenses.kpiTotal')} value={formatTjs(total)} />
+        <StatCard dense label={t('accReports.salaries')} value={formatTjs(salaries)} />
+        <StatCard dense label={t('expenses.kpiPurchases')} value={formatTjs(purchases)} />
+        <StatCard dense label={t('expenses.kpiOther')} value={formatTjs(total - salaries - purchases)} />
+      </div>
+      <div className="hidden grid-cols-1 gap-3 sm:grid sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard icon={<FiCreditCard />} label={t('expenses.kpiTotal')} value={formatTjs(total)} />
         <KpiCard icon={<FiUsers />} label={t('accReports.salaries')} value={formatTjs(salaries)} />
         <KpiCard
@@ -236,7 +243,7 @@ export default function ExpensesPage() {
       </div>
 
       <Card className="overflow-hidden">
-        <div className="flex flex-col gap-3 p-4">
+        <div className="flex flex-col gap-2 p-3 sm:gap-3 sm:p-4">
           <div className="-mx-1 overflow-x-auto px-1">
             <Tabs<Cat>
               value={cat}
@@ -278,7 +285,7 @@ export default function ExpensesPage() {
         {rows.length === 0 ? (
           <EmptyState icon={<FiCreditCard />} title={t('expenses.empty')} />
         ) : (
-          <div className="px-5">
+          <div className="px-4 sm:px-5">
             <Table columns={columns} rows={rows} rowKey={(e) => e.id} />
           </div>
         )}

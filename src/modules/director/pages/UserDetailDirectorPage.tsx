@@ -43,10 +43,10 @@ export default function UserDetailDirectorPage() {
         }}
         title={t('pages.director.user')}
       />
-      <div className="grid gap-6 xl:grid-cols-[340px_1fr]">
-        <Card className="flex flex-col items-center p-6 text-center">
+      <div className="grid gap-3 sm:gap-6 xl:grid-cols-[340px_1fr]">
+        <Card className="flex flex-col items-center p-4 text-center sm:p-6">
           <Avatar name={u.name} size={80} />
-          <h2 className="h-display mt-4 text-xl">{u.name}</h2>
+          <h2 className="h-display mt-3 text-xl sm:mt-4">{u.name}</h2>
           <div className="mt-2 flex gap-2">
             <Badge tone={isStudent ? 'gray' : 'blue'}>{t(`roles.${u.role}`)}</Badge>
             {u.isBlocked ? (
@@ -77,7 +77,7 @@ export default function UserDetailDirectorPage() {
               </Button>
             </div>
           )}
-          <ul className="mt-5 flex w-full flex-col gap-2.5 border-t border-line pt-5 text-left text-sm">
+          <ul className="mt-4 flex w-full flex-col gap-2 border-t border-line pt-4 text-left text-sm sm:mt-5 sm:gap-2.5 sm:pt-5">
             <li className="flex items-center gap-3">
               <FiMail className="text-muted" /> {u.email}
             </li>
@@ -114,7 +114,7 @@ export default function UserDetailDirectorPage() {
           )}
           <Button
             variant={u.isBlocked ? 'soft' : 'secondary'}
-            className="mt-6 w-full"
+            className="mt-4 w-full sm:mt-6"
             leftIcon={u.isBlocked ? <FiUnlock /> : <FiLock />}
             loading={toggle.isPending}
             onClick={() =>
@@ -132,22 +132,22 @@ export default function UserDetailDirectorPage() {
           </Button>
         </Card>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-3 sm:gap-6">
           {isStudent && (
             <Section title={t('users.learning')}>
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid grid-cols-3 gap-3 sm:gap-4">
                 <div>
                   <p className="text-xs text-muted">{t('users.progress')}</p>
-                  <p className="h-display mt-1 text-2xl">{u.progress}%</p>
+                  <p className="h-display mt-1 text-xl sm:text-2xl">{u.progress}%</p>
                   <ProgressBar value={u.progress} className="mt-2" />
                 </div>
                 <div>
                   <p className="text-xs text-muted">{CURRENCY}</p>
-                  <p className="h-display mt-1 text-2xl">{formatNumber(u.xp)}</p>
+                  <p className="h-display mt-1 text-xl sm:text-2xl">{formatNumber(u.xp)}</p>
                 </div>
                 <div>
                   <p className="text-xs text-muted">{t('users.group')}</p>
-                  <p className="h-display mt-1 text-2xl">{u.groupName ?? '—'}</p>
+                  <p className="h-display mt-1 truncate text-xl sm:text-2xl">{u.groupName ?? '—'}</p>
                 </div>
               </div>
             </Section>

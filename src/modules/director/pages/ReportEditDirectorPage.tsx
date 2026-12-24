@@ -45,8 +45,8 @@ export default function ReportEditDirectorPage() {
       >
         <FiArrowLeft /> {t('pages.director.reports')}
       </Link>
-      <div className="mb-5 flex flex-wrap items-center gap-3">
-        <h1 className="h-display text-2xl">
+      <div className="mb-3 flex flex-wrap items-center gap-3 sm:mb-5">
+        <h1 className="h-display text-xl sm:text-2xl">
           {t('reports.titleFor', { month: formatPeriod(data.dateFrom, data.dateTo) })}
         </h1>
         <Badge tone={reportStatusTone[data.status]}>{t(`reports.status.${data.status}`)}</Badge>
@@ -100,7 +100,7 @@ function Editor({ report }: { report: BranchReport }) {
   };
 
   return (
-    <div className="flex flex-col gap-4 pb-24">
+    <div className="flex flex-col gap-3 pb-20 sm:gap-4 sm:pb-24">
       <Section
         title={t('reports.metrics')}
         description={t('reports.metricsHint')}
@@ -125,7 +125,7 @@ function Editor({ report }: { report: BranchReport }) {
       </Section>
 
       <Section title={t('reports.finance')} description={t('reports.financeHint')}>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
           <Total label={t('reports.income')} value={report.income} hint={t('reports.incomeAuto')} />
           <Total label={t('reports.expenses')} value={total} />
           <Total label={t('reports.profit')} value={profit} strong />
@@ -190,7 +190,7 @@ function Editor({ report }: { report: BranchReport }) {
         </div>
       </Section>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-3 sm:gap-4 lg:grid-cols-3">
         {(['achievements', 'problems', 'plans'] as const).map((k) => (
           <Section key={k} title={t(`reports.${k}`)}>
             <Textarea
@@ -205,7 +205,7 @@ function Editor({ report }: { report: BranchReport }) {
         ))}
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t border-line bg-surface/95 backdrop-blur lg:bottom-0">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-end gap-2 px-4 py-3 sm:px-6 lg:px-8">
           <p className="mr-auto hidden text-xs text-muted sm:block">{t('reports.sendHint')}</p>
           <Button
@@ -239,7 +239,7 @@ function Total({
   return (
     <div
       className={clsx(
-        'rounded-ctl border px-4 py-3',
+        'rounded-ctl border px-2.5 py-2 sm:px-4 sm:py-3',
         strong
           ? value >= 0
             ? 'border-brand/30 bg-brand-soft/60'
@@ -250,13 +250,13 @@ function Total({
       <p className="text-xs text-muted">{label}</p>
       <p
         className={clsx(
-          'h-display mt-0.5 text-xl tabular-nums',
+          'h-display mt-0.5 text-sm tabular-nums sm:text-xl',
           strong && value < 0 && 'text-danger',
         )}
       >
         {formatMoney(value)}
       </p>
-      {hint && <p className="text-xs text-muted">{hint}</p>}
+      {hint && <p className="hidden text-xs text-muted sm:block">{hint}</p>}
     </div>
   );
 }

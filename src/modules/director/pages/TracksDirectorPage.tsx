@@ -68,14 +68,14 @@ export default function TracksDirectorPage() {
           </Button>
         }
       />
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
         {data.map((tr) => (
           <Link
             key={tr.id}
             to={generatePath(PATHS.director.trackModules, { trackId: tr.id })}
             className="group"
           >
-            <Card className="flex h-full flex-col gap-3 p-5 transition-colors group-hover:border-brand/50">
+            <Card className="flex h-full flex-col gap-2 p-4 transition-colors group-hover:border-brand/50 sm:gap-3 sm:p-5">
               <div className="flex items-start justify-between gap-2">
                 <h3 className="font-display text-[17px] font-semibold">{tr.title}</h3>
                 {tr.isActive ? (
@@ -86,7 +86,7 @@ export default function TracksDirectorPage() {
                   <Badge>{t('tracks.draft')}</Badge>
                 )}
               </div>
-              <p className="text-sm text-muted">{tr.description}</p>
+              <p className="line-clamp-2 text-sm text-muted sm:line-clamp-none">{tr.description}</p>
               <div className="mt-auto flex items-center gap-4 pt-2 text-sm text-muted">
                 <span className="flex items-center gap-1.5">
                   <FiLayers /> {t('student.modulesCount', { count: tr.modulesCount })}

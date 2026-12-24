@@ -17,13 +17,18 @@ interface Props<T> {
   rowKey: (row: T) => string;
   onRowClick?: (row: T) => void;
   emptyTitle?: string;
+  /** какая колонка на телефоне идёт заголовком карточки (по умолчанию первая) */
+  mobileTitle?: string;
 }
 
-export function Table<T>({ columns, rows, rowKey, onRowClick, emptyTitle = '—' }: Props<T>) {
+export function Table<T>({ columns, rows, rowKey, onRowClick, emptyTitle = '—', mobileTitle }: Props<T>) {
   if (!rows.length) return <EmptyState title={emptyTitle} />;
   // на телефоне строка — карточка: первая колонка заголовком, остальные подписанными значениями
-  const [first, ...rest] = columns;
-  const mobileCols = rest.filter((c) => !c.hideOnMobile);
+  const first = columns.find((c) => c.key === mobileTitle) ?? columns[0];
+  const rest = columns.filter((c) => c !== first);
+  const lastCol = rest[rest.length - 1];
+  const actionCol = lastCol && !lastCol.header ? lastCol : undefined;
+  const mobileCols = rest.filter((c) => !c.hideOnMobile && c !== actionCol);
   return (
     <>
       <ul className="divide-y divide-line md:hidden">
@@ -33,7 +38,14 @@ export function Table<T>({ columns, rows, rowKey, onRowClick, emptyTitle = '—'
             onClick={onRowClick ? () => onRowClick(row) : undefined}
             className={clsx('py-3', onRowClick && 'cursor-pointer active:bg-sunken/60')}
           >
-            {first.cell(row)}
+            <div className="flex items-start gap-2">
+              <div className="min-w-0 flex-1">{first.cell(row)}</div>
+              {actionCol && (
+                <div className="shrink-0" onClick={(e) => e.stopPropagation()}>
+                  {actionCol.cell(row)}
+                </div>
+              )}
+            </div>
             {mobileCols.length > 0 && (
               <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px]">
                 {mobileCols.map((c) => (

@@ -24,18 +24,22 @@ import { formatMoney, formatNumber, timeAgo } from '@/core/utils/format';
 import type { Period } from '@/shared/lib/period';
 import { KpiCard } from '@/shared/components/dashboard/KpiCard';
 import { PeriodPicker } from '@/shared/components/dashboard/PeriodPicker';
-import { Avatar, Badge, Button, ErrorState, Loader, Section } from '@/shared/ui';
+import { Avatar, Badge, Button, ErrorState, Loader, Section, StatCard, Tabs } from '@/shared/ui';
 import { useDirectorDashboard, type DirectorDashboard } from '../api/directorApi';
 import { CreateGroupModal } from '../components/CreateGroupModal';
 import { AddUserModal } from '../components/AddUserModal';
 
 type Create = 'group' | 'mentor' | 'student' | 'staff' | null;
+type View = 'groups' | 'mentors' | 'apps' | 'today' | 'reviews';
+const vis = (on: boolean) => (on ? 'block' : 'hidden');
 
 /** Главная директора — по макету: показатели филиала, группы, менторы, заявки, расписание, проверки */
 export default function DirectorDashboardPage() {
   const { t } = useTranslation();
   const [period, setPeriod] = useState<Period>(7);
   const [create, setCreate] = useState<Create>(null);
+  // на телефоне блоки главной — вкладки; на большом экране все сразу
+  const [view, setView] = useState<View>('groups');
   const { data, isLoading, isError, refetch } = useDirectorDashboard(period);
 
   if (isLoading) return <Loader />;
@@ -53,13 +57,13 @@ export default function DirectorDashboardPage() {
 
   return (
     <div className="[container-type:inline-size]">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div className="mb-3 flex flex-wrap items-end justify-between gap-3 sm:mb-6 sm:gap-4">
         <div className="min-w-0">
-          <h1 className="h-display text-2xl sm:text-[28px]">
+          <h1 className="h-display text-xl sm:text-[28px]">
             {t('roles.director')} <span className="text-muted">·</span>{' '}
             {t('dashboard.branchName', { name: data.branchName })}
           </h1>
-          <p className="mt-1 text-sm text-muted">{t('directorDash.subtitle')}</p>
+          <p className="mt-1 hidden text-sm text-muted sm:block">{t('directorDash.subtitle')}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <PeriodPicker value={period} onChange={setPeriod} />
@@ -67,7 +71,30 @@ export default function DirectorDashboardPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 [@container(min-width:520px)]:grid-cols-2 [@container(min-width:720px)]:grid-cols-3 [@container(min-width:1150px)]:grid-cols-5 [@container(min-width:1150px)]:gap-4">
+      <div className="grid grid-cols-2 gap-2 sm:hidden">
+        <StatCard dense label={t('dashboard.students')} to={PATHS.director.students} value={formatNumber(k.students.value)} />
+        <StatCard dense label={t('dashboard.activeGroups')} to={PATHS.director.groups} value={formatNumber(k.groups.value)} />
+        <StatCard dense label={t('dashboard.mentors')} to={PATHS.director.mentors} value={formatNumber(k.mentors.value)} />
+        <StatCard dense label={t('dashboard.newRequests')} to={PATHS.director.leads} value={formatNumber(k.applications.value)} />
+        <div className="col-span-2">
+          <StatCard dense label={t('dashboard.revenueN', { count: period })} to={PATHS.director.statistics} value={formatMoney(k.revenue.value)} />
+        </div>
+      </div>
+
+      <Tabs<View>
+        className="scroll-thin mt-3 w-full flex-nowrap overflow-x-auto sm:hidden [&>button]:flex-1 [&>button]:justify-center [&>button]:px-2"
+        value={view}
+        onChange={setView}
+        tabs={[
+          { value: 'groups', label: t('directorDash.groupsInProgress') },
+          { value: 'mentors', label: t('directorDash.mentorLoad') },
+          { value: 'apps', label: t('directorDash.applications') },
+          { value: 'today', label: t('directorDash.today') },
+          { value: 'reviews', label: t('directorDash.toReview') },
+        ]}
+      />
+
+      <div className="hidden grid-cols-1 gap-3 sm:grid [@container(min-width:520px)]:grid-cols-2 [@container(min-width:720px)]:grid-cols-3 [@container(min-width:1150px)]:grid-cols-5 [@container(min-width:1150px)]:gap-4">
         <KpiCard
           icon={<FiUsers />}
           label={t('dashboard.students')} to={PATHS.director.students}
@@ -105,7 +132,8 @@ export default function DirectorDashboardPage() {
         />
       </div>
 
-      <div className="mt-4 grid gap-4 [@container(min-width:720px)]:grid-cols-2 [@container(min-width:1150px)]:grid-cols-3 [@container(min-width:1150px)]:gap-5">
+      <div className={clsx("mt-3 gap-4 sm:mt-4 sm:grid [@container(min-width:720px)]:grid-cols-2 [@container(min-width:1150px)]:grid-cols-3 [@container(min-width:1150px)]:gap-5", (view === 'groups' || view === 'mentors' || view === 'apps') ? 'block' : 'hidden')}>
+        <div className={clsx(vis(view === 'groups'), 'sm:block')}>
         <Section
           title={t('directorDash.groupsInProgress')}
           action={all(PATHS.director.groups, t('directorDash.allGroups'))}
@@ -132,9 +160,11 @@ export default function DirectorDashboardPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-xs text-muted">{t('directorDash.groupsHint')}</p>
+          <p className="mt-4 hidden text-xs text-muted sm:block">{t('directorDash.groupsHint')}</p>
         </Section>
+        </div>
 
+        <div className={clsx(vis(view === 'mentors'), 'sm:block')}>
         <Section
           title={t('directorDash.mentorLoad')}
           action={all(PATHS.director.mentors, t('directorDash.allMentors'))}
@@ -174,9 +204,10 @@ export default function DirectorDashboardPage() {
             ))}
           </ul>
         </Section>
+        </div>
 
+        <div className={clsx(vis(view === 'apps'), 'sm:block [@container(min-width:720px)]:col-span-2 [@container(min-width:1150px)]:col-span-1')}>
         <Section
-          className="[@container(min-width:720px)]:col-span-2 [@container(min-width:1150px)]:col-span-1"
           title={t('directorDash.applications')}
           action={all(PATHS.director.leads, t('directorDash.allLeads'))}
         >
@@ -200,13 +231,17 @@ export default function DirectorDashboardPage() {
             ))}
           </ul>
         </Section>
+        </div>
       </div>
 
-      <div className="mt-4 grid gap-4 [@container(min-width:720px)]:grid-cols-2 [@container(min-width:1150px)]:grid-cols-3 [@container(min-width:1150px)]:gap-5">
+      <div className={clsx("mt-3 gap-4 sm:mt-4 sm:grid [@container(min-width:720px)]:grid-cols-2 [@container(min-width:1150px)]:grid-cols-3 [@container(min-width:1150px)]:gap-5", (view === 'today' || view === 'reviews') ? 'block' : 'hidden')}>
+        <div className={clsx(vis(view === 'today'), 'sm:block')}>
         <Section title={t('directorDash.today')}>
           <TodaySchedule items={data.today} />
         </Section>
+        </div>
 
+        <div className={clsx(vis(view === 'reviews'), 'sm:block')}>
         <Section
           title={t('directorDash.toReview')}
           action={
@@ -239,9 +274,10 @@ export default function DirectorDashboardPage() {
             </ul>
           )}
         </Section>
+        </div>
 
+        <div className="hidden sm:block [@container(min-width:720px)]:col-span-2 [@container(min-width:1150px)]:col-span-1">
         <Section
-          className="[@container(min-width:720px)]:col-span-2 [@container(min-width:1150px)]:col-span-1"
           title={t('directorDash.quick')}
         >
           <div className="grid grid-cols-2 gap-2.5">
@@ -269,6 +305,7 @@ export default function DirectorDashboardPage() {
             <Quick icon={FiSend} label={t('directorDash.qReports')} to={PATHS.director.reports} />
           </div>
         </Section>
+        </div>
       </div>
 
       <CreateGroupModal open={create === 'group'} onClose={() => setCreate(null)} />

@@ -53,7 +53,7 @@ export default function AccountantReportsPage() {
   if (isError || !data) return <ErrorState onRetry={refetch} />;
 
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-4">
+    <div className="mx-auto flex max-w-4xl flex-col gap-3 sm:gap-4">
       <PageHeader
         title={t('pages.accountant.reports')}
         description={t('accReports.description')}
@@ -143,7 +143,7 @@ function ReportItem({ r }: { r: AccountantReport }) {
     );
 
   return (
-    <Card className="flex flex-col gap-4 p-5">
+    <Card className="flex flex-col gap-3 p-4 sm:gap-4 sm:p-5">
       <AccountantReportHeader r={r} />
       {r.directorComment && (
         <p

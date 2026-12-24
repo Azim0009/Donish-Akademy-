@@ -43,7 +43,7 @@ export default function ReviewDirectorPage() {
   const fail = (e: unknown) => toast(getApiErrorMessage(e), 'error');
 
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-6">
+    <div className="mx-auto flex max-w-4xl flex-col gap-3 sm:gap-6">
       <PageHeader title={t('pages.director.review')} description={t('review.description')} />
       {partners.data && partners.data.length > 0 && (
         <Section title={t('partnerReview.title')}>
@@ -52,7 +52,7 @@ export default function ReviewDirectorPage() {
       )}
       {data.length === 0 ? (
         partners.data?.length ? null : (
-        <Card className="p-6">
+        <Card className="p-4 sm:p-6">
           <EmptyState icon={<FiCheck />} title={t('review.empty')} />
         </Card>
         )
@@ -77,14 +77,15 @@ export default function ReviewDirectorPage() {
                         <Badge tone={i.kind === 'new' ? 'green' : 'amber'}>{t(`review.kind.${i.kind}`)}</Badge>
                         <span className="min-w-0 flex-1 truncate">{i.title}</span>
                         <span className="hidden text-xs text-muted sm:inline">{i.authorName}</span>
-                        <Button size="sm" variant="secondary" leftIcon={<FiEye />} onClick={() => setViewing(i.id)}>
-                          {t('review.open')}
+                        <Button size="sm" variant="secondary" leftIcon={<FiEye />} aria-label={t('review.open')} onClick={() => setViewing(i.id)}>
+                          <span className="hidden sm:inline">{t('review.open')}</span>
                         </Button>
                       </li>
                     ))}
                   </ul>
                   <div className="flex flex-wrap gap-2">
                     <Button
+                      className="w-full sm:w-auto"
                       leftIcon={<FiCheck />}
                       loading={approve.isPending}
                       onClick={() =>
@@ -96,7 +97,7 @@ export default function ReviewDirectorPage() {
                     >
                       {t('review.approve', { name: m.title })}
                     </Button>
-                    <Button variant="secondary" leftIcon={<FiCornerUpLeft />} onClick={() => setReturning(m)}>
+                    <Button className="w-full sm:w-auto" variant="secondary" leftIcon={<FiCornerUpLeft />} onClick={() => setReturning(m)}>
                       {t('review.return')}
                     </Button>
                   </div>

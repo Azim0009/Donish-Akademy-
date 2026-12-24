@@ -47,10 +47,10 @@ export default function GroupsDirectorPage() {
         leftIcon={<FiSearch />}
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        className="mb-4 sm:w-80"
+        className="mb-3 sm:mb-4 sm:w-80"
       />
       <Tabs<'all' | GroupFormat>
-        className="mb-5"
+        className="mb-3 sm:mb-5"
         value={filter}
         onChange={setFilter}
         tabs={[
@@ -68,7 +68,7 @@ export default function GroupsDirectorPage() {
           <EmptyState title={t('common.nothingFound')} />
         </Card>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
           {data.map((g) => {
             const fill = Math.round((g.studentsCount / g.capacity) * 100);
             return (
@@ -77,7 +77,7 @@ export default function GroupsDirectorPage() {
                 to={generatePath(PATHS.director.group, { groupId: g.id })}
                 className="group"
               >
-                <Card className="flex h-full flex-col gap-4 p-5 transition-colors group-hover:border-brand/50">
+                <Card className="flex h-full flex-col gap-3 p-4 transition-colors group-hover:border-brand/50 sm:gap-4 sm:p-5">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">

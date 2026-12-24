@@ -55,7 +55,7 @@ export default function ReportsDirectorPage() {
       {(!cur || cur.status === 'draft' || cur.status === 'returned') && (
         <div
           className={clsx(
-            'mb-4 flex flex-wrap items-center gap-3 rounded-card border px-4 py-3',
+            'mb-3 flex flex-wrap items-center gap-3 rounded-card border px-4 py-3 sm:mb-4',
             cur?.status === 'returned'
               ? 'border-amber/30 bg-amber-soft'
               : 'border-info/20 bg-info-soft',
@@ -80,7 +80,7 @@ export default function ReportsDirectorPage() {
       )}
 
       {data.length === 0 ? (
-        <Card className="p-6">
+        <Card className="p-4 sm:p-6">
           <EmptyState icon={<FiSend />} title={t('reports.empty')} />
         </Card>
       ) : (
@@ -114,7 +114,7 @@ export default function ReportsDirectorPage() {
 }
 
 const Num = ({ label, value, strong }: { label: string; value: string; strong?: boolean }) => (
-  <div className="min-w-[110px]">
+  <div className="min-w-0 flex-1 basis-24 sm:min-w-[110px] sm:flex-none">
     <p className="text-xs text-muted">{label}</p>
     <p className={clsx('whitespace-nowrap text-sm tabular-nums', strong && 'font-semibold')}>
       {value}

@@ -36,8 +36,8 @@ export default function StaffDirectorPage() {
           </Button>
         }
       />
-      <Card className="p-5">
-        <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center">
+      <Card className="p-4 sm:p-5">
+        <div className="mb-3 flex flex-col gap-2 sm:mb-4 sm:gap-3 lg:flex-row lg:items-center">
           <div className="-mx-1 overflow-x-auto px-1">
             <Tabs<Tab>
               value={tab}

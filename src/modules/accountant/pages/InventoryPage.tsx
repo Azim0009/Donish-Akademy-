@@ -43,6 +43,7 @@ import {
   PageHeader,
   Section,
   Select,
+  StatCard,
   Table,
   Tabs,
   toast,
@@ -258,7 +259,7 @@ export default function InventoryPage() {
   ];
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-3 sm:gap-5">
       <PageHeader
         title={t('pages.accountant.inventory')}
         description={t('inventory.description')}
@@ -284,7 +285,13 @@ export default function InventoryPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 sm:hidden">
+        <StatCard dense label={t('inventory.kpiItems')} value={t('inventory.kpiItemsValue', { items: active.length, units })} />
+        <StatCard dense label={t('inventory.kpiValue')} value={formatTjs(value)} />
+        <StatCard dense label={t('inventory.kpiRepair')} value={repair} />
+        <StatCard dense label={t('inventory.kpiLastCheck')} value={last ? formatDate(last.at, SHORT) : '—'} />
+      </div>
+      <div className="hidden grid-cols-1 gap-3 sm:grid sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
           icon={<FiArchive />}
           label={t('inventory.kpiItems')}
@@ -315,7 +322,7 @@ export default function InventoryPage() {
       )}
 
       <Card className="overflow-hidden">
-        <div className="flex flex-col gap-3 p-4">
+        <div className="flex flex-col gap-2 p-3 sm:gap-3 sm:p-4">
           <div className="-mx-1 overflow-x-auto px-1">
             <Tabs<Cat>
               value={cat}
@@ -354,8 +361,8 @@ export default function InventoryPage() {
         {rows.length === 0 ? (
           <EmptyState icon={<FiArchive />} title={t('common.nothingFound')} />
         ) : (
-          <div className="px-5">
-            <Table columns={columns} rows={rows} rowKey={(i) => i.id} />
+          <div className="px-4 sm:px-5">
+            <Table columns={columns} rows={rows} rowKey={(i) => i.id} mobileTitle="name" />
           </div>
         )}
       </Card>
@@ -366,7 +373,7 @@ export default function InventoryPage() {
         ) : (
           <ul className="divide-y divide-line">
             {data.checks.map((c) => (
-              <li key={c.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3">
+              <li key={c.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 sm:px-5">
                 <span className="font-medium">{formatDate(c.at)}</span>
                 <span className="text-sm text-muted">{c.by}</span>
                 <span className="text-sm">

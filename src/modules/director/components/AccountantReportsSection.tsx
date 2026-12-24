@@ -29,7 +29,7 @@ export function AccountantReportsSection() {
     <Section
       title={t('accReports.directorTitle')}
       description={t('accReports.directorHint')}
-      className="mb-5"
+      className="mb-3 sm:mb-5"
     >
       <div className="flex flex-col gap-3">
         {pending.length === 0 && <p className="text-sm text-muted">{t('accReports.nothingNew')}</p>}
