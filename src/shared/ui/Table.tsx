@@ -35,9 +35,9 @@ export function Table<T>({ columns, rows, rowKey, onRowClick, emptyTitle = '—'
           >
             {first.cell(row)}
             {mobileCols.length > 0 && (
-              <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[13px]">
+              <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px]">
                 {mobileCols.map((c) => (
-                  <div key={c.key} className="min-w-0">
+                  <div key={c.key} className="min-w-0 first:flex-1 first:basis-36">
                     {c.header ? <dt className="text-2xs text-muted">{c.header}</dt> : null}
                     <dd className="min-w-0">{c.cell(row)}</dd>
                   </div>

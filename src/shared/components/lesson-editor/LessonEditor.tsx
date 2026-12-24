@@ -53,7 +53,7 @@ export function LessonEditor({
       <Tabs<Tab>
         value={tab}
         onChange={setTab}
-        className="mb-3 w-full sm:mb-5 sm:w-auto [&>button]:flex-1 [&>button]:justify-center [&>button]:px-1 sm:[&>button]:flex-none sm:[&>button]:px-3"
+        className="scroll-thin mb-3 w-full flex-nowrap overflow-x-auto sm:mb-5 sm:w-auto sm:flex-wrap sm:overflow-visible [&>button]:flex-1 [&>button]:justify-center [&>button]:px-1 sm:[&>button]:flex-none sm:[&>button]:px-3"
         tabs={[
           { value: 'theory', label: t('lesson.steps.theory') },
           { value: 'video', label: t('lesson.steps.video') },

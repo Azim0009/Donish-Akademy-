@@ -53,7 +53,7 @@ export default function ReviewQueuePage() {
       <Card className="p-4 sm:p-5">
         <div className="mb-3 flex flex-col gap-3 sm:mb-4 lg:flex-row lg:items-center lg:justify-between">
           <Tabs<Filter>
-            className="w-full lg:w-auto [&>button]:flex-1 [&>button]:justify-center [&>button]:px-1 lg:[&>button]:flex-none lg:[&>button]:px-3"
+            className="scroll-thin w-full flex-nowrap overflow-x-auto lg:w-auto lg:flex-wrap lg:overflow-visible [&>button]:flex-1 [&>button]:justify-center [&>button]:px-2 lg:[&>button]:flex-none lg:[&>button]:px-3"
             value={status}
             onChange={setStatus}
             tabs={[

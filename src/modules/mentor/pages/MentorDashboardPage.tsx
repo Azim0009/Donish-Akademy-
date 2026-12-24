@@ -27,7 +27,7 @@ export default function MentorDashboardPage() {
       </div>
 
       <Tabs
-        className="mt-3 w-full sm:hidden [&>button]:flex-1 [&>button]:justify-center [&>button]:px-1"
+        className="scroll-thin mt-3 w-full flex-nowrap overflow-x-auto sm:hidden [&>button]:flex-1 [&>button]:justify-center [&>button]:px-2"
         value={view}
         onChange={setView}
         tabs={[
