@@ -68,11 +68,16 @@ export function AiMentorWidget() {
           onClick={() => setOpen(true)}
           className={clsx(
             // на уроке внизу справа кнопка «Далее» — поднимаем выше, чтобы не закрывать её
-            lessonId ? 'bottom-24' : 'bottom-5',
-            'fixed right-5 z-40 inline-flex h-12 items-center gap-2 rounded-full bg-brand px-4 font-medium text-brand-ink shadow-pop transition-colors hover:bg-brand-strong',
+            // на телефоне кнопка круглая и стоит над нижней панелью (на уроке — выше строки «Далее»)
+            lessonId
+              ? 'bottom-[calc(9rem+env(safe-area-inset-bottom))] lg:bottom-24'
+              : 'bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-5',
+            'fixed right-4 z-40 inline-flex h-12 min-w-12 items-center justify-center gap-2 rounded-full bg-brand px-3 font-medium text-brand-ink shadow-pop transition-colors hover:bg-brand-strong lg:right-5 lg:px-4',
           )}
+          aria-label={t('ai.button')}
         >
-          <FiCpu aria-hidden /> {t('ai.button')}
+          <FiCpu aria-hidden className="text-xl lg:text-base" />
+          <span className="hidden lg:inline">{t('ai.button')}</span>
         </button>
       )}
       {open && (

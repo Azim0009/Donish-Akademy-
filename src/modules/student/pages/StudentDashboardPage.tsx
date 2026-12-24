@@ -47,10 +47,10 @@ export default function StudentDashboardPage() {
 
       {/* Продолжить обучение — главный блок */}
       {p.currentLesson && (
-        <Card className="relative overflow-hidden !border-0 !bg-brand p-6 text-brand-ink sm:p-8">
+        <Card className="relative overflow-hidden !border-0 !bg-brand p-5 text-brand-ink sm:p-8">
           <span aria-hidden className="absolute -right-10 -top-10 h-48 w-48 rounded-full border-[28px] border-white/10" />
           <p className="text-sm opacity-80">{t('student.continueLabel', { module: p.currentLesson.moduleTitle })}</p>
-          <p className="h-display mt-1 text-[28px] leading-tight sm:text-[34px]">{p.currentLesson.title}</p>
+          <p className="h-display mt-1 break-words text-[22px] leading-tight sm:text-[34px]">{p.currentLesson.title}</p>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <Link to={generatePath(PATHS.student.lesson, { lessonId: p.currentLesson.id })}>
               <Button size="lg" className="bg-white !text-brand-strong hover:bg-white/90" rightIcon={<FiArrowRight />} tabIndex={-1}>

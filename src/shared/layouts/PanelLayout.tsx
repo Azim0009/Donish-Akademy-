@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { FiBell, FiChevronDown, FiLock, FiMenu, FiX } from 'react-icons/fi';
+import { FiBell, FiChevronDown, FiGrid, FiLock, FiX } from 'react-icons/fi';
 import clsx from 'clsx';
 import { useUnreadCount } from '@/core/notifications/notificationsApi';
 import { useAuthStore } from '@/core/auth/authStore';
@@ -39,8 +39,12 @@ export function PanelLayout({ titleKey, basePath, menu, topNav }: Props) {
   const unread = useUnreadCount();
   const user = useAuthStore((s) => s.user);
 
-  // закрыть мобильное меню при переходе
-  useEffect(() => setOpen(false), [location.pathname]);
+  // закрыть мобильное меню при переходе; на телефоне прокручивается main — возвращаем его наверх
+  const mainRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    setOpen(false);
+    mainRef.current?.scrollTo({ top: 0 });
+  }, [location.pathname]);
 
   const nav = user
     ? buildMenu(user)
@@ -116,6 +120,53 @@ export function PanelLayout({ titleKey, basePath, menu, topNav }: Props) {
     </div>
   );
 
+  // нижняя панель на телефоне: все разделы, если их до 5, иначе первые 4 и «Ещё» (открывает меню)
+  const flat = nav.groups.flatMap((g) => g.items);
+  const hasMore = flat.length > 5;
+  const bottomItems = hasMore ? flat.slice(0, 4) : flat;
+  const bottomTab = 'flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] font-medium';
+  const bottomNav = (
+    <nav
+      aria-label={t(titleKey)}
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+    >
+      <div className="mx-auto flex h-16 max-w-xl items-stretch px-1">
+        {bottomItems.map(({ to, labelKey, icon: Icon, end }) => (
+          <NavLink key={to} to={to} end={end} className={bottomTab}>
+            {({ isActive }) => (
+              <>
+                <span
+                  className={clsx(
+                    'flex h-7 w-12 items-center justify-center rounded-full text-[19px] transition-colors',
+                    isActive ? 'bg-brand-soft text-brand-strong' : 'text-muted',
+                  )}
+                >
+                  <Icon />
+                </span>
+                <span
+                  className={clsx(
+                    'line-clamp-2 w-full break-words text-center leading-[11px]',
+                    isActive ? 'text-brand-strong' : 'text-muted',
+                  )}
+                >
+                  {t(labelKey)}
+                </span>
+              </>
+            )}
+          </NavLink>
+        ))}
+        {hasMore && (
+          <button type="button" onClick={() => setOpen(true)} className={clsx(bottomTab, 'text-muted')}>
+            <span className="flex h-7 w-12 items-center justify-center rounded-full text-[19px]">
+              <FiGrid />
+            </span>
+            <span className="line-clamp-2 w-full break-words text-center leading-[11px]">{t('layout.more')}</span>
+          </button>
+        )}
+      </div>
+    </nav>
+  );
+
   const page = blocked ? (
     <EmptyState
       icon={<FiLock />}
@@ -135,14 +186,16 @@ export function PanelLayout({ titleKey, basePath, menu, topNav }: Props) {
 
   const controls = (
     <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-      <LanguageSwitcher />
-      <ThemeToggle />
+      <span className="hidden lg:contents">
+        <LanguageSwitcher />
+        <ThemeToggle />
+      </span>
       <Link to={`${basePath}/notifications`}>
         <IconButton label={t('pages.common.notifications')} badge={unread} tabIndex={-1}>
           <FiBell />
         </IconButton>
       </Link>
-      <span className="mx-1 hidden h-6 w-px bg-line sm:block" />
+      <span className="mx-1 hidden h-6 w-px bg-line lg:block" />
       <UserMenu settingsPath={`${basePath}/settings`} />
     </div>
   );
@@ -159,17 +212,10 @@ export function PanelLayout({ titleKey, basePath, menu, topNav }: Props) {
   // ---------- меню вкладками сверху ----------
   if (top) {
     return (
-      <div className="flex min-h-screen flex-col">
+      <div className="flex h-dvh flex-col lg:h-auto lg:min-h-screen">
         {drawer}
         <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur">
-          <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center gap-2 px-4 sm:px-6 lg:gap-6 lg:px-8">
-            <IconButton
-              label={t('layout.openMenu')}
-              className="-ml-2 lg:hidden"
-              onClick={() => setOpen(true)}
-            >
-              <FiMenu />
-            </IconButton>
+          <div className="mx-auto flex h-14 w-full max-w-[1600px] items-center gap-2 px-4 sm:px-6 lg:h-16 lg:gap-6 lg:px-8">
             <Link to={home} aria-label={t('app.name')} className="shrink-0">
               <Logo />
             </Link>
@@ -200,15 +246,16 @@ export function PanelLayout({ titleKey, basePath, menu, topNav }: Props) {
             {controls}
           </div>
         </header>
-        <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <main ref={mainRef} className="mx-auto min-h-0 w-full max-w-[1600px] flex-1 overflow-y-auto px-4 pb-[calc(5rem+env(safe-area-inset-bottom))] pt-4 sm:px-6 lg:overflow-visible lg:px-8 lg:py-8">
           {page}
         </main>
+        {bottomNav}
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex h-dvh lg:h-auto lg:min-h-screen">
       {/* Сайдбар: фиксированный на десктопе, выезжающий на мобильном */}
       <aside className="sticky top-0 hidden h-screen w-[264px] shrink-0 border-r border-line bg-surface lg:block">
         {sidebar}
@@ -216,20 +263,18 @@ export function PanelLayout({ titleKey, basePath, menu, topNav }: Props) {
       {drawer}
 
       {/* min-w-0 — чтобы широкие таблицы не распирали страницу */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-line bg-surface/85 px-4 backdrop-blur sm:px-6">
-          <IconButton
-            label={t('layout.openMenu')}
-            className="-ml-2 lg:hidden"
-            onClick={() => setOpen(true)}
-          >
-            <FiMenu />
-          </IconButton>
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-line bg-surface/85 px-4 backdrop-blur sm:px-6 lg:h-16">
+          {/* на телефоне вместо сайдбара — логотип и нижняя панель */}
+          <Link to={home} aria-label={t('app.name')} className="lg:hidden">
+            <Logo />
+          </Link>
           {controls}
         </header>
-        <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <main ref={mainRef} className="mx-auto min-h-0 w-full max-w-[1400px] flex-1 overflow-y-auto px-4 pb-[calc(5rem+env(safe-area-inset-bottom))] pt-4 sm:px-6 lg:overflow-visible lg:px-8 lg:py-8">
           {page}
         </main>
+        {bottomNav}
       </div>
     </div>
   );

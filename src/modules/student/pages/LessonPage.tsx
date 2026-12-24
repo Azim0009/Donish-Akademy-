@@ -50,6 +50,8 @@ function LessonView({ lessonId }: { lessonId: string }) {
     setStep(s);
     setVisited((v) => new Set(v).add(s));
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    // на телефоне прокручивается блок main, а не окно
+    document.querySelector('main')?.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const finish = () =>
