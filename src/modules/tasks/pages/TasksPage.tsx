@@ -59,6 +59,8 @@ export default function TasksPage() {
   const [scope, setScope] = useState<TaskScope>(role === 'super_admin' ? 'created' : 'mine');
   const [search, setSearch] = useState('');
   const [open, setOpen] = useState<string | null>(null);
+  // на телефоне показываем одну колонку доски, остальные — по вкладкам
+  const [colView, setColView] = useState<TaskStatus>('todo');
   const [creating, setCreating] = useState(false);
   // переход из уведомления: ?scope=created&task=<id> — нужная вкладка и открытая задача
   const [params, setParams] = useSearchParams();
@@ -145,7 +147,7 @@ export default function TasksPage() {
         }
       />
 
-      <div className="mb-4 flex flex-wrap items-center gap-3">
+      <div className="mb-3 flex flex-wrap items-center gap-2 sm:mb-4 sm:gap-3">
         {tabs.length > 1 && <Tabs<TaskScope> value={scope} onChange={setScope} tabs={tabs} />}
         {overdue > 0 && (
           <span className="inline-flex items-center gap-1.5 rounded-full bg-danger-soft px-3 py-1 text-xs font-medium text-danger">
@@ -172,21 +174,34 @@ export default function TasksPage() {
       ) : isError || !data ? (
         <ErrorState onRetry={refetch} />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {TASK_STATUSES.map((s) => (
-            <Column
-              key={s}
-              status={s}
-              tasks={tasks.filter((x) => x.status === s)}
-              scope={scope}
-              onOpen={setOpen}
-              onDrop={(id) => {
-                const task = tasks.find((x) => x.id === id);
-                if (task) move(task, s);
-              }}
-            />
-          ))}
-        </div>
+        <>
+          <Tabs<TaskStatus>
+            className="scroll-thin mb-3 w-full flex-nowrap overflow-x-auto md:hidden [&>button]:flex-1 [&>button]:justify-center [&>button]:px-2"
+            value={colView}
+            onChange={setColView}
+            tabs={TASK_STATUSES.map((s) => ({
+              value: s,
+              label: t(`tasks.st.${s}`),
+              count: tasks.filter((x) => x.status === s).length,
+            }))}
+          />
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {TASK_STATUSES.map((s) => (
+              <div key={s} className={clsx(colView === s ? 'block' : 'hidden', 'md:block')}>
+                <Column
+                  status={s}
+                  tasks={tasks.filter((x) => x.status === s)}
+                  scope={scope}
+                  onOpen={setOpen}
+                  onDrop={(id) => {
+                    const task = tasks.find((x) => x.id === id);
+                    if (task) move(task, s);
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+        </>
       )}
 
       {creating && <TaskFormModal onClose={() => setCreating(false)} />}
@@ -236,7 +251,7 @@ function Column({
         over ? 'border-brand bg-brand-soft/40' : 'border-transparent',
       )}
     >
-      <header className="flex items-center gap-2 px-1 pb-1">
+      <header className="hidden items-center gap-2 px-1 pb-1 md:flex">
         <span className={clsx('h-2 w-2 rounded-full', COLUMN_DOT[status])} />
         <h2 className="text-sm font-semibold">{t(`tasks.st.${status}`)}</h2>
         <span className="text-xs text-muted">{tasks.length}</span>

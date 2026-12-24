@@ -35,6 +35,7 @@ import {
   PageHeader,
   ProgressBar,
   Select,
+  StatCard,
   Tabs,
   toast,
 } from '@/shared/ui';
@@ -82,7 +83,13 @@ export default function AdministratorPaymentsPage() {
         }
       />
 
-      <div className="mb-4 grid grid-cols-1 gap-3 min-[460px]:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-3 grid grid-cols-2 gap-2 sm:hidden">
+        <StatCard dense label={t('payments.collected')} value={formatMoney(data.collected)} />
+        <StatCard dense label={t('payments.debt')} value={formatMoney(Math.max(0, debt))} />
+        <StatCard dense label={t('payments.paidCount')} value={`${count('paid')} / ${data.rows.length}`} />
+        <StatCard dense label={t('payments.debtors')} value={String(count('unpaid') + count('partial'))} />
+      </div>
+      <div className="mb-4 hidden grid-cols-1 gap-3 sm:grid min-[460px]:grid-cols-2 xl:grid-cols-4">
         <KpiCard
           icon={<FiDollarSign />}
           label={t('payments.collected')}
@@ -104,7 +111,7 @@ export default function AdministratorPaymentsPage() {
           value={String(count('unpaid') + count('partial'))}
         />
       </div>
-      <div className="mb-4 flex items-center gap-3">
+      <div className="mb-3 flex items-center gap-3 sm:mb-4">
         <ProgressBar
           value={(data.collected / Math.max(1, data.expected)) * 100}
           className="flex-1"
@@ -114,8 +121,8 @@ export default function AdministratorPaymentsPage() {
         </span>
       </div>
 
-      <Card className="p-5">
-        <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center">
+      <Card className="p-4 sm:p-5">
+        <div className="mb-3 flex flex-col gap-2 sm:mb-4 sm:gap-3 lg:flex-row lg:items-center">
           <div className="-mx-1 overflow-x-auto px-1">
             <Tabs<Filter>
               value={filter}
@@ -143,9 +150,9 @@ export default function AdministratorPaymentsPage() {
         ) : (
           <ul className="flex flex-col divide-y divide-line">
             {rows.map((r) => (
-              <li key={r.studentId} className="flex flex-wrap items-center gap-3 py-3">
+              <li key={r.studentId} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-3">
                 <Avatar name={r.name} size={36} />
-                <div className="min-w-[160px] flex-1">
+                <div className="min-w-0 flex-1 basis-40">
                   <p className="flex flex-wrap items-center gap-2">
                     <span className="font-medium">{r.name}</span>
                     <Badge tone={paymentStateTone[r.state]}>{t(`payments.state.${r.state}`)}</Badge>
@@ -156,11 +163,11 @@ export default function AdministratorPaymentsPage() {
                       ` · ${t('payments.lastPaid', { date: formatDateTime(r.payments[0].createdAt) })}`}
                   </p>
                 </div>
-                <span className="w-32 text-right text-sm tabular-nums">
+                <span className="pl-12 text-sm tabular-nums sm:w-32 sm:pl-0 sm:text-right">
                   <b>{formatMoney(r.paid)}</b>
                   <span className="text-muted"> / {data.fee}</span>
                 </span>
-                <div className="flex gap-1">
+                <div className="ml-auto flex gap-1">
                   {r.state !== 'paid' && (
                     <a
                       href={whatsappLink(

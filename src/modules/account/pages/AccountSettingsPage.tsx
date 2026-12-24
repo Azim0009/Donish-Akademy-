@@ -88,12 +88,12 @@ export default function AccountSettingsPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <PageHeader title={t('pages.common.settings')} description={t('account.description')} />
-      <div className="flex flex-col gap-6">
-        <Card className="p-6">
+      <div className="flex flex-col gap-3 sm:gap-6">
+        <Card className="p-4 sm:p-6">
           <h2 className="text-[15px] font-semibold">{t('account.profile')}</h2>
           <form
             onSubmit={profile.handleSubmit(submitProfile)}
-            className="mt-5 grid gap-5 sm:grid-cols-[auto_1fr]"
+            className="mt-4 grid gap-4 sm:mt-5 sm:gap-5 sm:grid-cols-[auto_1fr]"
           >
             <Avatar name={user.name} src={user.avatarUrl} size={72} />
             <div className="grid gap-4 sm:grid-cols-2">
@@ -128,7 +128,7 @@ export default function AccountSettingsPage() {
           </form>
         </Card>
 
-        <Card className="p-6">
+        <Card className="p-4 sm:p-6">
           <h2 className="text-[15px] font-semibold">{t('account.appearance')}</h2>
           <div className="mt-5 flex flex-col gap-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -156,7 +156,7 @@ export default function AccountSettingsPage() {
           </div>
         </Card>
 
-        <Card className="p-6">
+        <Card className="p-4 sm:p-6">
           <h2 className="text-[15px] font-semibold">{t('account.password')}</h2>
           <form
             onSubmit={password.handleSubmit(({ current, password: p }) =>
@@ -191,7 +191,7 @@ export default function AccountSettingsPage() {
         </Card>
 
         {user.role === 'student' && (
-          <Card className="flex flex-col gap-4 border-danger/30 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <Card className="flex flex-col gap-4 border-danger/30 p-4 sm:p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="text-[15px] font-semibold">{t('account.deleteTitle')}</h2>
               <p className="text-sm text-muted">{t('account.deleteHint')}</p>

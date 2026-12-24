@@ -127,7 +127,7 @@ export default function AdministratorStudentsPage() {
         }
       />
       {(won.data?.length ?? 0) > 0 && (
-        <Card className="mb-4 border-brand/30 bg-brand-soft/40 p-4">
+        <Card className="mb-3 border-brand/30 bg-brand-soft/40 p-3 sm:mb-4 sm:p-4">
           <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-brand-strong">
             <FiUserCheck /> {t('administrator.fromSales', { count: won.data!.length })}
           </p>
@@ -152,8 +152,8 @@ export default function AdministratorStudentsPage() {
           </ul>
         </Card>
       )}
-      <Card className="p-5">
-        <div className="mb-4 grid gap-3 sm:grid-cols-[1fr_220px] lg:w-[560px]">
+      <Card className="p-4 sm:p-5">
+        <div className="mb-3 grid gap-2 sm:mb-4 sm:gap-3 sm:grid-cols-[1fr_220px] lg:w-[560px]">
           <Input
             aria-label={t('common.search')}
             placeholder={t('administrator.searchStudents')}

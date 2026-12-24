@@ -42,9 +42,9 @@ export default function NotificationsPage() {
                       if (!n.isRead) markRead.mutate(n.id);
                       if (n.link) navigate(n.link);
                     }}
-                    className={clsx('flex w-full gap-4 px-5 py-4 text-left transition-colors hover:bg-sunken/50', !n.isRead && 'bg-brand-soft/30')}
+                    className={clsx('flex w-full gap-3 px-4 py-3 text-left sm:gap-4 sm:px-5 sm:py-4 transition-colors hover:bg-sunken/50', !n.isRead && 'bg-brand-soft/30')}
                   >
-                    <span className={clsx('flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-lg', tone[n.kind])}><Icon /></span>
+                    <span className={clsx('flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-lg sm:h-10 sm:w-10', tone[n.kind])}><Icon /></span>
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-2">
                         <span className={clsx('text-sm', !n.isRead && 'font-semibold')}>{n.title}</span>

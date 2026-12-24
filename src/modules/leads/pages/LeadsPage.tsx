@@ -83,7 +83,7 @@ export default function LeadsPage() {
       />
 
       {s && (
-        <Card className="mb-4 p-5">
+        <Card className="mb-3 p-4 sm:mb-4 sm:p-5">
           <div className="mb-3 flex flex-wrap items-center gap-x-6 gap-y-2">
             <p className="text-sm font-semibold">{t('leads.funnel')}</p>
             <span className="inline-flex items-center gap-1.5 text-sm">
@@ -114,7 +114,7 @@ export default function LeadsPage() {
               ) : null,
             )}
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
+          <div className="mt-3 hidden grid-cols-2 gap-2 sm:grid sm:grid-cols-5">
             {LEAD_STATUSES.map((st) => (
               <button
                 key={st}
@@ -134,8 +134,8 @@ export default function LeadsPage() {
         </Card>
       )}
 
-      <Card className="p-5">
-        <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center">
+      <Card className="p-4 sm:p-5">
+        <div className="mb-3 flex flex-col gap-2 sm:mb-4 sm:gap-3 lg:flex-row lg:items-center">
           <div className="-mx-1 overflow-x-auto px-1">
             <Tabs<Filter>
               value={filter}
