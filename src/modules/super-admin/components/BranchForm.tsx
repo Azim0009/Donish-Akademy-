@@ -65,9 +65,9 @@ export function BranchForm({ defaultValues, onSubmit, loading, submitLabel, onCa
       onSubmit={handleSubmit((v) =>
         onSubmit({ ...v, photoUrl, features, latitude: point?.[0] ?? null, longitude: point?.[1] ?? null }),
       )}
-      className="flex flex-col gap-6"
+      className="flex flex-col gap-3 sm:gap-6"
     >
-      <Card className="grid gap-5 p-6 md:grid-cols-2">
+      <Card className="grid gap-4 p-4 sm:gap-5 sm:p-6 md:grid-cols-2">
         <h2 className="text-[15px] font-semibold md:col-span-2">{t('branch.main')}</h2>
         <Input
           label={t('branch.name')}
@@ -102,7 +102,7 @@ export function BranchForm({ defaultValues, onSubmit, loading, submitLabel, onCa
           className="md:col-span-2"
         />
       </Card>
-      <Card className="grid gap-5 p-6 md:grid-cols-2">
+      <Card className="grid gap-4 p-4 sm:gap-5 sm:p-6 md:grid-cols-2">
         <h2 className="text-[15px] font-semibold md:col-span-2">{t('branch.contacts')}</h2>
         <Input
           label={t('branch.address')}
@@ -138,7 +138,7 @@ export function BranchForm({ defaultValues, onSubmit, loading, submitLabel, onCa
           <LocationPicker value={point} onChange={setPoint} />
         </div>
       </Card>
-      <Card className="p-6">
+      <Card className="p-4 sm:p-6">
         <h2 className="mb-1 text-[15px] font-semibold">{t('features.title')}</h2>
         <BranchFeaturesPicker value={features} onChange={setFeatures} />
       </Card>

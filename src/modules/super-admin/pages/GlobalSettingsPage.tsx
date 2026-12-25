@@ -44,8 +44,8 @@ export default function GlobalSettingsPage() {
           </Button>
         }
       />
-      <div className="flex flex-col gap-6">
-        <Card className="grid gap-5 p-6 sm:grid-cols-2">
+      <div className="flex flex-col gap-3 sm:gap-6">
+        <Card className="grid gap-4 p-4 sm:gap-5 sm:p-6 sm:grid-cols-2">
           <h2 className="text-[15px] font-semibold sm:col-span-2">{t('settings.platform')}</h2>
           <Input
             label={t('settings.platformName')}
@@ -65,7 +65,7 @@ export default function GlobalSettingsPage() {
             options={LANGUAGES.map((l) => ({ value: l, label: LANGUAGE_NAME[l] }))}
           />
         </Card>
-        <Card className="flex flex-col gap-5 p-6">
+        <Card className="flex flex-col gap-4 p-4 sm:gap-5 sm:p-6">
           <h2 className="text-[15px] font-semibold">{t('settings.access')}</h2>
           <Switch
             label={t('settings.registrationOpen')}
@@ -86,7 +86,7 @@ export default function GlobalSettingsPage() {
             onChange={(v) => set('maintenanceMode', v)}
           />
         </Card>
-        <Card className="grid gap-5 p-6 sm:grid-cols-2">
+        <Card className="grid gap-4 p-4 sm:gap-5 sm:p-6 sm:grid-cols-2">
           <h2 className="text-[15px] font-semibold sm:col-span-2">{t('settings.security')}</h2>
           <Input
             label={t('settings.passwordMin')}

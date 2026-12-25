@@ -6,7 +6,7 @@ import clsx from 'clsx';
 import { PATHS } from '@/core/config/paths';
 import { formatCompact, formatMoney, formatNumber } from '@/core/utils/format';
 import { branchStatusTone } from '@/shared/lib/statusTone';
-import { Badge, ErrorState, Loader, PageHeader, ProgressBar, Section } from '@/shared/ui';
+import { Badge, ErrorState, Loader, PageHeader, ProgressBar, Section, StatCard } from '@/shared/ui';
 import { CompareBarChart, TrendChart } from '@/shared/charts/Charts';
 import { useFinance, type Period } from '../api/superAdminApi';
 import { KpiCard } from '@/shared/components/dashboard/KpiCard';
@@ -30,11 +30,17 @@ export default function FinancePage() {
         description={t('finance.description')}
         actions={<PeriodPicker value={period} onChange={setPeriod} />}
       />
-      <p className="mb-4 rounded-ctl bg-amber-soft px-4 py-3 text-[13px] text-amber">
+      <p className="mb-3 rounded-ctl bg-amber-soft px-3 py-2 text-xs text-amber sm:mb-4 sm:px-4 sm:py-3 sm:text-[13px]">
         {t('finance.demoNote')}
       </p>
 
-      <div className="grid grid-cols-1 gap-3 min-[460px]:grid-cols-2 xl:grid-cols-4 xl:gap-4">
+      <div className="grid grid-cols-2 gap-2 sm:hidden">
+        <StatCard dense label={t('finance.revenue')} value={formatMoney(data.total)} delta={data.delta} hint={vs} />
+        <StatCard dense label={t('finance.avgCheck')} value={formatMoney(data.avgCheck)} />
+        <StatCard dense label={t('finance.paidShare')} value={`${data.paidShare}%`} />
+        <StatCard dense label={t('finance.debtors')} value={formatNumber(data.debtors)} />
+      </div>
+      <div className="hidden grid-cols-1 gap-3 min-[460px]:grid-cols-2 sm:grid xl:grid-cols-4 xl:gap-4">
         <KpiCard
           icon={<FiDollarSign />}
           label={t('finance.revenue')}
@@ -55,7 +61,7 @@ export default function FinancePage() {
         />
       </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-2 xl:gap-5">
+      <div className="mt-3 grid gap-3 sm:mt-4 sm:gap-4 xl:grid-cols-2 xl:gap-5">
         <Section title={t('finance.byDay')}>
           <TrendChart
             data={data.daily}
@@ -80,8 +86,38 @@ export default function FinancePage() {
         </Section>
       </div>
 
-      <Section title={t('finance.byBranch')} className="mt-4" bodyClassName="px-0 pb-2">
-        <div className="overflow-x-auto">
+      <Section title={t('finance.byBranch')} className="mt-3 sm:mt-4" bodyClassName="px-0 pb-2">
+        <ul className="divide-y divide-line md:hidden">
+          {data.branches.map((b, i) => (
+            <li key={b.branchId} className="px-4 py-3">
+              <div className="flex items-center gap-2">
+                <span className="w-5 text-sm text-muted">{i + 1}</span>
+                <Link
+                  to={generatePath(PATHS.superAdmin.branch, { branchId: b.branchId })}
+                  className="min-w-0 flex-1 truncate font-medium hover:text-brand-strong"
+                >
+                  {b.name}
+                </Link>
+                <Badge tone={branchStatusTone[b.status]}>{t(`branchStatus.${b.status}`)}</Badge>
+              </div>
+              <div className="mt-1 flex items-center justify-between gap-3 pl-7 text-sm">
+                <span className="tabular-nums">{formatMoney(b.revenue)}</span>
+                <span
+                  className={clsx(
+                    'text-xs font-semibold tabular-nums',
+                    b.delta >= 0 ? 'text-brand-strong' : 'text-danger',
+                  )}
+                >
+                  {b.revenue || b.previous ? `${b.delta >= 0 ? '+' : ''}${b.delta}%` : '—'}
+                </span>
+                <span className="text-xs tabular-nums text-muted">
+                  {formatNumber(b.paidStudents)} / {formatNumber(b.students)}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full min-w-[620px] text-sm">
             <thead>
               <tr className="border-y border-line bg-sunken/60 text-left text-xs text-muted">

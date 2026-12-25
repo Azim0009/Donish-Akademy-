@@ -11,10 +11,10 @@ export default function PartnerReviewPage() {
   if (isLoading) return <Loader />;
   if (isError || !data) return <ErrorState onRetry={refetch} error={error} />;
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-6">
+    <div className="mx-auto flex max-w-4xl flex-col gap-3 sm:gap-6">
       <PageHeader title={t('pages.superAdmin.partnerReview')} description={t('partnerReview.superHint')} />
       {data.length === 0 ? (
-        <Card className="p-6">
+        <Card className="p-4 sm:p-6">
           <EmptyState icon={<FiCheck />} title={t('review.empty')} />
         </Card>
       ) : (

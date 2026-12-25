@@ -27,7 +27,7 @@ import type { AuditAction, CrossRequest } from '@/core/types/models';
 import { PATHS } from '@/core/config/paths';
 import { formatMoney, formatNumber, timeAgo } from '@/core/utils/format';
 import { branchStatusTone } from '@/shared/lib/statusTone';
-import { Badge, Button, ErrorState, IconButton, Loader, Section, toast } from '@/shared/ui';
+import { Badge, Button, ErrorState, IconButton, Loader, Section, StatCard, Tabs, toast } from '@/shared/ui';
 import {
   useBranches,
   useChangeBranchStatus,
@@ -40,11 +40,16 @@ import { BranchMap } from '../components/BranchMap';
 import { KpiCard } from '@/shared/components/dashboard/KpiCard';
 import { PeriodPicker } from '@/shared/components/dashboard/PeriodPicker';
 
+type View = 'branches' | 'requests' | 'ranking' | 'map' | 'audit';
+const vis = (on: boolean) => (on ? 'block' : 'hidden');
+
 /** Главная SuperAdmin — по макету: показатели сети, карта, рейтинг, аудит, филиалы и запросы */
 export default function SuperAdminDashboardPage() {
   const { t } = useTranslation();
   const [period, setPeriod] = useState<Period>(7);
   const [assignFor, setAssignFor] = useState<string | null>(null);
+  // на телефоне блоки главной — вкладки; на большом экране все сразу
+  const [view, setView] = useState<View>('branches');
   const { data, isLoading, isError, refetch } = useSuperDashboard(period);
   const allBranches = useBranches({});
 
@@ -84,12 +89,12 @@ export default function SuperAdminDashboardPage() {
 
   return (
     <>
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div className="mb-3 flex flex-wrap items-end justify-between gap-3 sm:mb-6 sm:gap-4">
         <div className="min-w-0">
-          <h1 className="h-display text-2xl sm:text-[28px]">
+          <h1 className="h-display text-xl sm:text-[28px]">
             SuperAdmin <span className="text-muted">·</span> {t('dashboard.allBranches')}
           </h1>
-          <p className="mt-1 text-sm text-muted">{t('dashboard.subtitle')}</p>
+          <p className="mt-1 hidden text-sm text-muted sm:block">{t('dashboard.subtitle')}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <PeriodPicker value={period} onChange={setPeriod} />
@@ -99,7 +104,29 @@ export default function SuperAdminDashboardPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 min-[460px]:grid-cols-2 md:grid-cols-3 xl:gap-4 2xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-2 sm:hidden">
+        <StatCard dense label={t('dashboard.totalStudents')} to={`${PATHS.superAdmin.users}?role=student`} value={formatNumber(k.students.value)} />
+        <StatCard dense label={t('dashboard.activeCourses')} to={PATHS.superAdmin.courses} value={formatNumber(k.courses.value)} />
+        <StatCard dense label={t('dashboard.activeGroups')} to={PATHS.superAdmin.branches} value={formatNumber(k.groups.value)} />
+        <StatCard dense label={t('dashboard.mentors')} to={`${PATHS.superAdmin.users}?role=mentor`} value={formatNumber(k.mentors.value)} />
+        <StatCard dense label={t('dashboard.revenueN', { count: period })} to={PATHS.superAdmin.finance} value={formatMoney(k.revenue.value)} />
+        <StatCard dense label={t('dashboard.newRequests')} to={PATHS.superAdmin.requests} value={formatNumber(k.requests.value)} />
+      </div>
+
+      <Tabs<View>
+        className="scroll-thin mt-3 w-full flex-nowrap overflow-x-auto sm:hidden [&>button]:flex-1 [&>button]:justify-center [&>button]:px-2"
+        value={view}
+        onChange={setView}
+        tabs={[
+          { value: 'branches', label: t('dashboard.manageBranches') },
+          { value: 'requests', label: t('dashboard.crossRequests'), count: data.newRequests || undefined },
+          { value: 'ranking', label: t('dashboard.ranking') },
+          { value: 'map', label: t('dashboard.map') },
+          { value: 'audit', label: t('dashboard.audit') },
+        ]}
+      />
+
+      <div className="hidden grid-cols-1 gap-3 min-[460px]:grid-cols-2 sm:grid md:grid-cols-3 xl:gap-4 2xl:grid-cols-6">
         <KpiCard
           icon={<FiUsers />}
           label={t('dashboard.totalStudents')} to={`${PATHS.superAdmin.users}?role=student`}
@@ -144,11 +171,14 @@ export default function SuperAdminDashboardPage() {
         />
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-2 xl:grid-cols-3 xl:gap-5">
+      <div className={clsx('mt-3 gap-4 sm:mt-4 sm:grid lg:grid-cols-2 xl:grid-cols-3 xl:gap-5', view === 'ranking' || view === 'map' || view === 'audit' ? 'block' : 'hidden')}>
+        <div className={clsx(vis(view === 'map'), 'sm:block')}>
         <Section title={t('dashboard.map')}>
           <BranchMap branches={data.branches} />
         </Section>
+        </div>
 
+        <div className={clsx(vis(view === 'ranking'), 'sm:block')}>
         <Section
           title={
             <>
@@ -199,9 +229,10 @@ export default function SuperAdminDashboardPage() {
             ))}
           </ol>
         </Section>
+        </div>
 
+        <div className={clsx(vis(view === 'audit'), 'sm:block lg:col-span-2 xl:col-span-1')}>
         <Section
-          className="lg:col-span-2 xl:col-span-1"
           title={
             <>
               {t('dashboard.audit')}{' '}
@@ -239,9 +270,11 @@ export default function SuperAdminDashboardPage() {
             })}
           </ul>
         </Section>
+        </div>
       </div>
 
-      <div className="mt-4 grid gap-4 xl:gap-5 2xl:grid-cols-[minmax(0,1fr)_380px]">
+      <div className={clsx('mt-3 gap-4 sm:mt-4 sm:grid xl:gap-5 2xl:grid-cols-[minmax(0,1fr)_380px]', view === 'branches' || view === 'requests' ? 'block' : 'hidden')}>
+        <div className={clsx(vis(view === 'branches'), 'sm:block')}>
         <Section
           title={t('dashboard.manageBranches')}
           action={
@@ -255,7 +288,9 @@ export default function SuperAdminDashboardPage() {
         >
           <BranchesTable branches={data.branches} period={period} onAssign={setAssignFor} />
         </Section>
+        </div>
 
+        <div className={clsx(vis(view === 'requests'), 'sm:block')}>
         <Section
           title={t('dashboard.crossRequests')}
           action={
@@ -281,6 +316,7 @@ export default function SuperAdminDashboardPage() {
             </Link>
           </div>
         </Section>
+        </div>
       </div>
 
       <AssignDirectorModal
@@ -343,7 +379,13 @@ function BranchesTable({
 }) {
   const { t } = useTranslation();
   return (
-    <div className="overflow-x-auto">
+    <>
+    <ul className="divide-y divide-line md:hidden">
+      {branches.map((b) => (
+        <BranchMobileRow key={b.id} b={b} period={period} onAssign={onAssign} />
+      ))}
+    </ul>
+    <div className="hidden overflow-x-auto md:block">
       <table className="w-full min-w-[640px] text-sm">
         <thead>
           <tr className="border-y border-line bg-sunken/60 text-left text-xs text-muted">
@@ -367,6 +409,69 @@ function BranchesTable({
         </tbody>
       </table>
     </div>
+    </>
+  );
+}
+
+function BranchMobileRow({
+  b,
+  period,
+  onAssign,
+}: {
+  b: DashboardBranch;
+  period: Period;
+  onAssign: (id: string) => void;
+}) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const status = useChangeBranchStatus(b.id);
+  const path = generatePath(PATHS.superAdmin.branch, { branchId: b.id });
+  const canToggle = b.status === 'active' || b.status === 'suspended';
+  const toggle = () =>
+    status.mutate(b.status === 'active' ? 'suspended' : 'active', {
+      onSuccess: () =>
+        toast(
+          t(b.status === 'active' ? 'dashboard.suspended' : 'dashboard.activated', { name: b.name }),
+          'success',
+        ),
+    });
+  return (
+    <li className="px-4 py-3">
+      <div className="flex items-center gap-2">
+        <Link to={path} className="min-w-0 flex-1 truncate font-medium hover:text-brand-strong">
+          {b.name}
+        </Link>
+        <Badge tone={branchStatusTone[b.status]}>{t(`branchStatus.${b.status}`)}</Badge>
+      </div>
+      <p className="mt-0.5 truncate text-xs text-muted">
+        {b.directorName ?? '—'} · {t('dashboard.students')}: {formatNumber(b.studentsCount)} ·{' '}
+        {t('dashboard.revenueN', { count: period })}: {formatMoney(b.revenue)}
+      </p>
+      <div className="mt-1.5 flex gap-0.5">
+        <IconButton label={t('directors.assign')} onClick={() => onAssign(b.id)} className="text-brand-strong">
+          <FiUserPlus />
+        </IconButton>
+        <IconButton label={t('dashboard.open')} onClick={() => navigate(path)}>
+          <FiEye />
+        </IconButton>
+        <IconButton
+          label={t('common.edit')}
+          onClick={() => navigate(generatePath(PATHS.superAdmin.branchEdit, { branchId: b.id }))}
+        >
+          <FiEdit2 />
+        </IconButton>
+        {canToggle && (
+          <IconButton
+            label={t(b.status === 'active' ? 'dashboard.suspend' : 'dashboard.activate')}
+            onClick={toggle}
+            disabled={status.isPending}
+            className={b.status === 'active' ? 'text-amber' : 'text-brand-strong'}
+          >
+            {b.status === 'active' ? <FiPause /> : <FiPlay />}
+          </IconButton>
+        )}
+      </div>
+    </li>
   );
 }
 

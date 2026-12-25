@@ -47,10 +47,10 @@ export default function ReportViewPage() {
       >
         <FiArrowLeft /> {t('pages.superAdmin.reports')}
       </Link>
-      <div className="mb-5 flex flex-wrap items-center gap-3">
-        <div className="min-w-0 flex-1">
+      <div className="mb-3 flex flex-wrap items-center gap-3 sm:mb-5">
+        <div className="min-w-0 flex-1 basis-60">
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="h-display text-2xl">
+            <h1 className="h-display text-xl sm:text-2xl">
               {r.branchName} · {formatPeriod(r.dateFrom, r.dateTo)}
             </h1>
             <Badge tone={reportStatusTone[r.status]}>{t(`reports.status.${r.status}`)}</Badge>

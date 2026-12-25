@@ -78,8 +78,8 @@ export default function AuditLogPage() {
   return (
     <>
       <PageHeader title={t('pages.superAdmin.auditLog')} description={t('audit.description')} />
-      <Card className="p-5">
-        <div className="mb-4 grid gap-3 sm:grid-cols-[1fr_220px] lg:w-[620px]">
+      <Card className="p-4 sm:p-5">
+        <div className="mb-3 grid gap-2 sm:mb-4 sm:gap-3 sm:grid-cols-[1fr_220px] lg:w-[620px]">
           <Input
             aria-label={t('common.search')}
             placeholder={t('audit.search')}
@@ -104,6 +104,7 @@ export default function AuditLogPage() {
             columns={columns}
             rows={data}
             rowKey={(a) => a.id}
+            mobileTitle="desc"
             emptyTitle={t('common.nothingFound')}
           />
         )}

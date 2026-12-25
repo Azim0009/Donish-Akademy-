@@ -143,7 +143,7 @@ export default function PartnerStudentsPage() {
         }
       />
       {adding && <AddPartnerStudentModal onClose={() => setAdding(false)} />}
-      <div className="-mx-1 mb-4 overflow-x-auto px-1">
+      <div className="-mx-1 mb-3 overflow-x-auto px-1 sm:mb-4">
         <Tabs<Filter>
           value={filter}
           onChange={setFilter}
@@ -164,7 +164,7 @@ export default function PartnerStudentsPage() {
         </Card>
       ) : (
         <Card className="overflow-hidden">
-          <div className="px-5">
+          <div className="px-4 sm:px-5">
             <Table columns={columns} rows={rows} rowKey={(s) => s.id} />
           </div>
         </Card>

@@ -70,7 +70,7 @@ export default function BranchDetailPage() {
                 value: s,
                 label: t(`branchStatus.${s}`),
               }))}
-              className="w-44"
+              className="w-full sm:w-44"
             />
             <Button
               variant="secondary"
@@ -87,24 +87,24 @@ export default function BranchDetailPage() {
         <img
           src={b.photoUrl}
           alt={b.name}
-          className="mb-6 aspect-[16/4] max-h-64 w-full rounded-card object-cover"
+          className="mb-3 aspect-[16/6] max-h-64 w-full rounded-card object-cover sm:mb-6 sm:aspect-[16/4]"
         />
       )}
 
       {b.status === 'suspended' && (
-        <Card className="mb-6 border-amber/40 bg-amber-soft p-4 text-sm">
+        <Card className="mb-3 border-amber/40 bg-amber-soft p-3 text-sm sm:mb-6 sm:p-4">
           {t('superAdmin.suspendedNote')}
         </Card>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label={t('superAdmin.students')} value={formatNumber(b.studentsCount)} />
-        <StatCard label={t('superAdmin.mentors')} value={b.mentorsCount} tone="amber" />
-        <StatCard label={t('branch.groups')} value={b.groupsCount} tone="info" />
-        <StatCard label={t('superAdmin.completionRate')} value={`${b.completionRate}%`} />
+      <div className="grid grid-cols-2 gap-2 sm:gap-4 xl:grid-cols-4">
+        <StatCard dense label={t('superAdmin.students')} value={formatNumber(b.studentsCount)} />
+        <StatCard dense label={t('superAdmin.mentors')} value={b.mentorsCount} tone="amber" />
+        <StatCard dense label={t('branch.groups')} value={b.groupsCount} tone="info" />
+        <StatCard dense label={t('superAdmin.completionRate')} value={`${b.completionRate}%`} />
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_360px]">
+      <div className="mt-3 grid gap-3 sm:mt-6 sm:gap-6 xl:grid-cols-[1fr_360px]">
         <Section title={t('superAdmin.growth')}>
           {b.studentsCount ? (
             <TrendChart
@@ -164,7 +164,7 @@ export default function BranchDetailPage() {
         </Section>
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-2">
+      <div className="mt-3 grid gap-3 sm:mt-6 sm:gap-6 xl:grid-cols-2">
         <Section
           title={t('branch.directors')}
           action={

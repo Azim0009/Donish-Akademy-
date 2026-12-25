@@ -52,7 +52,7 @@ export default function PartnersPage() {
         // формат можно поменять прямо в таблице: онлайн ↔ офлайн в филиале
         <Select
           aria-label={t('superAdmin.partners.format')}
-          className="min-w-[180px]"
+          className="w-full min-w-0 sm:min-w-[180px]"
           value={p.mode === 'offline' && p.branchId ? p.branchId : 'online'}
           options={[
             { value: 'online', label: t('superAdmin.partners.online') },
@@ -137,7 +137,7 @@ export default function PartnersPage() {
         </Card>
       ) : (
         <Card className="overflow-hidden">
-          <div className="px-5">
+          <div className="px-4 sm:px-5">
             <Table columns={columns} rows={data} rowKey={(p) => p.id} />
           </div>
         </Card>

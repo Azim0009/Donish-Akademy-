@@ -49,8 +49,9 @@ export default function RequestsPage() {
   return (
     <>
       <PageHeader title={t('pages.superAdmin.requests')} description={t('requests.description')} />
-      <div className="mb-4 flex flex-wrap items-center gap-3">
+      <div className="mb-3 flex flex-wrap items-center gap-2 sm:mb-4 sm:gap-3">
         <Tabs<Filter>
+          className="scroll-thin w-full flex-nowrap overflow-x-auto sm:w-auto sm:flex-wrap"
           value={status}
           onChange={setStatus}
           tabs={(['new', 'approved', 'rejected', 'all'] as Filter[]).map((s) => ({
@@ -73,7 +74,7 @@ export default function RequestsPage() {
       ) : isError || !data ? (
         <ErrorState onRetry={refetch} />
       ) : data.length === 0 ? (
-        <Card className="p-6">
+        <Card className="p-4 sm:p-6">
           <EmptyState title={t('requests.empty')} />
         </Card>
       ) : (
@@ -101,7 +102,7 @@ function RequestCard({ r }: { r: CrossRequest }) {
     );
 
   return (
-    <Card className="flex min-w-0 flex-col gap-3 p-5">
+    <Card className="flex min-w-0 flex-col gap-3 p-4 sm:p-5">
       <div className="flex items-start gap-3">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-soft text-brand-strong">
           <Icon />

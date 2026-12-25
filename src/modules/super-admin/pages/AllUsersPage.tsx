@@ -140,8 +140,8 @@ export default function AllUsersPage() {
   return (
     <>
       <PageHeader title={t('pages.superAdmin.users')} description={t('users.allDescription')} />
-      <Card className="p-5">
-        <div className="mb-4 grid gap-3 sm:grid-cols-3">
+      <Card className="p-4 sm:p-5">
+        <div className="mb-3 grid gap-2 sm:mb-4 sm:gap-3 sm:grid-cols-3">
           <Input
             aria-label={t('common.search')}
             placeholder={t('users.search')}

@@ -158,7 +158,7 @@ export default function PartnerCourseBuilderPage() {
         }
       />
 
-      <CourseReviewNote course={course} className="mb-4" />
+      <CourseReviewNote course={course} className="mb-3 sm:mb-4" />
       {modules.length === 0 ? (
         <Card>
           <EmptyState
@@ -180,8 +180,8 @@ export default function PartnerCourseBuilderPage() {
             const isOpen = open.has(m.id);
             return (
               <Card key={m.id} className="overflow-hidden">
-                <div className="flex items-center gap-3 px-5 py-4">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-soft font-semibold text-brand-strong">
+                <div className="flex items-center gap-2 px-3 py-3 sm:gap-3 sm:px-5 sm:py-4">
+                  <span className="grid h-8 w-8 sm:h-9 sm:w-9 shrink-0 place-items-center rounded-full bg-brand-soft font-semibold text-brand-strong">
                     {i + 1}
                   </span>
                   <button
@@ -196,7 +196,7 @@ export default function PartnerCourseBuilderPage() {
                       {m.description && ` · ${m.description}`}
                     </p>
                   </button>
-                  <div className="flex shrink-0 items-center gap-0.5">
+                  <div className="flex shrink-0 items-center">
                     <IconButton
                       label={t('partner.builder.up')}
                       disabled={i === 0 || reorder.isPending}
@@ -235,13 +235,13 @@ export default function PartnerCourseBuilderPage() {
                 {isOpen && (
                   <div className="border-t border-line">
                     {m.lessons.length === 0 ? (
-                      <p className="px-5 py-4 text-sm text-muted">
+                      <p className="px-4 py-3 text-sm text-muted sm:px-5 sm:py-4">
                         {t('partner.builder.noLessons')}
                       </p>
                     ) : (
                       <ul className="divide-y divide-line">
                         {m.lessons.map((l) => (
-                          <li key={l.id} className="flex items-center gap-3 px-5 py-3">
+                          <li key={l.id} className="flex items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-5 sm:py-3">
                             <span className="w-6 text-center text-xs tabular-nums text-muted">
                               {l.order}
                             </span>
@@ -283,7 +283,7 @@ export default function PartnerCourseBuilderPage() {
                         ))}
                       </ul>
                     )}
-                    <div className="border-t border-line px-5 py-3">
+                    <div className="border-t border-line px-3 py-3 sm:px-5">
                       <Button
                         size="sm"
                         variant="secondary"

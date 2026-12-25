@@ -69,9 +69,9 @@ export default function PartnerCoursesPage() {
           />
         </Card>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-2 sm:gap-4 md:grid-cols-2">
           {data.map((c) => (
-            <Card key={c.id} className="flex flex-col gap-3 p-5">
+            <Card key={c.id} className="flex flex-col gap-3 p-4 sm:p-5">
               <div className="flex flex-wrap items-center gap-2">
                 <CourseStatusBadge status={c.status} />
                 <GroupFormatBadge format={c.format} />

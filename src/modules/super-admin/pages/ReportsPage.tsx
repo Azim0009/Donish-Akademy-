@@ -104,7 +104,7 @@ export default function ReportsPage() {
       />
 
       {data && (
-        <Card className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 p-4">
+        <Card className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 p-3 sm:mb-4 sm:p-4">
           {data.missing.length === 0 ? (
             <p className="flex items-center gap-2 text-sm font-medium text-brand-strong">
               <FiCheckCircle /> {t('reports.allSent')}
@@ -134,6 +134,7 @@ export default function ReportsPage() {
         title={formatMonth(month)}
         action={
           <Tabs<Filter>
+            className="scroll-thin max-w-full flex-nowrap overflow-x-auto"
             value={status}
             onChange={setStatus}
             tabs={(['all', 'sent', 'accepted', 'returned'] as Filter[]).map((s) => ({

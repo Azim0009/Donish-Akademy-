@@ -23,11 +23,11 @@ export default function CoursesPage() {
     <>
       <PageHeader title={t('pages.superAdmin.courses')} description={t('courses.description')} />
       {data.length === 0 ? (
-        <Card className="p-6">
+        <Card className="p-4 sm:p-6">
           <EmptyState title={t('courses.empty')} />
         </Card>
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-3 sm:gap-4">
           {[...data]
             .sort((a, b) => b.branches.length - a.branches.length)
             .map((tr) => (
@@ -44,7 +44,7 @@ function CourseCard({ tr }: { tr: NetworkTrack }) {
   const toggle = useToggleTrack();
   const total = tr.branches.reduce((s, b) => s + b.students, 0);
   return (
-    <Card className="flex min-w-0 flex-col gap-5 p-5 lg:flex-row">
+    <Card className="flex min-w-0 flex-col gap-4 p-4 sm:gap-5 sm:p-5 lg:flex-row">
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         <div className="flex items-start gap-3">
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-card bg-brand-soft text-xl text-brand-strong">

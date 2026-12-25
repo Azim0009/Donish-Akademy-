@@ -21,7 +21,7 @@ export function PartnerReviewList({ items }: { items: PartnerReviewItem[] }) {
   const fail = (e: unknown) => toast(getApiErrorMessage(e), 'error');
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3 sm:gap-4">
       {items.map(({ course, partnerName, modules }) => (
         <Card key={course.id} className="p-4">
           <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -39,7 +39,7 @@ export function PartnerReviewList({ items }: { items: PartnerReviewItem[] }) {
                   {m.lessons.map((l) => (
                     <li key={l.id} className="flex items-center gap-3 px-3 py-2 text-sm">
                       <span className="min-w-0 flex-1 truncate">{l.title}</span>
-                      <Button size="sm" variant="secondary" leftIcon={<FiEye />} onClick={() => setViewing(l.id)}>
+                      <Button size="sm" variant="secondary" leftIcon={<FiEye />} onClick={() => setViewing(l.id)} className="shrink-0">
                         {t('review.open')}
                       </Button>
                     </li>
@@ -48,7 +48,7 @@ export function PartnerReviewList({ items }: { items: PartnerReviewItem[] }) {
               </div>
             ))}
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap [&>button]:w-full sm:[&>button]:w-auto">
             <Button
               leftIcon={<FiCheck />}
               loading={approve.isPending}

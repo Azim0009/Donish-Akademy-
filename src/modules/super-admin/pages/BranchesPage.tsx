@@ -106,9 +106,10 @@ export default function BranchesPage() {
           </Button>
         }
       />
-      <Card className="p-5">
-        <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <Card className="p-4 sm:p-5">
+        <div className="mb-3 flex flex-col gap-2 sm:mb-4 sm:gap-3 lg:flex-row lg:items-center lg:justify-between">
           <Tabs<StatusFilter>
+            className="scroll-thin w-full flex-nowrap overflow-x-auto lg:w-auto"
             value={status}
             onChange={setStatus}
             tabs={[
