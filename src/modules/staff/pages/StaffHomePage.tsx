@@ -20,7 +20,7 @@ export default function StaffHomePage() {
   if (isError || !data) return <ErrorState onRetry={refetch} />;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-3 sm:gap-6">
       <PageHeader
         title={t('staff.greeting', { name: user?.name.split(' ')[0] ?? '' })}
         description={t('staff.description')}
@@ -29,9 +29,9 @@ export default function StaffHomePage() {
 
       {user && <MyTasksWidget to={PATHS[user.role as StaffRole].tasks} />}
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-3 sm:gap-6 lg:grid-cols-2">
         <Section title={t('staff.branch', { name: data.branch.name })}>
-          <ul className="flex flex-col gap-3 pb-4 text-sm">
+          <ul className="flex flex-col gap-2.5 pb-3 text-sm sm:gap-3 sm:pb-4">
             <li className="flex items-center gap-2.5">
               <FiMapPin className="text-muted" /> {data.branch.address}
             </li>
@@ -48,17 +48,17 @@ export default function StaffHomePage() {
           <h3 className="mb-2 text-[13px] font-semibold uppercase tracking-wide text-muted">
             {t('staff.contacts')}
           </h3>
-          <ul className="flex flex-col gap-3 pb-4">
+          <ul className="flex flex-col gap-2.5 pb-3 sm:gap-3 sm:pb-4">
             {data.contacts.map((c) => (
               <li key={c.role} className="flex items-center gap-3">
                 <Avatar name={c.name} size={36} />
                 <div className="min-w-0 flex-1">
-                  <p className="font-medium">{c.name}</p>
+                  <p className="truncate font-medium">{c.name}</p>
                   <p className="text-[13px] text-muted">{t(`roles.${c.role}`)}</p>
                 </div>
                 <a
                   href={`tel:${c.phone.replace(/\s/g, '')}`}
-                  className="text-sm font-medium tabular-nums text-brand-strong hover:underline"
+                  className="shrink-0 whitespace-nowrap text-sm font-medium tabular-nums text-brand-strong hover:underline"
                 >
                   {c.phone}
                 </a>
@@ -77,10 +77,10 @@ export default function StaffHomePage() {
           ) : (
             <ul className="divide-y divide-line">
               {data.today.map((g) => (
-                <li key={g.id} className="flex items-center justify-between gap-3 px-5 py-3">
-                  <span className="w-28 text-sm font-semibold tabular-nums">{g.time}</span>
-                  <span className="flex-1 font-medium">{g.name}</span>
-                  <span className="text-[13px] text-muted">
+                <li key={g.id} className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5">
+                  <span className="w-24 shrink-0 text-sm font-semibold tabular-nums sm:w-28">{g.time}</span>
+                  <span className="min-w-0 flex-1 truncate font-medium">{g.name}</span>
+                  <span className="shrink-0 text-[13px] text-muted">
                     {t('staff.studentsN', { count: g.studentsCount })}
                   </span>
                 </li>

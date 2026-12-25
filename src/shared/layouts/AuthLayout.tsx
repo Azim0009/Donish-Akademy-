@@ -13,8 +13,8 @@ const path = ['HTML', 'CSS', 'Responsive', 'Git', 'JavaScript'];
 export function AuthLayout() {
   const { t } = useTranslation();
   return (
-    <div className="grid min-h-screen lg:grid-cols-[1fr_1.05fr]">
-      <div className="flex flex-col px-5 py-6 sm:px-10">
+    <div className="grid min-h-dvh lg:grid-cols-[1fr_1.05fr]">
+      <div className="flex flex-col px-5 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-[calc(1rem+env(safe-area-inset-top))] sm:px-10 sm:py-6">
         <div className="flex items-center justify-between">
           <Link to={PATHS.home} aria-label={t('app.name')}>
             <Logo />
@@ -24,7 +24,7 @@ export function AuthLayout() {
             <ThemeToggle />
           </div>
         </div>
-        <div className="flex flex-1 items-center justify-center py-10">
+        <div className="flex flex-1 items-center justify-center py-4 sm:py-10">
           <div className="w-full max-w-[400px]">
             <Suspense fallback={<Loader />}>
               <Outlet />

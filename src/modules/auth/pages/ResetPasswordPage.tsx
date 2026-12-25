@@ -27,11 +27,11 @@ export default function ResetPasswordPage() {
 
   return (
     <div>
-      <h1 className="h-display text-[28px]">{t('auth.newPassword')}</h1>
+      <h1 className="h-display text-2xl sm:text-[28px]">{t('auth.newPassword')}</h1>
       <p className="mt-1 text-muted">{t('auth.newPasswordSubtitle')}</p>
       <form
         onSubmit={handleSubmit((d) => mutation.mutate(d))}
-        className="mt-8 flex flex-col gap-4"
+        className="mt-5 flex flex-col gap-3 sm:mt-8 sm:gap-4"
         noValidate
       >
         <Input

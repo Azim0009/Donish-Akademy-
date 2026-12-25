@@ -25,11 +25,11 @@ export default function LandingPage() {
   return (
     <>
       {/* Hero: обещание + Road Map, который ученик увидит в кабинете */}
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:py-20">
+      <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:gap-12 sm:px-6 sm:py-14 lg:grid-cols-[1.1fr_1fr] lg:py-20">
         <div>
           <h1 className="h-display text-[38px] leading-[1.08] sm:text-[52px]">{t('landing.title')}</h1>
-          <p className="mt-5 max-w-lg text-lg text-muted">{t('landing.subtitle')}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <p className="mt-3 max-w-lg text-base text-muted sm:mt-5 sm:text-lg">{t('landing.subtitle')}</p>
+          <div className="mt-5 flex flex-wrap gap-3 sm:mt-8">
             <Link to={PATHS.login}>
               <Button size="lg" rightIcon={<FiArrowRight />} tabIndex={-1}>{t('auth.login')}</Button>
             </Link>
@@ -37,7 +37,7 @@ export default function LandingPage() {
           <p className="mt-6 text-sm text-muted">{t('landing.free')}</p>
         </div>
 
-        <div className="rounded-[28px] border border-line bg-surface p-6 sm:p-8">
+        <div className="rounded-[28px] border border-line bg-surface p-4 sm:p-8">
           <div className="flex items-center justify-between">
             <span className="font-display font-semibold">{MAIN_TRACK.title}</span>
             <span className="text-sm text-muted">{t('landing.roadmap')}</span>
@@ -68,9 +68,9 @@ export default function LandingPage() {
       </section>
 
       <section className="border-y border-line bg-surface">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-16">
           <h2 className="h-display max-w-xl text-[28px] leading-tight">{t('landing.howTitle')}</h2>
-          <ol className="mt-10 grid gap-8 md:grid-cols-3">
+          <ol className="mt-6 grid gap-5 sm:mt-10 sm:gap-8 md:grid-cols-3">
             {steps.map(({ icon: Icon, title, text }, i) => (
               <li key={title}>
                 <span className="flex items-center gap-3">
@@ -85,7 +85,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2">
+      <section className="mx-auto grid max-w-6xl gap-5 px-4 py-8 sm:gap-10 sm:px-6 sm:py-16 md:grid-cols-2">
         <div>
           <h2 className="h-display text-[28px] leading-tight">{t('landing.branchesTitle')}</h2>
           <p className="mt-3 max-w-md text-muted">{t('landing.branchesText')}</p>
@@ -99,8 +99,8 @@ export default function LandingPage() {
         </ul>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-        <div className="flex flex-col items-start gap-6 rounded-[28px] bg-brand p-8 text-brand-ink sm:p-12 md:flex-row md:items-center md:justify-between">
+      <section className="mx-auto max-w-6xl px-4 pb-8 sm:px-6 sm:pb-16">
+        <div className="flex flex-col items-start gap-4 rounded-[28px] bg-brand p-5 text-brand-ink sm:p-12 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="h-display text-[28px] leading-tight">{t('landing.ctaTitle')}</h2>
             <p className="mt-2 opacity-85">{t('landing.ctaText')}</p>
@@ -112,7 +112,7 @@ export default function LandingPage() {
       </section>
 
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-5 text-sm text-muted sm:py-8 sm:flex-row sm:items-center sm:px-6">
           <Logo />
           <span>© {new Date().getFullYear()} Donish Academy</span>
         </div>

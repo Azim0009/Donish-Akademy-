@@ -65,13 +65,13 @@ export default function LoginPage() {
 
   return (
     <div>
-      <h1 className="h-display text-[28px]">{t('auth.welcomeBack')}</h1>
+      <h1 className="h-display text-2xl sm:text-[28px]">{t('auth.welcomeBack')}</h1>
       <p className="mt-1 text-muted">{t('auth.loginSubtitle')}</p>
 
       <div
         role="tablist"
         aria-label={t('auth.whoAreYou')}
-        className="mt-6 grid grid-cols-2 gap-1 rounded-ctl bg-sunken p-1"
+        className="mt-4 grid grid-cols-2 gap-1 rounded-ctl bg-sunken p-1 sm:mt-6"
       >
         {(['staff', 'student'] as Who[]).map((w) => (
           <button
@@ -91,7 +91,7 @@ export default function LoginPage() {
         ))}
       </div>
 
-      <form onSubmit={submit} className="mt-5 flex flex-col gap-4" noValidate>
+      <form onSubmit={submit} className="mt-4 flex flex-col gap-3 sm:mt-5 sm:gap-4" noValidate>
         {who === 'staff' ? (
           <Input
             label={t('auth.loginLabel')}
@@ -157,7 +157,7 @@ export default function LoginPage() {
 
 
       {env.useMocks && (
-        <div className="mt-8 rounded-card border border-dashed border-line p-4">
+        <div className="mt-5 rounded-card border border-dashed border-line p-3 sm:mt-8 sm:p-4">
           <p className="text-xs text-muted">{t('auth.demoHint')}</p>
           <div className="mt-3 grid grid-cols-2 gap-2">
             {DEMO.map((d) => (
